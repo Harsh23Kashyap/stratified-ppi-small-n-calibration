@@ -1,0 +1,160 @@
+{
+ "label": "clean rerun",
+ "environment": "fresh virtual environment environment/rerun/.venv built from environment/uv.lock with uv 0.11.31 sync --frozen --no-build --no-cache (25 wheels downloaded from PyPI, no uv cache read or written); every step with PYTHONDONTWRITEBYTECODE=1 and PYTHONPYCACHEPREFIX=/var/empty, so no Python bytecode was read or written; network denied by sandbox-exec; empty environment by env -i; a fresh cohort extraction into data/cohort-rerun; same machine and lockfile as the first run",
+ "commands": [
+  "TMPDIR=<package>/results/rerun/tmp UV_PYTHON=/opt/homebrew/bin/python3.13 UV_PYTHON_DOWNLOADS=never UV_PROJECT_ENVIRONMENT=<package>/environment/rerun/.venv uv sync --frozen --no-build --no-cache --project environment",
+  "/usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' /usr/bin/env -i HOME=/tmp PATH=/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=/var/empty environment/rerun/.venv/bin/python scripts/run_with_receipt.py --receipt results/rerun/receipts/extract-001.json.gz --input ../../cache/attributed-qa/ratings.zip --output data/cohort-rerun -- environment/rerun/.venv/bin/python scripts/extract_cohort.py --zip ../../cache/attributed-qa/ratings.zip --out-dir data/cohort-rerun",
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' /usr/bin/env -i HOME=/tmp PATH=/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=/var/empty /bin/sh -c 'cd ../projects/stratified-ppi-llm-judge-evaluation && environment/rerun/.venv/bin/python scripts/run_with_receipt.py --receipt results/rerun/receipts/run-001.json.gz --input PROTOCOL.md --input results/freeze.json --input data/cohort-rerun/manifest.json --input data/dev/rtr10.csv --output results/rerun/run-001 -- environment/rerun/.venv/bin/python scripts/run_extension.py --out results/rerun/run-001 --cohort-dir data/cohort-rerun && environment/rerun/.venv/bin/python scripts/run_with_receipt.py --receipt results/rerun/receipts/analysis-001.json.gz --input results/rerun/run-001/config.json --input results/rerun/run-001/srs_trials.csv.gz --input results/rerun/run-001/strat_trials.csv.gz --output results/rerun/analysis-001 -- environment/rerun/.venv/bin/python scripts/analyse_extension.py --run results/rerun/run-001 --out results/rerun/analysis-001'",
+  "environment/.venv/bin/python validate/compare_rerun.py --out results/rerun.json"
+ ],
+ "compared": [
+  "data/cohort/ file list",
+  "data/cohort/llm_as_retriever.csv (bytes)",
+  "data/cohort/manifest.json (bytes)",
+  "data/cohort/post_1.csv (bytes)",
+  "data/cohort/post_2.csv (bytes)",
+  "data/cohort/post_3.csv (bytes)",
+  "data/cohort/post_4.csv (bytes)",
+  "data/cohort/post_5.csv (bytes)",
+  "data/cohort/post_6.csv (bytes)",
+  "data/cohort/post_7.csv (bytes)",
+  "data/cohort/post_8.csv (bytes)",
+  "data/cohort/post_auto_ais_reranking.csv (bytes)",
+  "data/cohort/rtr_11.csv (bytes)",
+  "data/cohort/rtr_12.csv (bytes)",
+  "data/cohort/rtr_2.csv (bytes)",
+  "data/cohort/rtr_4.csv (bytes)",
+  "data/cohort/rtr_6.csv (bytes)",
+  "data/cohort/rtr_8.csv (bytes)",
+  "data/cohort/rtr_9.csv (bytes)",
+  "data/cohort/rtr_auto_ais_reranking.csv (bytes)",
+  "results/extension/run-001/srs_trials.csv.gz (bytes)",
+  "results/extension/run-001/strat_trials.csv.gz (bytes)",
+  "results/extension/analysis-001/per_system.json (bytes)",
+  "results/extension/run-001/config.json (every field)",
+  "results/extension/analysis-001/cohort.json (every field)",
+  "results/extension/run-001/progress.jsonl (every field but elapsed_s)",
+  "results/rerun/receipts/extract-001.json.gz (return code, timeout, hashes)",
+  "results/extension/receipts/extract-001.json.gz stdout (timings removed)",
+  "results/rerun/receipts/run-001.json.gz (return code, timeout, hashes)",
+  "results/extension/receipts/run-001.json.gz stdout (timings removed)",
+  "results/rerun/receipts/analysis-001.json.gz (return code, timeout, hashes)",
+  "results/extension/receipts/analysis-001.json.gz stdout (timings removed)",
+  "installed distributions of environment/.venv and environment/rerun/.venv (names and versions)",
+  "results/rerun/logs/env-sync.log (no-cache install of 25 packages, exit 0)"
+ ],
+ "excluded_fields": [
+  "progress.jsonl elapsed_s",
+  "receipt seconds",
+  "receipt stdout and stderr timing lines",
+  "receipt cmd, input and output paths (they name the rerun directories)",
+  "config.json out, cohort_dir, cohort_manifest.path and each cohort system's slice (paths)",
+  "cohort.json run (path)"
+ ],
+ "tolerances": {
+  "rule": "same machine and lockfile, so exact (PROTOCOL.md, Rerun tolerance)",
+  "bytes": "slices, manifest, srs_trials.csv.gz, strat_trials.csv.gz, per_system.json",
+  "fields": "config.json and cohort.json equal except the excluded path fields"
+ },
+ "matched": true,
+ "differences": [],
+ "hashes": {
+  "srs_trials.csv.gz": {
+   "first": "a7e01f58beb60c272195b536a1f4e7f1e093602496c0a6786d079cfa25637f36",
+   "rerun": "a7e01f58beb60c272195b536a1f4e7f1e093602496c0a6786d079cfa25637f36"
+  },
+  "strat_trials.csv.gz": {
+   "first": "f927f1d189d9974de7db169260bd76734dcf1f11ddb520444b68532e8b53eee6",
+   "rerun": "f927f1d189d9974de7db169260bd76734dcf1f11ddb520444b68532e8b53eee6"
+  },
+  "per_system.json": {
+   "first": "ad9ee3e133a7e5dcd45cd1b018087f62ba13ef84252406836f9c89c24ef3bdfb",
+   "rerun": "ad9ee3e133a7e5dcd45cd1b018087f62ba13ef84252406836f9c89c24ef3bdfb"
+  },
+  "config_paths_that_differ": [
+   "cohort_dir",
+   "cohort_manifest.path",
+   "out",
+   "systems.LLM-as-retriever.slice",
+   "systems.Post+auto_ais_reranking.slice",
+   "systems.Post-1.slice",
+   "systems.Post-2.slice",
+   "systems.Post-3.slice",
+   "systems.Post-4.slice",
+   "systems.Post-5.slice",
+   "systems.Post-6.slice",
+   "systems.Post-7.slice",
+   "systems.Post-8.slice",
+   "systems.RTR+auto_ais_reranking.slice",
+   "systems.RTR-11.slice",
+   "systems.RTR-12.slice",
+   "systems.RTR-2.slice",
+   "systems.RTR-4.slice",
+   "systems.RTR-6.slice",
+   "systems.RTR-8.slice",
+   "systems.RTR-9.slice"
+  ],
+  "cohort_paths_that_differ": [
+   "run"
+  ],
+  "primary": {
+   "first": "above target",
+   "rerun": "above target",
+   "first_mean": 0.2135520273555399,
+   "rerun_mean": 0.2135520273555399,
+   "answer_first": "variance artifact",
+   "answer_rerun": "variance artifact"
+  }
+ },
+ "receipts": {
+  "extract-001": {
+   "returncode": 0,
+   "timed_out": false,
+   "seconds": 1.084,
+   "files_hashed": 20,
+   "hash_mismatch": []
+  },
+  "run-001": {
+   "returncode": 0,
+   "timed_out": false,
+   "seconds": 1565.089,
+   "files_hashed": 8,
+   "hash_mismatch": []
+  },
+  "analysis-001": {
+   "returncode": 0,
+   "timed_out": false,
+   "seconds": 32.065,
+   "files_hashed": 5,
+   "hash_mismatch": []
+  }
+ },
+ "installed": [
+  "cloudpickle-3.1.3",
+  "formulaic-1.2.2",
+  "iniconfig-2.3.1",
+  "interface_meta-2.0.1",
+  "joblib-1.6.0",
+  "llvmlite-0.50.0",
+  "narwhals-2.30.0",
+  "numba-0.68.1",
+  "numpy-2.5.5",
+  "packaging-26.4",
+  "pandas-3.1.2",
+  "patsy-1.0.3",
+  "pillow-13.0.0",
+  "pluggy-1.7.0",
+  "ppi_python-0.2.3",
+  "pygments-2.21.0",
+  "pytest-9.2.0",
+  "python_dateutil-4.0.0",
+  "scikit_learn-1.9.1",
+  "scipy-1.18.1",
+  "statsmodels-0.15.0",
+  "threadpoolctl-3.8.0",
+  "typing_extensions-4.16.0",
+  "tzdata-2026.6",
+  "wrapt-2.5.2"
+ ],
+ "validation_carries_over": "The rerun's trial files and per_system.json are byte-identical to the first outputs, so results/extension-validation.json applies to them unchanged."
+}

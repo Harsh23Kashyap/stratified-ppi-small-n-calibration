@@ -1,0 +1,13 @@
+{
+ "passed": false,
+ "checks": 170,
+ "failed": [
+  "compare cohort.json: primary endpoint, intervals, conditions, answer, remedies, Holm family and descriptive tables"
+ ],
+ "corruption_rejected": "19/19",
+ "primary_endpoint": 0.2135520273555399,
+ "classification": "above target"
+}
+real 38.71
+user 37.54
+sys 0.46

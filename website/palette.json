@@ -1,0 +1,32 @@
+{
+  "pairs": [
+    {"name": "light primary text on page", "fg": "#1d2124", "bg": "#f4f5f3", "kind": "text"},
+    {"name": "light primary text on surface", "fg": "#1d2124", "bg": "#ffffff", "kind": "text"},
+    {"name": "light secondary text on page", "fg": "#454c52", "bg": "#f4f5f3", "kind": "text"},
+    {"name": "light secondary text on surface", "fg": "#454c52", "bg": "#ffffff", "kind": "text"},
+    {"name": "light muted text on page", "fg": "#5a6268", "bg": "#f4f5f3", "kind": "text"},
+    {"name": "light muted text on surface", "fg": "#5a6268", "bg": "#ffffff", "kind": "text"},
+    {"name": "light accent text on page", "fg": "#59541a", "bg": "#f4f5f3", "kind": "text"},
+    {"name": "light accent text on surface", "fg": "#59541a", "bg": "#ffffff", "kind": "text"},
+    {"name": "light text on accent button", "fg": "#ffffff", "bg": "#59541a", "kind": "text"},
+    {"name": "light hairline and bracket on page", "fg": "#737b81", "bg": "#f4f5f3", "kind": "ui"},
+    {"name": "light hairline and bracket on surface", "fg": "#737b81", "bg": "#ffffff", "kind": "ui"},
+    {"name": "light stratified bar on surface", "fg": "#59541a", "bg": "#ffffff", "kind": "ui"},
+    {"name": "light PPI++ bar on surface", "fg": "#454c52", "bg": "#ffffff", "kind": "ui"},
+    {"name": "light focus ring on page", "fg": "#1d2124", "bg": "#f4f5f3", "kind": "ui"},
+    {"name": "dark primary text on page", "fg": "#e7e9e8", "bg": "#15181a", "kind": "text"},
+    {"name": "dark primary text on surface", "fg": "#e7e9e8", "bg": "#1d2124", "kind": "text"},
+    {"name": "dark secondary text on page", "fg": "#bfc5c7", "bg": "#15181a", "kind": "text"},
+    {"name": "dark secondary text on surface", "fg": "#bfc5c7", "bg": "#1d2124", "kind": "text"},
+    {"name": "dark muted text on page", "fg": "#a1a8ab", "bg": "#15181a", "kind": "text"},
+    {"name": "dark muted text on surface", "fg": "#a1a8ab", "bg": "#1d2124", "kind": "text"},
+    {"name": "dark accent text on page", "fg": "#bbb27a", "bg": "#15181a", "kind": "text"},
+    {"name": "dark accent text on surface", "fg": "#bbb27a", "bg": "#1d2124", "kind": "text"},
+    {"name": "dark text on accent button", "fg": "#15181a", "bg": "#bbb27a", "kind": "text"},
+    {"name": "dark hairline and bracket on page", "fg": "#7d868b", "bg": "#15181a", "kind": "ui"},
+    {"name": "dark hairline and bracket on surface", "fg": "#7d868b", "bg": "#1d2124", "kind": "ui"},
+    {"name": "dark stratified bar on surface", "fg": "#bbb27a", "bg": "#1d2124", "kind": "ui"},
+    {"name": "dark PPI++ bar on surface", "fg": "#bfc5c7", "bg": "#1d2124", "kind": "ui"},
+    {"name": "dark focus ring on page", "fg": "#e7e9e8", "bg": "#15181a", "kind": "ui"}
+  ]
+}

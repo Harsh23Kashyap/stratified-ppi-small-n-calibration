@@ -1,0 +1,3450 @@
+{
+  "package": "stratified-ppi-llm-judge-evaluation",
+  "written": "2026-12-01",
+  "stage": "12, findings and claims",
+  "checker": "python3 tools/check_claims.py",
+  "placements": {
+    "first-screen": "may appear on the first screen or in any disclosure",
+    "disclosure": "may appear in any disclosure, not on the first screen",
+    "methods-and-limits": "only inside the methods and limits disclosure, beside the setup claims C25 to C28"
+  },
+  "sources": {
+    "PROTOCOL.md": "9da0baae4e14d97f30d53b4a9ed71d3e32464bc7492bc3a92c06be8291ce728f",
+    "BASELINE_FIDELITY.md": "ac46587734d6c7bb39142cd77adad24ba4befe860b6c692f8299cf97176b78e0",
+    "GAP.md": "b506d15cf6b308f15cd5178f96be15b75750f2304eb555dc551739c8b75c2716",
+    "results/exposure-ledger.md": "60fcc3bce21c6a447f9413f9bbf952e75c39406e9dc29e5610471e0e0d04a34d",
+    "results/freeze.json": "8630da626dfdeb259213fb77bcca46347c96c3f7a61178c7400257de8cbc7dbe",
+    "results/extension/run-001/config.json": "fc0326d6d89643cd4a011bb1b514edd43ef7ef0f833fd7746435464dbfbeec06",
+    "results/extension/analysis-001/cohort.json": "0a7163967fbf825cc3ebc0cc507aa6202c0db2b2eb5577c146b66d262189f72d",
+    "results/extension/analysis-001/per_system.json": "ad9ee3e133a7e5dcd45cd1b018087f62ba13ef84252406836f9c89c24ef3bdfb",
+    "results/extension-validation.json": "d444f80002cd1ac19dbfb0cf36d0ed82e0cad4606e6fac87554092d886fc4608",
+    "results/rerun.json": "895678a78b306e18bd6e4605474ee0edced0404702e15b5340988df0be2624cb",
+    "results/baseline/run-001/comparison.json": "f32fc05aa7147b1ad077db5f729d3b2e7f0f0ab979c7ca432936a7ff71da8820"
+  },
+  "label_checks": {
+    "separately implemented local validation": [
+      {
+        "source": "results/extension-validation.json#/passed",
+        "equals": true
+      },
+      {
+        "source": "results/extension-validation.json#/label",
+        "equals": "separately implemented local validation"
+      },
+      {
+        "source": "results/extension-validation.json#/comparison_with_producer/per_system_differences",
+        "op": "len",
+        "equals": 0
+      },
+      {
+        "source": "results/extension-validation.json#/comparison_with_producer/cohort_differences",
+        "op": "len",
+        "equals": 0
+      },
+      {
+        "source": "results/extension-validation.json#/independence/producer_modules_imported",
+        "op": "len",
+        "equals": 0
+      },
+      {
+        "source": "results/extension-validation.json#/inputs/results~1extension~1analysis-001~1cohort.json",
+        "equals": "0a7163967fbf825cc3ebc0cc507aa6202c0db2b2eb5577c146b66d262189f72d"
+      },
+      {
+        "source": "results/extension-validation.json#/inputs/results~1extension~1analysis-001~1per_system.json",
+        "equals": "ad9ee3e133a7e5dcd45cd1b018087f62ba13ef84252406836f9c89c24ef3bdfb"
+      },
+      {
+        "source": "results/extension-validation.json#/inputs/results~1extension~1run-001~1config.json",
+        "equals": "fc0326d6d89643cd4a011bb1b514edd43ef7ef0f833fd7746435464dbfbeec06"
+      }
+    ],
+    "clean rerun": [
+      {
+        "source": "results/rerun.json#/label",
+        "equals": "clean rerun"
+      },
+      {
+        "source": "results/rerun.json#/matched",
+        "equals": true
+      },
+      {
+        "source": "results/rerun.json#/differences",
+        "op": "len",
+        "equals": 0
+      },
+      {
+        "source": "results/rerun.json#/hashes/per_system.json/rerun",
+        "equals": "ad9ee3e133a7e5dcd45cd1b018087f62ba13ef84252406836f9c89c24ef3bdfb"
+      },
+      {
+        "source": "results/rerun.json#/hashes/primary/rerun_mean",
+        "equals": 0.2135520273555399
+      }
+    ],
+    "actual local execution": [
+      {
+        "source": "BASELINE_FIDELITY.md#Verdict",
+        "contains": "Evidence label: actual local execution"
+      }
+    ],
+    "locally frozen": [
+      {
+        "source": "results/freeze.json#/label",
+        "equals": "protocol"
+      },
+      {
+        "source": "results/freeze.json#/files/PROTOCOL.md",
+        "equals": "9da0baae4e14d97f30d53b4a9ed71d3e32464bc7492bc3a92c06be8291ce728f"
+      },
+      {
+        "source": "results/freeze.json#/files/results~1exposure-ledger.md",
+        "equals": "60fcc3bce21c6a447f9413f9bbf952e75c39406e9dc29e5610471e0e0d04a34d"
+      }
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "text": "On AttributedQA, how much of stratified PPI's narrower interval at 50 human labels is extra precision, and how much comes from variance estimates made on 5 labels per stratum?",
+      "label": "locally frozen",
+      "placement": "first-screen",
+      "evidence": [
+        "PROTOCOL.md#Question",
+        "results/extension/run-001/config.json#/n_grid",
+        "results/extension/run-001/config.json#/systems"
+      ],
+      "display_values": [
+        "50",
+        "5"
+      ],
+      "checks": [
+        {
+          "source": "PROTOCOL.md#Question",
+          "contains": "how much of StratPPI's width advantage at small n is precision"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "5",
+          "source": "results/extension/run-001/config.json#/systems",
+          "op": "min",
+          "each": "/allocations/proportional|K=10|n=50/labeled",
+          "flatten": true
+        },
+        {
+          "value": "5",
+          "source": "results/extension/run-001/config.json#/systems",
+          "op": "max",
+          "each": "/allocations/proportional|K=10|n=50/labeled",
+          "flatten": true
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "At 50 human labels, averaged over 18 AttributedQA systems, the stratified interval is 22.3 percent narrower than PPI++'s, while the two estimates have the same root mean squared error to four decimals, 0.0493.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "first-screen",
+      "evidence": [
+        "results/extension/analysis-001/cohort.json#/descriptive/reductions/strat_prop|K=10|n=50",
+        "results/extension/analysis-001/cohort.json#/descriptive/by_arm/ppi++|K=-|n=50",
+        "results/extension/analysis-001/cohort.json#/descriptive/by_arm/strat_prop|K=10|n=50",
+        "results/extension/analysis-001/cohort.json#/cohort",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "50",
+        "18",
+        "22.3",
+        "0.0493"
+      ],
+      "checks": [
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "18",
+          "source": "results/extension/analysis-001/cohort.json#/cohort",
+          "op": "len"
+        },
+        {
+          "value": "22.3",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/reductions/strat_prop|K=10|n=50/width_reduction_vs_ppi++",
+          "digits": 1
+        },
+        {
+          "value": "0.0493",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/by_arm/ppi++|K=-|n=50/rmse",
+          "digits": 4
+        },
+        {
+          "value": "0.0493",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/by_arm/strat_prop|K=10|n=50/rmse",
+          "digits": 4
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "At 500 labels the stratified interval is 13.1 percent narrower than PPI++'s and its root mean squared error is 11.4 percent lower.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "first-screen",
+      "evidence": [
+        "results/extension/analysis-001/cohort.json#/descriptive/reductions/strat_prop|K=10|n=500",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "500",
+        "13.1",
+        "11.4"
+      ],
+      "checks": [
+        {
+          "value": "500",
+          "source": "results/extension/run-001/config.json#/n_grid/6"
+        },
+        {
+          "value": "13.1",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/reductions/strat_prop|K=10|n=500/width_reduction_vs_ppi++",
+          "digits": 1
+        },
+        {
+          "value": "11.4",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/reductions/strat_prop|K=10|n=500/rmse_reduction_vs_ppi++",
+          "digits": 1
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "The control, PPI++, uses the same number of human labels and of autorater scores (3,000 - n) without strata; at 50 labels its interval averages 0.1851 wide, against 0.1439 for the stratified one.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "first-screen",
+      "evidence": [
+        "PROTOCOL.md#Control",
+        "results/extension/run-001/config.json#/unlabeled_total",
+        "results/extension/analysis-001/cohort.json#/descriptive/by_arm/ppi++|K=-|n=50",
+        "results/extension/analysis-001/cohort.json#/descriptive/by_arm/strat_prop|K=10|n=50"
+      ],
+      "display_values": [
+        "3,000",
+        "50",
+        "0.1851",
+        "0.1439"
+      ],
+      "checks": [
+        {
+          "source": "PROTOCOL.md#Control",
+          "contains": "with the same 3,000 - n unlabeled scores"
+        },
+        {
+          "value": "3,000",
+          "source": "results/extension/run-001/config.json#/unlabeled_total"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "0.1851",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/by_arm/ppi++|K=-|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.1439",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/by_arm/strat_prop|K=10|n=50/mean_width",
+          "digits": 4
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "text": "The primary endpoint, fixed before the run, is PPI++'s width calibration ratio minus the stratified interval's at 50 labels: it averages 0.214 over 18 of 18 systems (95 percent t interval 0.204 to 0.223) and meets its target, a mean of at least 0.05 with a lower limit of at least 0.03.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "first-screen",
+      "evidence": [
+        "PROTOCOL.md#Primary endpoint",
+        "results/extension/analysis-001/cohort.json#/primary",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "50",
+        "0.214",
+        "18",
+        "95",
+        "0.204",
+        "0.223",
+        "0.05",
+        "0.03"
+      ],
+      "checks": [
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "0.214",
+          "source": "results/extension/analysis-001/cohort.json#/primary/mean",
+          "digits": 3
+        },
+        {
+          "value": "18",
+          "source": "results/extension/analysis-001/cohort.json#/primary/valid_systems"
+        },
+        {
+          "value": "95",
+          "source": "PROTOCOL.md#Primary endpoint",
+          "match": "two-sided 95 percent t interval"
+        },
+        {
+          "value": "0.204",
+          "source": "results/extension/analysis-001/cohort.json#/primary/ci95/0",
+          "digits": 3
+        },
+        {
+          "value": "0.223",
+          "source": "results/extension/analysis-001/cohort.json#/primary/ci95/1",
+          "digits": 3
+        },
+        {
+          "value": "0.05",
+          "source": "PROTOCOL.md#Primary endpoint",
+          "match": "D-bar at least 0.05"
+        },
+        {
+          "value": "0.03",
+          "source": "PROTOCOL.md#Primary endpoint",
+          "match": "at least 0.03, the tie margin"
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/primary/classification",
+          "equals": "above target"
+        }
+      ]
+    },
+    {
+      "id": "C6",
+      "text": "The width calibration ratio divides an interval's mean width by 2 x 1.96 times the root mean squared error of its estimates over the same 3,000 trials, so it is near 1 when the stated width matches the real spread.",
+      "label": "locally frozen",
+      "placement": "first-screen",
+      "evidence": [
+        "PROTOCOL.md#Hypothesis",
+        "results/extension/run-001/config.json#/trials"
+      ],
+      "display_values": [
+        "2",
+        "1.96",
+        "3,000",
+        "1"
+      ],
+      "checks": [
+        {
+          "value": "2",
+          "source": "PROTOCOL.md#Hypothesis",
+          "match": "divided by 2 x 1.96 x RMSE"
+        },
+        {
+          "value": "1.96",
+          "source": "PROTOCOL.md#Hypothesis",
+          "match": "divided by 2 x 1.96 x RMSE"
+        },
+        {
+          "value": "3,000",
+          "source": "results/extension/run-001/config.json#/trials"
+        },
+        {
+          "value": "1",
+          "source": "PROTOCOL.md#Hypothesis",
+          "match": "R is close to 1"
+        }
+      ]
+    },
+    {
+      "id": "C7",
+      "text": "At 50 labels the ratio averages 0.957 for PPI++ and 0.744 for the stratified interval, and the gap lies between 0.171 and 0.239 on every one of the 18 systems.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "first-screen",
+      "evidence": [
+        "results/extension/analysis-001/cohort.json#/descriptive/by_arm/ppi++|K=-|n=50",
+        "results/extension/analysis-001/cohort.json#/descriptive/by_arm/strat_prop|K=10|n=50",
+        "results/extension/analysis-001/cohort.json#/primary/per_system",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "50",
+        "0.957",
+        "0.744",
+        "0.171",
+        "0.239",
+        "18"
+      ],
+      "checks": [
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "0.957",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/by_arm/ppi++|K=-|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.744",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/by_arm/strat_prop|K=10|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.171",
+          "source": "results/extension/analysis-001/cohort.json#/primary/per_system",
+          "op": "min",
+          "digits": 3
+        },
+        {
+          "value": "0.239",
+          "source": "results/extension/analysis-001/cohort.json#/primary/per_system",
+          "op": "max",
+          "digits": 3
+        },
+        {
+          "value": "18",
+          "source": "results/extension/analysis-001/cohort.json#/primary/per_system",
+          "op": "len"
+        }
+      ]
+    },
+    {
+      "id": "C8",
+      "text": "On one system, LLM-as-retriever (human-rated attribution rate 0.46), the stratified interval at 50 labels averages 0.1395 wide and PPI++'s 0.1787, with root mean squared errors of 0.0481 and 0.0478.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "first-screen",
+      "evidence": [
+        "results/extension/analysis-001/per_system.json#/LLM-as-retriever",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "0.46",
+        "50",
+        "0.1395",
+        "0.1787",
+        "0.0481",
+        "0.0478"
+      ],
+      "checks": [
+        {
+          "value": "0.46",
+          "source": "results/extension/analysis-001/per_system.json#/LLM-as-retriever/truth",
+          "digits": 2
+        },
+        {
+          "source": "results/extension/analysis-001/per_system.json#/LLM-as-retriever/role",
+          "equals": "cohort"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "0.1395",
+          "source": "results/extension/analysis-001/per_system.json#/LLM-as-retriever/arms/strat_prop|K=10|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.1787",
+          "source": "results/extension/analysis-001/per_system.json#/LLM-as-retriever/arms/ppi++|K=-|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.0481",
+          "source": "results/extension/analysis-001/per_system.json#/LLM-as-retriever/arms/strat_prop|K=10|n=50/rmse",
+          "digits": 4
+        },
+        {
+          "value": "0.0478",
+          "source": "results/extension/analysis-001/per_system.json#/LLM-as-retriever/arms/ppi++|K=-|n=50/rmse",
+          "digits": 4
+        }
+      ]
+    },
+    {
+      "id": "C9",
+      "text": "Unless stated otherwise, the stratified interval is StratPPI in the form that reproduces the paper's Figure 2, with K = 10 strata on the autorater score and the labels split evenly across them.",
+      "label": "locally frozen",
+      "placement": "disclosure",
+      "evidence": [
+        "PROTOCOL.md#Arms",
+        "BASELINE_FIDELITY.md#Reported",
+        "results/extension/run-001/config.json#/k_main"
+      ],
+      "display_values": [
+        "2",
+        "10"
+      ],
+      "checks": [
+        {
+          "source": "PROTOCOL.md#Arms",
+          "contains": "Published StratPPI, form V-noclip of BASELINE_FIDELITY.md"
+        },
+        {
+          "value": "2",
+          "source": "BASELINE_FIDELITY.md#Reported",
+          "match": "of Figure 2"
+        },
+        {
+          "value": "10",
+          "source": "results/extension/run-001/config.json#/k_main"
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "text": "Each trial draws n human labels and 3,000 - n autorater scores with replacement from one system's 1,000 labeled answers, and each system has 3,000 trials for every method, n and K.",
+      "label": "locally frozen",
+      "placement": "disclosure",
+      "evidence": [
+        "PROTOCOL.md#Design",
+        "results/extension/run-001/config.json#/unlabeled_total",
+        "results/extension/run-001/config.json#/trials",
+        "results/extension/run-001/config.json#/systems"
+      ],
+      "display_values": [
+        "3,000",
+        "1,000"
+      ],
+      "checks": [
+        {
+          "source": "PROTOCOL.md#Design",
+          "contains": "unlabeled scores with replacement from the population"
+        },
+        {
+          "value": "3,000",
+          "source": "results/extension/run-001/config.json#/unlabeled_total"
+        },
+        {
+          "value": "3,000",
+          "source": "results/extension/run-001/config.json#/trials"
+        },
+        {
+          "value": "1,000",
+          "source": "results/extension/run-001/config.json#/systems",
+          "op": "min",
+          "each": "/labeled_rows"
+        },
+        {
+          "value": "1,000",
+          "source": "results/extension/run-001/config.json#/systems",
+          "op": "max",
+          "each": "/labeled_rows"
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "text": "The gap shrinks as labels grow: 0.214 at n = 50, 0.149 at 75, 0.118 at 100, 0.078 at 150, 0.060 at 200, 0.042 at 300 and 0.019 at 500.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/cohort.json#/gap_by_n",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "0.214",
+        "50",
+        "0.149",
+        "75",
+        "0.118",
+        "100",
+        "0.078",
+        "150",
+        "0.060",
+        "200",
+        "0.042",
+        "300",
+        "0.019",
+        "500"
+      ],
+      "checks": [
+        {
+          "value": "0.214",
+          "source": "results/extension/analysis-001/cohort.json#/gap_by_n/50/mean",
+          "digits": 3
+        },
+        {
+          "value": "0.149",
+          "source": "results/extension/analysis-001/cohort.json#/gap_by_n/75/mean",
+          "digits": 3
+        },
+        {
+          "value": "0.118",
+          "source": "results/extension/analysis-001/cohort.json#/gap_by_n/100/mean",
+          "digits": 3
+        },
+        {
+          "value": "0.078",
+          "source": "results/extension/analysis-001/cohort.json#/gap_by_n/150/mean",
+          "digits": 3
+        },
+        {
+          "value": "0.060",
+          "source": "results/extension/analysis-001/cohort.json#/gap_by_n/200/mean",
+          "digits": 3
+        },
+        {
+          "value": "0.042",
+          "source": "results/extension/analysis-001/cohort.json#/gap_by_n/300/mean",
+          "digits": 3
+        },
+        {
+          "value": "0.019",
+          "source": "results/extension/analysis-001/cohort.json#/gap_by_n/500/mean",
+          "digits": 3
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "75",
+          "source": "results/extension/run-001/config.json#/n_grid/1"
+        },
+        {
+          "value": "100",
+          "source": "results/extension/run-001/config.json#/n_grid/2"
+        },
+        {
+          "value": "150",
+          "source": "results/extension/run-001/config.json#/n_grid/3"
+        },
+        {
+          "value": "200",
+          "source": "results/extension/run-001/config.json#/n_grid/4"
+        },
+        {
+          "value": "300",
+          "source": "results/extension/run-001/config.json#/n_grid/5"
+        },
+        {
+          "value": "500",
+          "source": "results/extension/run-001/config.json#/n_grid/6"
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "text": "It meets the target from n = 50 to 200, is inconclusive at n = 300, and is a tie at n = 500, where its 90 percent interval, 0.013 to 0.025, lies inside the 0.03 margin.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/cohort.json#/gap_by_n",
+        "PROTOCOL.md#Equivalence margin for a tie",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "50",
+        "200",
+        "300",
+        "500",
+        "90",
+        "0.013",
+        "0.025",
+        "0.03"
+      ],
+      "checks": [
+        {
+          "source": "results/extension/analysis-001/cohort.json#/gap_by_n/50/classification",
+          "equals": "above target"
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/gap_by_n/75/classification",
+          "equals": "above target"
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/gap_by_n/100/classification",
+          "equals": "above target"
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/gap_by_n/150/classification",
+          "equals": "above target"
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/gap_by_n/200/classification",
+          "equals": "above target"
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/gap_by_n/300/classification",
+          "equals": "inconclusive"
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/gap_by_n/500/classification",
+          "equals": "tie"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "200",
+          "source": "results/extension/run-001/config.json#/n_grid/4"
+        },
+        {
+          "value": "300",
+          "source": "results/extension/run-001/config.json#/n_grid/5"
+        },
+        {
+          "value": "500",
+          "source": "results/extension/run-001/config.json#/n_grid/6"
+        },
+        {
+          "value": "90",
+          "source": "PROTOCOL.md#Equivalence margin for a tie",
+          "match": "a 90 percent t interval"
+        },
+        {
+          "value": "0.013",
+          "source": "results/extension/analysis-001/cohort.json#/gap_by_n/500/ci90/0",
+          "digits": 3
+        },
+        {
+          "value": "0.025",
+          "source": "results/extension/analysis-001/cohort.json#/gap_by_n/500/ci90/1",
+          "digits": 3
+        },
+        {
+          "value": "0.03",
+          "source": "PROTOCOL.md#Equivalence margin for a tie",
+          "match": "0.03 on the calibration ratio"
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "text": "The answer table fixed before the run gives \"variance artifact\": at 50 labels the extra narrowness comes from the variance estimate, and the estimates themselves are centred on the target.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "PROTOCOL.md#Method",
+        "results/extension/analysis-001/cohort.json#/answer",
+        "results/extension/analysis-001/cohort.json#/conditions",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "50"
+      ],
+      "checks": [
+        {
+          "source": "PROTOCOL.md#Method",
+          "contains": "| Variance artifact |"
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/answer",
+          "equals": "variance artifact"
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/conditions/a_ratio_at_most_0.90/met",
+          "equals": true
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/conditions/b_coverage_at_most_0.93/met",
+          "equals": true
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/conditions/c_gap_within_0.03_at_n500/met",
+          "equals": true
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/conditions/d_true_variance_coverage_at_least_0.94/met",
+          "equals": true
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "text": "Capping the strata at K = 5 for 50 labels, the primary remedy, raises the stratified interval's coverage to 89.5 percent, short of the 93.5 percent bar, while keeping all of its precision gain over classical.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/cohort.json#/remedies/strat_prop|k_cap|n=50",
+        "PROTOCOL.md#Method",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "5",
+        "50",
+        "89.5",
+        "93.5"
+      ],
+      "checks": [
+        {
+          "value": "5",
+          "source": "results/extension/analysis-001/cohort.json#/remedies/strat_prop|k_cap|n=50/arm",
+          "match": "K=5"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "89.5",
+          "source": "results/extension/analysis-001/cohort.json#/remedies/strat_prop|k_cap|n=50/coverage/mean",
+          "scale": 100,
+          "digits": 1
+        },
+        {
+          "value": "93.5",
+          "source": "PROTOCOL.md#Method",
+          "match": "at least 0.935",
+          "scale": 100,
+          "digits": 1
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/remedies/strat_prop|k_cap|n=50/restores_coverage",
+          "equals": false
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/remedies/strat_prop|k_cap|n=50/rmse_gain_retained/share",
+          "at_least": 1
+        }
+      ]
+    },
+    {
+      "id": "C15",
+      "text": "Variance divisors of n_k - 1 with a Welch t quantile raise the stratified interval's coverage to 91.4 percent at 50 labels.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "PROTOCOL.md#Arms",
+        "results/extension/analysis-001/cohort.json#/remedies/strat_prop|welch|n=50",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "1",
+        "91.4",
+        "50"
+      ],
+      "checks": [
+        {
+          "value": "1",
+          "source": "PROTOCOL.md#Arms",
+          "match": "divisors n_k - 1"
+        },
+        {
+          "value": "91.4",
+          "source": "results/extension/analysis-001/cohort.json#/remedies/strat_prop|welch|n=50/coverage/mean",
+          "scale": 100,
+          "digits": 1
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        }
+      ]
+    },
+    {
+      "id": "C16",
+      "text": "A per-stratum variance floor at the uniform-prior rate covers 97.7 percent at 50 labels and meets the protocol's deployable rule, but its interval averages 1.233 times PPI++'s width.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/cohort.json#/remedies/strat_prop|floor|n=50",
+        "results/extension/analysis-001/cohort.json#/deployable_remedies_n50",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "97.7",
+        "50",
+        "1.233"
+      ],
+      "checks": [
+        {
+          "value": "97.7",
+          "source": "results/extension/analysis-001/cohort.json#/remedies/strat_prop|floor|n=50/coverage/mean",
+          "scale": 100,
+          "digits": 1
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "1.233",
+          "source": "results/extension/analysis-001/cohort.json#/remedies/strat_prop|floor|n=50/width_relative_to_ppi++",
+          "digits": 3
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/remedies/strat_prop|floor|n=50/deployable",
+          "equals": true
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/deployable_remedies_n50",
+          "equals": [
+            "strat_prop|floor|n=50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C17",
+      "text": "No tested remedy reaches 93.5 percent coverage at 50 labels while staying narrower than PPI++, under either allocation.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/cohort.json#/remedies",
+        "PROTOCOL.md#Method",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "93.5",
+        "50"
+      ],
+      "checks": [
+        {
+          "value": "93.5",
+          "source": "PROTOCOL.md#Method",
+          "match": "at least 0.935",
+          "scale": 100,
+          "digits": 1
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/remedies/strat_prop|k_cap|n=50/coverage/mean",
+          "below": 0.935
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/remedies/strat_prop|welch|n=50/coverage/mean",
+          "below": 0.935
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/remedies/strat_prop|floor|n=50/width_relative_to_ppi++",
+          "at_least": 1
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/remedies/strat_heur|k_cap|n=50/coverage/mean",
+          "below": 0.935
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/remedies/strat_heur|welch|n=50/systems",
+          "equals": 0
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/remedies/strat_heur|floor|n=50/width_relative_to_ppi++",
+          "at_least": 1
+        }
+      ]
+    },
+    {
+      "id": "C18",
+      "text": "On the 18 systems under this study's design, the paper's own measure, width reduction against the classical interval, is 46.5 percent for the stratified interval and 31.2 percent for PPI++ at 50 labels, while both cut the root mean squared error by 28.7 percent.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/cohort.json#/descriptive/reductions/strat_prop|K=10|n=50",
+        "results/extension/analysis-001/cohort.json#/descriptive/reductions/ppi++|K=-|n=50",
+        "results/extension/analysis-001/cohort.json#/cohort",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "18",
+        "46.5",
+        "31.2",
+        "50",
+        "28.7"
+      ],
+      "checks": [
+        {
+          "value": "18",
+          "source": "results/extension/analysis-001/cohort.json#/cohort",
+          "op": "len"
+        },
+        {
+          "value": "46.5",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/reductions/strat_prop|K=10|n=50/width_reduction_vs_classical",
+          "digits": 1
+        },
+        {
+          "value": "31.2",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/reductions/ppi++|K=-|n=50/width_reduction_vs_classical",
+          "digits": 1
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "28.7",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/reductions/strat_prop|K=10|n=50/rmse_reduction_vs_classical",
+          "digits": 1
+        },
+        {
+          "value": "28.7",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/reductions/ppi++|K=-|n=50/rmse_reduction_vs_classical",
+          "digits": 1
+        }
+      ]
+    },
+    {
+      "id": "C19",
+      "text": "At 100 labels the stratified interval's ratio falls from 0.963 to 0.936, 0.868 and 0.754 as K rises from 2 to 5, 10 and 20, and it falls at every step on 16 of 18 systems.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/cohort.json#/descriptive/k_sweep_n100",
+        "results/extension/run-001/config.json#/k_sweep",
+        "results/extension/run-001/config.json#/k_sweep_n",
+        "results/extension/run-001/config.json#/k_main",
+        "results/extension/analysis-001/cohort.json#/cohort"
+      ],
+      "display_values": [
+        "100",
+        "0.963",
+        "0.936",
+        "0.868",
+        "0.754",
+        "2",
+        "5",
+        "10",
+        "20",
+        "16",
+        "18"
+      ],
+      "checks": [
+        {
+          "value": "100",
+          "source": "results/extension/run-001/config.json#/k_sweep_n"
+        },
+        {
+          "value": "0.963",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/k_sweep_n100/mean_ratio/2",
+          "digits": 3
+        },
+        {
+          "value": "0.936",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/k_sweep_n100/mean_ratio/5",
+          "digits": 3
+        },
+        {
+          "value": "0.868",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/k_sweep_n100/mean_ratio/10",
+          "digits": 3
+        },
+        {
+          "value": "0.754",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/k_sweep_n100/mean_ratio/20",
+          "digits": 3
+        },
+        {
+          "value": "2",
+          "source": "results/extension/run-001/config.json#/k_sweep/0"
+        },
+        {
+          "value": "5",
+          "source": "results/extension/run-001/config.json#/k_sweep/1"
+        },
+        {
+          "value": "10",
+          "source": "results/extension/run-001/config.json#/k_main"
+        },
+        {
+          "value": "20",
+          "source": "results/extension/run-001/config.json#/k_sweep/2"
+        },
+        {
+          "value": "16",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/k_sweep_n100/systems_falling_at_every_step"
+        },
+        {
+          "value": "18",
+          "source": "results/extension/analysis-001/cohort.json#/cohort",
+          "op": "len"
+        }
+      ]
+    },
+    {
+      "id": "C20",
+      "text": "Heuristic allocation, which gives the most confident strata as few as 1 label at n = 50, has a ratio 0.072 lower than proportional allocation on average (95 percent t interval 0.044 to 0.101).",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/run-001/config.json#/systems",
+        "results/extension/run-001/config.json#/n_grid",
+        "results/extension/analysis-001/cohort.json#/holm_family/0",
+        "PROTOCOL.md#Primary endpoint"
+      ],
+      "display_values": [
+        "1",
+        "50",
+        "0.072",
+        "95",
+        "0.044",
+        "0.101"
+      ],
+      "checks": [
+        {
+          "value": "1",
+          "source": "results/extension/run-001/config.json#/systems",
+          "op": "min",
+          "each": "/allocations/heuristic|K=10|n=50/labeled",
+          "flatten": true
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/holm_family/0/id",
+          "equals": "H1"
+        },
+        {
+          "value": "0.072",
+          "source": "results/extension/analysis-001/cohort.json#/holm_family/0/mean",
+          "scale": -1,
+          "digits": 3
+        },
+        {
+          "value": "95",
+          "source": "PROTOCOL.md#Primary endpoint",
+          "match": "two-sided 95 percent t interval"
+        },
+        {
+          "value": "0.044",
+          "source": "results/extension/analysis-001/cohort.json#/holm_family/0/ci95/1",
+          "scale": -1,
+          "digits": 3
+        },
+        {
+          "value": "0.101",
+          "source": "results/extension/analysis-001/cohort.json#/holm_family/0/ci95/0",
+          "scale": -1,
+          "digits": 3
+        }
+      ]
+    },
+    {
+      "id": "C21",
+      "text": "All five secondary predictions fixed before the run held after Holm adjustment at a familywise level of 0.05.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/cohort.json#/holm_family",
+        "PROTOCOL.md#Secondary measures"
+      ],
+      "display_values": [
+        "0.05"
+      ],
+      "checks": [
+        {
+          "source": "results/extension/analysis-001/cohort.json#/holm_family",
+          "op": "len",
+          "equals": 5
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/holm_family",
+          "op": "count",
+          "where": {
+            "supported": true
+          },
+          "equals": 5
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/holm_family",
+          "op": "max",
+          "each": "/p_holm",
+          "below": 0.05
+        },
+        {
+          "value": "0.05",
+          "source": "PROTOCOL.md#Secondary measures",
+          "match": "familywise 0.05"
+        }
+      ]
+    },
+    {
+      "id": "C22",
+      "text": "Under this study's design, the stratified interval in its published form covers the true rate in 84.4 percent of trials at 50 labels, averaged over the 18 systems (83.0 to 85.2 by system), against 93.5 percent for PPI++.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "methods-and-limits",
+      "evidence": [
+        "results/extension/analysis-001/cohort.json#/descriptive/by_arm/strat_prop|K=10|n=50",
+        "results/extension/analysis-001/cohort.json#/descriptive/by_arm/ppi++|K=-|n=50",
+        "results/extension/analysis-001/per_system.json",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "84.4",
+        "50",
+        "18",
+        "83.0",
+        "85.2",
+        "93.5"
+      ],
+      "checks": [
+        {
+          "value": "84.4",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/by_arm/strat_prop|K=10|n=50/coverage",
+          "scale": 100,
+          "digits": 1
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "18",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/by_arm/strat_prop|K=10|n=50/systems"
+        },
+        {
+          "value": "83.0",
+          "source": "results/extension/analysis-001/per_system.json",
+          "op": "min",
+          "where": {
+            "role": "cohort"
+          },
+          "each": "/arms/strat_prop|K=10|n=50/coverage",
+          "scale": 100,
+          "digits": 1
+        },
+        {
+          "value": "85.2",
+          "source": "results/extension/analysis-001/per_system.json",
+          "op": "max",
+          "where": {
+            "role": "cohort"
+          },
+          "each": "/arms/strat_prop|K=10|n=50/coverage",
+          "scale": 100,
+          "digits": 1
+        },
+        {
+          "value": "93.5",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/by_arm/ppi++|K=-|n=50/coverage",
+          "scale": 100,
+          "digits": 1
+        }
+      ]
+    },
+    {
+      "id": "C23",
+      "text": "Rebuilt around the same estimates with their true spread, that interval covers 95.1 percent, so the estimates are centred and the shortfall is in the stated width.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "methods-and-limits",
+      "evidence": [
+        "results/extension/analysis-001/cohort.json#/descriptive/by_arm/strat_prop|K=10|n=50",
+        "results/extension/analysis-001/cohort.json#/conditions/d_true_variance_coverage_at_least_0.94"
+      ],
+      "display_values": [
+        "95.1"
+      ],
+      "checks": [
+        {
+          "value": "95.1",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/by_arm/strat_prop|K=10|n=50/true_variance_coverage",
+          "scale": 100,
+          "digits": 1
+        },
+        {
+          "source": "results/extension/analysis-001/cohort.json#/conditions/d_true_variance_coverage_at_least_0.94/met",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "C24",
+      "text": "On RTR-10, the system in the paper's own figure, the same design gives the stratified interval 85.1 percent coverage at 50 labels and PPI++ 93.0 percent.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "methods-and-limits",
+      "evidence": [
+        "results/extension/analysis-001/per_system.json#/RTR-10",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "85.1",
+        "50",
+        "93.0"
+      ],
+      "checks": [
+        {
+          "source": "results/extension/analysis-001/per_system.json#/RTR-10/role",
+          "equals": "development"
+        },
+        {
+          "value": "85.1",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-10/arms/strat_prop|K=10|n=50/coverage",
+          "scale": 100,
+          "digits": 1
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "93.0",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-10/arms/ppi++|K=-|n=50/coverage",
+          "scale": 100,
+          "digits": 1
+        }
+      ]
+    },
+    {
+      "id": "C25",
+      "text": "This study draws labels with replacement from each system's 1,000 labeled answers, so the true rate is known, while the paper draws them without replacement from a pool of 3,000 rows, 2,000 of which carry no human label, and reports interval widths only.",
+      "label": "locally frozen",
+      "placement": "methods-and-limits",
+      "evidence": [
+        "PROTOCOL.md#Design",
+        "BASELINE_FIDELITY.md#Reported",
+        "BASELINE_FIDELITY.md#Ours",
+        "results/extension/run-001/config.json#/systems"
+      ],
+      "display_values": [
+        "1,000",
+        "3,000",
+        "2,000"
+      ],
+      "checks": [
+        {
+          "source": "PROTOCOL.md#Design",
+          "contains": "with replacement from the population"
+        },
+        {
+          "source": "PROTOCOL.md#Design",
+          "contains": "labels drawn without replacement from a fixed pool, target unknown"
+        },
+        {
+          "source": "BASELINE_FIDELITY.md#Reported",
+          "contains": "It reports no coverage and no RMSE."
+        },
+        {
+          "value": "1,000",
+          "source": "results/extension/run-001/config.json#/systems",
+          "op": "min",
+          "each": "/labeled_rows"
+        },
+        {
+          "value": "3,000",
+          "source": "BASELINE_FIDELITY.md#Ours",
+          "match": "a pool of 3,000 rows"
+        },
+        {
+          "value": "2,000",
+          "source": "BASELINE_FIDELITY.md#Ours",
+          "match": "plus 2,000 unlabeled rows"
+        }
+      ]
+    },
+    {
+      "id": "C26",
+      "text": "The paper does not state the variance divisor, the minimum labels per stratum or whether lambda_k is clipped to [0, 1], so this study used the combination that reproduces its Figure 2 widths.",
+      "label": "actual local execution",
+      "placement": "methods-and-limits",
+      "evidence": [
+        "GAP.md#Reproducible here",
+        "BASELINE_FIDELITY.md#Reported",
+        "BASELINE_FIDELITY.md#Verdict"
+      ],
+      "display_values": [
+        "0",
+        "1",
+        "2"
+      ],
+      "checks": [
+        {
+          "source": "GAP.md#Reproducible here",
+          "contains": "Several choices that matter at small n_k are not in the paper"
+        },
+        {
+          "value": "0",
+          "source": "GAP.md#Reproducible here",
+          "match": "whether lambda_k is clipped to [0, 1]"
+        },
+        {
+          "value": "1",
+          "source": "GAP.md#Reproducible here",
+          "match": "whether lambda_k is clipped to [0, 1]"
+        },
+        {
+          "value": "2",
+          "source": "BASELINE_FIDELITY.md#Reported",
+          "match": "of Figure 2"
+        },
+        {
+          "source": "BASELINE_FIDELITY.md#Verdict",
+          "contains": "V-noclip is the published form of StratPPI for the extension"
+        }
+      ]
+    },
+    {
+      "id": "C27",
+      "text": "The paper states that its coverage guarantees are asymptotic; at 50 labels and 10 strata each stratum gets 5 labels, and on average 5.45 of the 10 strata drew labels that all agree, which sets that stratum's variance estimate to zero.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "methods-and-limits",
+      "evidence": [
+        "GAP.md#Demonstrated",
+        "GAP.md#Weakness",
+        "results/extension/run-001/config.json#/k_main",
+        "results/extension/run-001/config.json#/systems",
+        "results/extension/run-001/config.json#/n_grid",
+        "results/extension/analysis-001/cohort.json#/descriptive/by_arm/strat_prop|K=10|n=50"
+      ],
+      "display_values": [
+        "50",
+        "10",
+        "5",
+        "5.45"
+      ],
+      "checks": [
+        {
+          "source": "GAP.md#Demonstrated",
+          "contains": "The theory is asymptotic."
+        },
+        {
+          "source": "GAP.md#Weakness",
+          "contains": "a stratum whose few labels all agree has a plug-in variance of exactly zero"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "10",
+          "source": "results/extension/run-001/config.json#/k_main"
+        },
+        {
+          "value": "5",
+          "source": "results/extension/run-001/config.json#/systems",
+          "op": "min",
+          "each": "/allocations/proportional|K=10|n=50/labeled",
+          "flatten": true
+        },
+        {
+          "value": "5",
+          "source": "results/extension/run-001/config.json#/systems",
+          "op": "max",
+          "each": "/allocations/proportional|K=10|n=50/labeled",
+          "flatten": true
+        },
+        {
+          "value": "5.45",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/by_arm/strat_prop|K=10|n=50/mean_zero_strata",
+          "digits": 2
+        }
+      ]
+    },
+    {
+      "id": "C28",
+      "text": "Under the same design, clipping lambda_k, as the ppi_py library does for PPI++, gives 89.6 percent coverage at 50 labels, but that form misses the published widths: 46 of 60 reductions fall within 3.0 points.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "methods-and-limits",
+      "evidence": [
+        "results/extension/analysis-001/cohort.json#/descriptive/by_arm/strat_prop_clip|K=10|n=50",
+        "results/baseline/run-001/comparison.json#/P",
+        "BASELINE_FIDELITY.md#Tolerance",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "89.6",
+        "50",
+        "46",
+        "60",
+        "3.0"
+      ],
+      "checks": [
+        {
+          "value": "89.6",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/by_arm/strat_prop_clip|K=10|n=50/coverage",
+          "scale": 100,
+          "digits": 1
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "46",
+          "source": "results/baseline/run-001/comparison.json#/P/checks",
+          "op": "count",
+          "where": {
+            "method": [
+              "ppi++",
+              "stratppi_prop",
+              "stratppi_heur"
+            ],
+            "ok": true
+          }
+        },
+        {
+          "value": "60",
+          "source": "results/baseline/run-001/comparison.json#/P/checks",
+          "op": "count",
+          "where": {
+            "method": [
+              "ppi++",
+              "stratppi_prop",
+              "stratppi_heur"
+            ]
+          }
+        },
+        {
+          "value": "3.0",
+          "source": "BASELINE_FIDELITY.md#Tolerance",
+          "match": "within 3.0 percentage points"
+        }
+      ]
+    },
+    {
+      "id": "C29",
+      "text": "At 500 labels, 50 per stratum, the stratified interval covers 94.3 percent and PPI++ 94.6 percent.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "methods-and-limits",
+      "evidence": [
+        "results/extension/analysis-001/cohort.json#/descriptive/by_arm/strat_prop|K=10|n=500",
+        "results/extension/analysis-001/cohort.json#/descriptive/by_arm/ppi++|K=-|n=500",
+        "results/extension/run-001/config.json#/systems",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "500",
+        "50",
+        "94.3",
+        "94.6"
+      ],
+      "checks": [
+        {
+          "value": "500",
+          "source": "results/extension/run-001/config.json#/n_grid/6"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/systems",
+          "op": "min",
+          "each": "/allocations/proportional|K=10|n=500/labeled",
+          "flatten": true
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/systems",
+          "op": "max",
+          "each": "/allocations/proportional|K=10|n=500/labeled",
+          "flatten": true
+        },
+        {
+          "value": "94.3",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/by_arm/strat_prop|K=10|n=500/coverage",
+          "scale": 100,
+          "digits": 1
+        },
+        {
+          "value": "94.6",
+          "source": "results/extension/analysis-001/cohort.json#/descriptive/by_arm/ppi++|K=-|n=500/coverage",
+          "scale": 100,
+          "digits": 1
+        }
+      ]
+    },
+    {
+      "id": "C30",
+      "text": "These results cover AttributedQA with its AutoAIS autorater score, 18 systems answering the same 1,000 questions, n from 50 to 500 and K from 2 to 20; they say nothing about Seahorse, Galaxy, Chatbot Arena or other autoraters.",
+      "label": "locally frozen",
+      "placement": "methods-and-limits",
+      "evidence": [
+        "PROTOCOL.md#Application and publication boundary",
+        "results/extension/analysis-001/cohort.json#/cohort",
+        "results/extension-validation.json#/checks/11",
+        "results/extension/run-001/config.json#/n_grid",
+        "results/extension/run-001/config.json#/k_sweep"
+      ],
+      "display_values": [
+        "18",
+        "1,000",
+        "50",
+        "500",
+        "2",
+        "20"
+      ],
+      "checks": [
+        {
+          "source": "PROTOCOL.md#Application and publication boundary",
+          "contains": "n from 50 to 500 and K from 2 to 20"
+        },
+        {
+          "value": "18",
+          "source": "results/extension/analysis-001/cohort.json#/cohort",
+          "op": "len"
+        },
+        {
+          "value": "1,000",
+          "source": "results/extension-validation.json#/checks/11/name",
+          "match": "1,000 labeled questions"
+        },
+        {
+          "source": "results/extension-validation.json#/checks/11/ok",
+          "equals": true
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "500",
+          "source": "results/extension/run-001/config.json#/n_grid/6"
+        },
+        {
+          "value": "2",
+          "source": "results/extension/run-001/config.json#/k_sweep/0"
+        },
+        {
+          "value": "20",
+          "source": "results/extension/run-001/config.json#/k_sweep/2"
+        }
+      ]
+    },
+    {
+      "id": "C31",
+      "text": "The 18 systems were fixed by a rule before the run and nothing was computed on them before the seal, but their label counts and attribution rates had been seen, so they are not an unseen test set.",
+      "label": "locally frozen",
+      "placement": "methods-and-limits",
+      "evidence": [
+        "PROTOCOL.md#Evaluation cohort",
+        "results/exposure-ledger.md#Stage 2, scout (30 Nov 2026)",
+        "results/extension/analysis-001/cohort.json#/cohort"
+      ],
+      "display_values": [
+        "18"
+      ],
+      "checks": [
+        {
+          "value": "18",
+          "source": "results/extension/analysis-001/cohort.json#/cohort",
+          "op": "len"
+        },
+        {
+          "source": "PROTOCOL.md#Evaluation cohort",
+          "contains": "never as unseen"
+        },
+        {
+          "source": "results/exposure-ledger.md#Stage 2, scout (30 Nov 2026)",
+          "contains": "the attribution rates of every system, were seen"
+        }
+      ]
+    },
+    {
+      "id": "C32",
+      "text": "Not yet run: a rerun on a second machine under the protocol's cross-platform tolerance.",
+      "label": "unrun",
+      "placement": "methods-and-limits",
+      "evidence": [
+        "PROTOCOL.md#Rerun tolerance",
+        "results/rerun.json#/environment"
+      ],
+      "display_values": [],
+      "checks": [
+        {
+          "source": "PROTOCOL.md#Rerun tolerance",
+          "contains": "Another machine or platform"
+        },
+        {
+          "source": "results/rerun.json#/environment",
+          "contains": "same machine and lockfile as the first run"
+        }
+      ]
+    },
+    {
+      "id": "C33",
+      "text": "A variant that draws labels without replacement from each system's 1,000 labeled answers, which would score the paper's kind of sampling against a known rate, is proposed and not yet written.",
+      "label": "proposed",
+      "placement": "methods-and-limits",
+      "evidence": [
+        "results/extension/run-001/config.json#/systems"
+      ],
+      "display_values": [
+        "1,000"
+      ],
+      "checks": [
+        {
+          "value": "1,000",
+          "source": "results/extension/run-001/config.json#/systems",
+          "op": "min",
+          "each": "/labeled_rows"
+        }
+      ]
+    },
+    {
+      "id": "C34",
+      "text": "An independent reimplementation of StratPPI, run on RTR-10 under the paper's own sampling design, reproduces all 60 width reductions in the paper's Figure 2 within 3.0 percentage points, the tolerance set before running, with a largest deviation of 1.4 points.",
+      "label": "actual local execution",
+      "placement": "disclosure",
+      "evidence": [
+        "results/baseline/run-001/comparison.json#/V-noclip",
+        "BASELINE_FIDELITY.md#Reported",
+        "BASELINE_FIDELITY.md#Tolerance"
+      ],
+      "display_values": [
+        "60",
+        "2",
+        "3.0",
+        "1.4"
+      ],
+      "checks": [
+        {
+          "value": "60",
+          "source": "results/baseline/run-001/comparison.json#/V-noclip/checks",
+          "op": "count",
+          "where": {
+            "method": [
+              "ppi++",
+              "stratppi_prop",
+              "stratppi_heur"
+            ],
+            "ok": true
+          }
+        },
+        {
+          "value": "60",
+          "source": "results/baseline/run-001/comparison.json#/V-noclip/checks",
+          "op": "count",
+          "where": {
+            "method": [
+              "ppi++",
+              "stratppi_prop",
+              "stratppi_heur"
+            ]
+          }
+        },
+        {
+          "source": "results/baseline/run-001/comparison.json#/V-noclip/within_tolerance",
+          "equals": true
+        },
+        {
+          "value": "2",
+          "source": "BASELINE_FIDELITY.md#Reported",
+          "match": "of Figure 2"
+        },
+        {
+          "value": "3.0",
+          "source": "BASELINE_FIDELITY.md#Tolerance",
+          "match": "within 3.0 percentage points"
+        },
+        {
+          "value": "1.4",
+          "source": "results/baseline/run-001/comparison.json#/V-noclip/checks",
+          "op": "abs_max",
+          "where": {
+            "method": [
+              "ppi++",
+              "stratppi_prop",
+              "stratppi_heur"
+            ]
+          },
+          "each": "/deviation",
+          "digits": 1
+        }
+      ]
+    },
+    {
+      "id": "C35",
+      "text": "At n = 50 it gives reductions of 23.8, 40.3 and 46.7 percent for PPI++ and the proportional and heuristic stratified intervals, against 23.4, 39.5 and 46.2 read from the figure.",
+      "label": "actual local execution",
+      "placement": "disclosure",
+      "evidence": [
+        "results/baseline/run-001/comparison.json#/V-noclip/checks/20",
+        "results/baseline/run-001/comparison.json#/V-noclip/checks/21",
+        "results/baseline/run-001/comparison.json#/V-noclip/checks/22"
+      ],
+      "display_values": [
+        "50",
+        "23.8",
+        "40.3",
+        "46.7",
+        "23.4",
+        "39.5",
+        "46.2"
+      ],
+      "checks": [
+        {
+          "source": "results/baseline/run-001/comparison.json#/V-noclip/checks/20/method",
+          "equals": "ppi++"
+        },
+        {
+          "source": "results/baseline/run-001/comparison.json#/V-noclip/checks/21/method",
+          "equals": "stratppi_prop"
+        },
+        {
+          "source": "results/baseline/run-001/comparison.json#/V-noclip/checks/22/method",
+          "equals": "stratppi_heur"
+        },
+        {
+          "value": "50",
+          "source": "results/baseline/run-001/comparison.json#/V-noclip/checks/20/n"
+        },
+        {
+          "source": "results/baseline/run-001/comparison.json#/V-noclip/checks/21/n",
+          "equals": 50
+        },
+        {
+          "source": "results/baseline/run-001/comparison.json#/V-noclip/checks/22/n",
+          "equals": 50
+        },
+        {
+          "value": "23.8",
+          "source": "results/baseline/run-001/comparison.json#/V-noclip/checks/20/ours",
+          "digits": 1
+        },
+        {
+          "value": "40.3",
+          "source": "results/baseline/run-001/comparison.json#/V-noclip/checks/21/ours",
+          "digits": 1
+        },
+        {
+          "value": "46.7",
+          "source": "results/baseline/run-001/comparison.json#/V-noclip/checks/22/ours",
+          "digits": 1
+        },
+        {
+          "value": "23.4",
+          "source": "results/baseline/run-001/comparison.json#/V-noclip/checks/20/published",
+          "digits": 1
+        },
+        {
+          "value": "39.5",
+          "source": "results/baseline/run-001/comparison.json#/V-noclip/checks/21/published",
+          "digits": 1
+        },
+        {
+          "value": "46.2",
+          "source": "results/baseline/run-001/comparison.json#/V-noclip/checks/22/published",
+          "digits": 1
+        }
+      ]
+    },
+    {
+      "id": "C36",
+      "text": "Its classical interval widths match the figure within 0.37 percent at all 20 values of n.",
+      "label": "actual local execution",
+      "placement": "disclosure",
+      "evidence": [
+        "results/baseline/run-001/comparison.json#/V-noclip/checks"
+      ],
+      "display_values": [
+        "0.37",
+        "20"
+      ],
+      "checks": [
+        {
+          "value": "0.37",
+          "source": "results/baseline/run-001/comparison.json#/V-noclip/checks",
+          "op": "abs_max",
+          "where": {
+            "method": "classical_width"
+          },
+          "each": "/relative_error",
+          "scale": 100,
+          "digits": 2
+        },
+        {
+          "value": "20",
+          "source": "results/baseline/run-001/comparison.json#/V-noclip/checks",
+          "op": "count",
+          "where": {
+            "method": "classical_width",
+            "ok": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C37",
+      "text": "A validator written by a separate agent from the protocol and the raw trial files, importing none of the study code, recomputed 23,839 per-system values and 1,296 cohort values with 0 differences and rejected 21 of 21 planted corruptions.",
+      "label": "separately implemented local validation",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension-validation.json#/comparison_with_producer",
+        "results/extension-validation.json#/corruption_tests",
+        "results/extension-validation.json#/independence"
+      ],
+      "display_values": [
+        "23,839",
+        "1,296",
+        "0",
+        "21"
+      ],
+      "checks": [
+        {
+          "value": "23,839",
+          "source": "results/extension-validation.json#/comparison_with_producer/per_system_values_compared"
+        },
+        {
+          "value": "1,296",
+          "source": "results/extension-validation.json#/comparison_with_producer/cohort_values_compared"
+        },
+        {
+          "value": "0",
+          "source": "results/extension-validation.json#/comparison_with_producer/per_system_differences",
+          "op": "len"
+        },
+        {
+          "value": "0",
+          "source": "results/extension-validation.json#/comparison_with_producer/cohort_differences",
+          "op": "len"
+        },
+        {
+          "value": "21",
+          "source": "results/extension-validation.json#/corruption_tests",
+          "op": "len"
+        },
+        {
+          "value": "21",
+          "source": "results/extension-validation.json#/corruption_tests",
+          "op": "count",
+          "where": {
+            "rejected": true
+          }
+        },
+        {
+          "source": "results/extension-validation.json#/independence/producer_modules_imported",
+          "op": "len",
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "C38",
+      "text": "Its own simulation of all 19 systems at n = 50, with 2,000 trials and its own seeds, matched the run within 4 combined Monte Carlo standard errors on coverage and on the ratio for all 152 pairs of system and interval, 8 intervals per system.",
+      "label": "separately implemented local validation",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension-validation.json#/resimulation"
+      ],
+      "display_values": [
+        "19",
+        "50",
+        "2,000",
+        "4",
+        "152",
+        "8"
+      ],
+      "checks": [
+        {
+          "value": "19",
+          "source": "results/extension-validation.json#/resimulation/systems",
+          "op": "len"
+        },
+        {
+          "value": "50",
+          "source": "results/extension-validation.json#/resimulation/n"
+        },
+        {
+          "value": "2,000",
+          "source": "results/extension-validation.json#/resimulation/trials"
+        },
+        {
+          "value": "4",
+          "source": "results/extension-validation.json#/resimulation/tolerance",
+          "match": "4 combined Monte Carlo s.e."
+        },
+        {
+          "value": "152",
+          "source": "results/extension-validation.json#/resimulation/rows",
+          "op": "len"
+        },
+        {
+          "value": "152",
+          "source": "results/extension-validation.json#/resimulation/rows",
+          "op": "count",
+          "where": {
+            "ok": true
+          }
+        },
+        {
+          "value": "8",
+          "source": "results/extension-validation.json#/resimulation/rows",
+          "op": "count",
+          "where": {
+            "system": "RTR-10"
+          }
+        },
+        {
+          "source": "results/extension-validation.json#/resimulation/largest_abs_z",
+          "below": 4
+        }
+      ]
+    },
+    {
+      "id": "C39",
+      "text": "A clean rerun in a fresh environment built from the lockfile, with package caches disabled and the network denied, reproduced the trial files and per-system results byte for byte on the same machine.",
+      "label": "clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/rerun.json#/environment",
+        "results/rerun.json#/hashes",
+        "results/rerun.json#/matched"
+      ],
+      "display_values": [],
+      "checks": [
+        {
+          "source": "results/rerun.json#/environment",
+          "contains": "no uv cache read or written"
+        },
+        {
+          "source": "results/rerun.json#/environment",
+          "contains": "network denied by sandbox-exec"
+        },
+        {
+          "source": "results/rerun.json#/environment",
+          "contains": "same machine and lockfile as the first run"
+        },
+        {
+          "source": "results/rerun.json#/hashes/srs_trials.csv.gz/rerun",
+          "equals": "a7e01f58beb60c272195b536a1f4e7f1e093602496c0a6786d079cfa25637f36"
+        },
+        {
+          "source": "results/rerun.json#/hashes/srs_trials.csv.gz/first",
+          "equals": "a7e01f58beb60c272195b536a1f4e7f1e093602496c0a6786d079cfa25637f36"
+        },
+        {
+          "source": "results/rerun.json#/hashes/strat_trials.csv.gz/rerun",
+          "equals": "f927f1d189d9974de7db169260bd76734dcf1f11ddb520444b68532e8b53eee6"
+        },
+        {
+          "source": "results/rerun.json#/hashes/strat_trials.csv.gz/first",
+          "equals": "f927f1d189d9974de7db169260bd76734dcf1f11ddb520444b68532e8b53eee6"
+        },
+        {
+          "source": "results/rerun.json#/hashes/per_system.json/first",
+          "equals": "ad9ee3e133a7e5dcd45cd1b018087f62ba13ef84252406836f9c89c24ef3bdfb"
+        },
+        {
+          "source": "results/rerun.json#/matched",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "C40",
+      "text": "The validating agent had read the headline numbers before writing its checks, so the validation is separate context, not independent replication.",
+      "label": "separately implemented local validation",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension-validation.json#/independence"
+      ],
+      "display_values": [],
+      "checks": [
+        {
+          "source": "results/extension-validation.json#/independence/blind_to_claimed_gains",
+          "equals": false
+        },
+        {
+          "source": "results/extension-validation.json#/independence/note",
+          "contains": "Separate context, not independent replication."
+        }
+      ]
+    },
+    {
+      "id": "C41",
+      "text": "The paper estimates a mean, such as the share of a QA system's answers that humans rate as attributable, from a small set of human labels and a large set scored by an autorater.",
+      "label": "locally frozen",
+      "placement": "first-screen",
+      "evidence": [
+        "GAP.md#Demonstrated",
+        "PROTOCOL.md#Design"
+      ],
+      "display_values": [],
+      "checks": [
+        {
+          "source": "GAP.md#Demonstrated",
+          "contains": "The paper estimates a mean, such as the share of a QA system's answers that humans rate as attributable, from a small set of human labels and a large set scored by an autorater."
+        },
+        {
+          "source": "PROTOCOL.md#Design",
+          "contains": "the target is their mean label"
+        }
+      ]
+    },
+    {
+      "id": "C42",
+      "text": "Its method, StratPPI, cuts the items into strata by autorater score, runs a power-tuned PPI estimate inside each stratum, and adds the stratum estimates with known weights, which the paper proves gives valid intervals as the sample grows.",
+      "label": "locally frozen",
+      "placement": "first-screen",
+      "evidence": [
+        "GAP.md#Demonstrated",
+        "PROTOCOL.md#Design"
+      ],
+      "display_values": [],
+      "checks": [
+        {
+          "source": "GAP.md#Demonstrated",
+          "contains": "runs a power-tuned PPI estimate inside each stratum, and adds the stratum estimates with known weights w_k"
+        },
+        {
+          "source": "GAP.md#Demonstrated",
+          "contains": "The theory is asymptotic."
+        },
+        {
+          "source": "PROTOCOL.md#Design",
+          "contains": "StratPPI cuts K equal-mass strata at the quantiles of the population's scores"
+        }
+      ]
+    },
+    {
+      "id": "C43",
+      "text": "On AttributedQA, the paper's Figure 2 uses K = 10 equal-mass strata on the autorater score and 1,000 human labels, and reports mean interval width and its reduction against the classical interval.",
+      "label": "locally frozen",
+      "placement": "disclosure",
+      "evidence": [
+        "GAP.md#Demonstrated",
+        "PROTOCOL.md#Design"
+      ],
+      "display_values": [
+        "2",
+        "10",
+        "1,000"
+      ],
+      "checks": [
+        {
+          "value": "2",
+          "source": "GAP.md#Demonstrated",
+          "match": "The real-data study (Figure 2)"
+        },
+        {
+          "value": "10",
+          "source": "GAP.md#Demonstrated",
+          "match": "K = 10 equal-mass strata on the autorater score"
+        },
+        {
+          "value": "1,000",
+          "source": "GAP.md#Demonstrated",
+          "match": "AttributedQA (1,000 human labels)"
+        },
+        {
+          "source": "GAP.md#Demonstrated",
+          "contains": "It reports mean interval width, percent reduction"
+        },
+        {
+          "source": "PROTOCOL.md#Design",
+          "contains": "the paper's own design (labels drawn without replacement from a fixed pool, target unknown) served only to reproduce widths"
+        }
+      ]
+    },
+    {
+      "id": "C44",
+      "text": "On LLM-as-retriever (human-rated attribution rate 0.460), at 50 labels the width calibration ratio is 0.954 for PPI++ and 0.740 for the stratified interval, a gap of 0.213; the stratified interval averages 0.1395 wide and PPI++'s 0.1787, with root mean squared errors of 0.0481 and 0.0478.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/per_system.json#/LLM-as-retriever",
+        "results/extension/analysis-001/cohort.json#/primary/per_system/LLM-as-retriever",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "50",
+        "0.460",
+        "0.954",
+        "0.740",
+        "0.213",
+        "0.1395",
+        "0.1787",
+        "0.0481",
+        "0.0478"
+      ],
+      "checks": [
+        {
+          "source": "results/extension/analysis-001/per_system.json#/LLM-as-retriever/role",
+          "equals": "cohort"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "0.460",
+          "source": "results/extension/analysis-001/per_system.json#/LLM-as-retriever/truth",
+          "digits": 3
+        },
+        {
+          "value": "0.954",
+          "source": "results/extension/analysis-001/per_system.json#/LLM-as-retriever/arms/ppi++|K=-|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.740",
+          "source": "results/extension/analysis-001/per_system.json#/LLM-as-retriever/arms/strat_prop|K=10|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.213",
+          "source": "results/extension/analysis-001/cohort.json#/primary/per_system/LLM-as-retriever",
+          "digits": 3
+        },
+        {
+          "value": "0.1395",
+          "source": "results/extension/analysis-001/per_system.json#/LLM-as-retriever/arms/strat_prop|K=10|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.1787",
+          "source": "results/extension/analysis-001/per_system.json#/LLM-as-retriever/arms/ppi++|K=-|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.0481",
+          "source": "results/extension/analysis-001/per_system.json#/LLM-as-retriever/arms/strat_prop|K=10|n=50/rmse",
+          "digits": 4
+        },
+        {
+          "value": "0.0478",
+          "source": "results/extension/analysis-001/per_system.json#/LLM-as-retriever/arms/ppi++|K=-|n=50/rmse",
+          "digits": 4
+        }
+      ],
+      "system": "LLM-as-retriever"
+    },
+    {
+      "id": "C45",
+      "text": "On Post+auto_ais_reranking (human-rated attribution rate 0.590), at 50 labels the width calibration ratio is 0.953 for PPI++ and 0.744 for the stratified interval, a gap of 0.209; the stratified interval averages 0.1643 wide and PPI++'s 0.2121, with root mean squared errors of 0.0563 and 0.0568.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/per_system.json#/Post+auto_ais_reranking",
+        "results/extension/analysis-001/cohort.json#/primary/per_system/Post+auto_ais_reranking",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "50",
+        "0.590",
+        "0.953",
+        "0.744",
+        "0.209",
+        "0.1643",
+        "0.2121",
+        "0.0563",
+        "0.0568"
+      ],
+      "checks": [
+        {
+          "source": "results/extension/analysis-001/per_system.json#/Post+auto_ais_reranking/role",
+          "equals": "cohort"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "0.590",
+          "source": "results/extension/analysis-001/per_system.json#/Post+auto_ais_reranking/truth",
+          "digits": 3
+        },
+        {
+          "value": "0.953",
+          "source": "results/extension/analysis-001/per_system.json#/Post+auto_ais_reranking/arms/ppi++|K=-|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.744",
+          "source": "results/extension/analysis-001/per_system.json#/Post+auto_ais_reranking/arms/strat_prop|K=10|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.209",
+          "source": "results/extension/analysis-001/cohort.json#/primary/per_system/Post+auto_ais_reranking",
+          "digits": 3
+        },
+        {
+          "value": "0.1643",
+          "source": "results/extension/analysis-001/per_system.json#/Post+auto_ais_reranking/arms/strat_prop|K=10|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.2121",
+          "source": "results/extension/analysis-001/per_system.json#/Post+auto_ais_reranking/arms/ppi++|K=-|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.0563",
+          "source": "results/extension/analysis-001/per_system.json#/Post+auto_ais_reranking/arms/strat_prop|K=10|n=50/rmse",
+          "digits": 4
+        },
+        {
+          "value": "0.0568",
+          "source": "results/extension/analysis-001/per_system.json#/Post+auto_ais_reranking/arms/ppi++|K=-|n=50/rmse",
+          "digits": 4
+        }
+      ],
+      "system": "Post+auto_ais_reranking"
+    },
+    {
+      "id": "C46",
+      "text": "On Post-1 (human-rated attribution rate 0.478), at 50 labels the width calibration ratio is 0.934 for PPI++ and 0.755 for the stratified interval, a gap of 0.178; the stratified interval averages 0.1453 wide and PPI++'s 0.1855, with root mean squared errors of 0.0491 and 0.0507.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/per_system.json#/Post-1",
+        "results/extension/analysis-001/cohort.json#/primary/per_system/Post-1",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "50",
+        "0.478",
+        "0.934",
+        "0.755",
+        "0.178",
+        "0.1453",
+        "0.1855",
+        "0.0491",
+        "0.0507"
+      ],
+      "checks": [
+        {
+          "source": "results/extension/analysis-001/per_system.json#/Post-1/role",
+          "equals": "cohort"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "0.478",
+          "source": "results/extension/analysis-001/per_system.json#/Post-1/truth",
+          "digits": 3
+        },
+        {
+          "value": "0.934",
+          "source": "results/extension/analysis-001/per_system.json#/Post-1/arms/ppi++|K=-|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.755",
+          "source": "results/extension/analysis-001/per_system.json#/Post-1/arms/strat_prop|K=10|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.178",
+          "source": "results/extension/analysis-001/cohort.json#/primary/per_system/Post-1",
+          "digits": 3
+        },
+        {
+          "value": "0.1453",
+          "source": "results/extension/analysis-001/per_system.json#/Post-1/arms/strat_prop|K=10|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.1855",
+          "source": "results/extension/analysis-001/per_system.json#/Post-1/arms/ppi++|K=-|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.0491",
+          "source": "results/extension/analysis-001/per_system.json#/Post-1/arms/strat_prop|K=10|n=50/rmse",
+          "digits": 4
+        },
+        {
+          "value": "0.0507",
+          "source": "results/extension/analysis-001/per_system.json#/Post-1/arms/ppi++|K=-|n=50/rmse",
+          "digits": 4
+        }
+      ],
+      "system": "Post-1"
+    },
+    {
+      "id": "C47",
+      "text": "On Post-2 (human-rated attribution rate 0.491), at 50 labels the width calibration ratio is 0.954 for PPI++ and 0.758 for the stratified interval, a gap of 0.196; the stratified interval averages 0.1516 wide and PPI++'s 0.1920, with root mean squared errors of 0.0510 and 0.0513.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/per_system.json#/Post-2",
+        "results/extension/analysis-001/cohort.json#/primary/per_system/Post-2",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "50",
+        "0.491",
+        "0.954",
+        "0.758",
+        "0.196",
+        "0.1516",
+        "0.1920",
+        "0.0510",
+        "0.0513"
+      ],
+      "checks": [
+        {
+          "source": "results/extension/analysis-001/per_system.json#/Post-2/role",
+          "equals": "cohort"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "0.491",
+          "source": "results/extension/analysis-001/per_system.json#/Post-2/truth",
+          "digits": 3
+        },
+        {
+          "value": "0.954",
+          "source": "results/extension/analysis-001/per_system.json#/Post-2/arms/ppi++|K=-|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.758",
+          "source": "results/extension/analysis-001/per_system.json#/Post-2/arms/strat_prop|K=10|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.196",
+          "source": "results/extension/analysis-001/cohort.json#/primary/per_system/Post-2",
+          "digits": 3
+        },
+        {
+          "value": "0.1516",
+          "source": "results/extension/analysis-001/per_system.json#/Post-2/arms/strat_prop|K=10|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.1920",
+          "source": "results/extension/analysis-001/per_system.json#/Post-2/arms/ppi++|K=-|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.0510",
+          "source": "results/extension/analysis-001/per_system.json#/Post-2/arms/strat_prop|K=10|n=50/rmse",
+          "digits": 4
+        },
+        {
+          "value": "0.0513",
+          "source": "results/extension/analysis-001/per_system.json#/Post-2/arms/ppi++|K=-|n=50/rmse",
+          "digits": 4
+        }
+      ],
+      "system": "Post-2"
+    },
+    {
+      "id": "C48",
+      "text": "On Post-3 (human-rated attribution rate 0.469), at 50 labels the width calibration ratio is 0.975 for PPI++ and 0.737 for the stratified interval, a gap of 0.238; the stratified interval averages 0.1430 wide and PPI++'s 0.1849, with root mean squared errors of 0.0495 and 0.0484.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/per_system.json#/Post-3",
+        "results/extension/analysis-001/cohort.json#/primary/per_system/Post-3",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "50",
+        "0.469",
+        "0.975",
+        "0.737",
+        "0.238",
+        "0.1430",
+        "0.1849",
+        "0.0495",
+        "0.0484"
+      ],
+      "checks": [
+        {
+          "source": "results/extension/analysis-001/per_system.json#/Post-3/role",
+          "equals": "cohort"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "0.469",
+          "source": "results/extension/analysis-001/per_system.json#/Post-3/truth",
+          "digits": 3
+        },
+        {
+          "value": "0.975",
+          "source": "results/extension/analysis-001/per_system.json#/Post-3/arms/ppi++|K=-|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.737",
+          "source": "results/extension/analysis-001/per_system.json#/Post-3/arms/strat_prop|K=10|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.238",
+          "source": "results/extension/analysis-001/cohort.json#/primary/per_system/Post-3",
+          "digits": 3
+        },
+        {
+          "value": "0.1430",
+          "source": "results/extension/analysis-001/per_system.json#/Post-3/arms/strat_prop|K=10|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.1849",
+          "source": "results/extension/analysis-001/per_system.json#/Post-3/arms/ppi++|K=-|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.0495",
+          "source": "results/extension/analysis-001/per_system.json#/Post-3/arms/strat_prop|K=10|n=50/rmse",
+          "digits": 4
+        },
+        {
+          "value": "0.0484",
+          "source": "results/extension/analysis-001/per_system.json#/Post-3/arms/ppi++|K=-|n=50/rmse",
+          "digits": 4
+        }
+      ],
+      "system": "Post-3"
+    },
+    {
+      "id": "C49",
+      "text": "On Post-4 (human-rated attribution rate 0.486), at 50 labels the width calibration ratio is 0.960 for PPI++ and 0.741 for the stratified interval, a gap of 0.219; the stratified interval averages 0.1470 wide and PPI++'s 0.1885, with root mean squared errors of 0.0506 and 0.0501.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/per_system.json#/Post-4",
+        "results/extension/analysis-001/cohort.json#/primary/per_system/Post-4",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "50",
+        "0.486",
+        "0.960",
+        "0.741",
+        "0.219",
+        "0.1470",
+        "0.1885",
+        "0.0506",
+        "0.0501"
+      ],
+      "checks": [
+        {
+          "source": "results/extension/analysis-001/per_system.json#/Post-4/role",
+          "equals": "cohort"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "0.486",
+          "source": "results/extension/analysis-001/per_system.json#/Post-4/truth",
+          "digits": 3
+        },
+        {
+          "value": "0.960",
+          "source": "results/extension/analysis-001/per_system.json#/Post-4/arms/ppi++|K=-|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.741",
+          "source": "results/extension/analysis-001/per_system.json#/Post-4/arms/strat_prop|K=10|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.219",
+          "source": "results/extension/analysis-001/cohort.json#/primary/per_system/Post-4",
+          "digits": 3
+        },
+        {
+          "value": "0.1470",
+          "source": "results/extension/analysis-001/per_system.json#/Post-4/arms/strat_prop|K=10|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.1885",
+          "source": "results/extension/analysis-001/per_system.json#/Post-4/arms/ppi++|K=-|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.0506",
+          "source": "results/extension/analysis-001/per_system.json#/Post-4/arms/strat_prop|K=10|n=50/rmse",
+          "digits": 4
+        },
+        {
+          "value": "0.0501",
+          "source": "results/extension/analysis-001/per_system.json#/Post-4/arms/ppi++|K=-|n=50/rmse",
+          "digits": 4
+        }
+      ],
+      "system": "Post-4"
+    },
+    {
+      "id": "C50",
+      "text": "On Post-5 (human-rated attribution rate 0.494), at 50 labels the width calibration ratio is 0.965 for PPI++ and 0.726 for the stratified interval, a gap of 0.239; the stratified interval averages 0.1287 wide and PPI++'s 0.1623, with root mean squared errors of 0.0452 and 0.0429.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/per_system.json#/Post-5",
+        "results/extension/analysis-001/cohort.json#/primary/per_system/Post-5",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "50",
+        "0.494",
+        "0.965",
+        "0.726",
+        "0.239",
+        "0.1287",
+        "0.1623",
+        "0.0452",
+        "0.0429"
+      ],
+      "checks": [
+        {
+          "source": "results/extension/analysis-001/per_system.json#/Post-5/role",
+          "equals": "cohort"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "0.494",
+          "source": "results/extension/analysis-001/per_system.json#/Post-5/truth",
+          "digits": 3
+        },
+        {
+          "value": "0.965",
+          "source": "results/extension/analysis-001/per_system.json#/Post-5/arms/ppi++|K=-|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.726",
+          "source": "results/extension/analysis-001/per_system.json#/Post-5/arms/strat_prop|K=10|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.239",
+          "source": "results/extension/analysis-001/cohort.json#/primary/per_system/Post-5",
+          "digits": 3
+        },
+        {
+          "value": "0.1287",
+          "source": "results/extension/analysis-001/per_system.json#/Post-5/arms/strat_prop|K=10|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.1623",
+          "source": "results/extension/analysis-001/per_system.json#/Post-5/arms/ppi++|K=-|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.0452",
+          "source": "results/extension/analysis-001/per_system.json#/Post-5/arms/strat_prop|K=10|n=50/rmse",
+          "digits": 4
+        },
+        {
+          "value": "0.0429",
+          "source": "results/extension/analysis-001/per_system.json#/Post-5/arms/ppi++|K=-|n=50/rmse",
+          "digits": 4
+        }
+      ],
+      "system": "Post-5"
+    },
+    {
+      "id": "C51",
+      "text": "On Post-6 (human-rated attribution rate 0.556), at 50 labels the width calibration ratio is 0.960 for PPI++ and 0.737 for the stratified interval, a gap of 0.223; the stratified interval averages 0.1507 wide and PPI++'s 0.1913, with root mean squared errors of 0.0522 and 0.0509.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/per_system.json#/Post-6",
+        "results/extension/analysis-001/cohort.json#/primary/per_system/Post-6",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "50",
+        "0.556",
+        "0.960",
+        "0.737",
+        "0.223",
+        "0.1507",
+        "0.1913",
+        "0.0522",
+        "0.0509"
+      ],
+      "checks": [
+        {
+          "source": "results/extension/analysis-001/per_system.json#/Post-6/role",
+          "equals": "cohort"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "0.556",
+          "source": "results/extension/analysis-001/per_system.json#/Post-6/truth",
+          "digits": 3
+        },
+        {
+          "value": "0.960",
+          "source": "results/extension/analysis-001/per_system.json#/Post-6/arms/ppi++|K=-|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.737",
+          "source": "results/extension/analysis-001/per_system.json#/Post-6/arms/strat_prop|K=10|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.223",
+          "source": "results/extension/analysis-001/cohort.json#/primary/per_system/Post-6",
+          "digits": 3
+        },
+        {
+          "value": "0.1507",
+          "source": "results/extension/analysis-001/per_system.json#/Post-6/arms/strat_prop|K=10|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.1913",
+          "source": "results/extension/analysis-001/per_system.json#/Post-6/arms/ppi++|K=-|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.0522",
+          "source": "results/extension/analysis-001/per_system.json#/Post-6/arms/strat_prop|K=10|n=50/rmse",
+          "digits": 4
+        },
+        {
+          "value": "0.0509",
+          "source": "results/extension/analysis-001/per_system.json#/Post-6/arms/ppi++|K=-|n=50/rmse",
+          "digits": 4
+        }
+      ],
+      "system": "Post-6"
+    },
+    {
+      "id": "C52",
+      "text": "On Post-7 (human-rated attribution rate 0.474), at 50 labels the width calibration ratio is 0.984 for PPI++ and 0.746 for the stratified interval, a gap of 0.239; the stratified interval averages 0.1255 wide and PPI++'s 0.1631, with root mean squared errors of 0.0429 and 0.0423.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/per_system.json#/Post-7",
+        "results/extension/analysis-001/cohort.json#/primary/per_system/Post-7",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "50",
+        "0.474",
+        "0.984",
+        "0.746",
+        "0.239",
+        "0.1255",
+        "0.1631",
+        "0.0429",
+        "0.0423"
+      ],
+      "checks": [
+        {
+          "source": "results/extension/analysis-001/per_system.json#/Post-7/role",
+          "equals": "cohort"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "0.474",
+          "source": "results/extension/analysis-001/per_system.json#/Post-7/truth",
+          "digits": 3
+        },
+        {
+          "value": "0.984",
+          "source": "results/extension/analysis-001/per_system.json#/Post-7/arms/ppi++|K=-|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.746",
+          "source": "results/extension/analysis-001/per_system.json#/Post-7/arms/strat_prop|K=10|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.239",
+          "source": "results/extension/analysis-001/cohort.json#/primary/per_system/Post-7",
+          "digits": 3
+        },
+        {
+          "value": "0.1255",
+          "source": "results/extension/analysis-001/per_system.json#/Post-7/arms/strat_prop|K=10|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.1631",
+          "source": "results/extension/analysis-001/per_system.json#/Post-7/arms/ppi++|K=-|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.0429",
+          "source": "results/extension/analysis-001/per_system.json#/Post-7/arms/strat_prop|K=10|n=50/rmse",
+          "digits": 4
+        },
+        {
+          "value": "0.0423",
+          "source": "results/extension/analysis-001/per_system.json#/Post-7/arms/ppi++|K=-|n=50/rmse",
+          "digits": 4
+        }
+      ],
+      "system": "Post-7"
+    },
+    {
+      "id": "C53",
+      "text": "On Post-8 (human-rated attribution rate 0.519), at 50 labels the width calibration ratio is 0.943 for PPI++ and 0.729 for the stratified interval, a gap of 0.215; the stratified interval averages 0.1449 wide and PPI++'s 0.1827, with root mean squared errors of 0.0507 and 0.0494.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/per_system.json#/Post-8",
+        "results/extension/analysis-001/cohort.json#/primary/per_system/Post-8",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "50",
+        "0.519",
+        "0.943",
+        "0.729",
+        "0.215",
+        "0.1449",
+        "0.1827",
+        "0.0507",
+        "0.0494"
+      ],
+      "checks": [
+        {
+          "source": "results/extension/analysis-001/per_system.json#/Post-8/role",
+          "equals": "cohort"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "0.519",
+          "source": "results/extension/analysis-001/per_system.json#/Post-8/truth",
+          "digits": 3
+        },
+        {
+          "value": "0.943",
+          "source": "results/extension/analysis-001/per_system.json#/Post-8/arms/ppi++|K=-|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.729",
+          "source": "results/extension/analysis-001/per_system.json#/Post-8/arms/strat_prop|K=10|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.215",
+          "source": "results/extension/analysis-001/cohort.json#/primary/per_system/Post-8",
+          "digits": 3
+        },
+        {
+          "value": "0.1449",
+          "source": "results/extension/analysis-001/per_system.json#/Post-8/arms/strat_prop|K=10|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.1827",
+          "source": "results/extension/analysis-001/per_system.json#/Post-8/arms/ppi++|K=-|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.0507",
+          "source": "results/extension/analysis-001/per_system.json#/Post-8/arms/strat_prop|K=10|n=50/rmse",
+          "digits": 4
+        },
+        {
+          "value": "0.0494",
+          "source": "results/extension/analysis-001/per_system.json#/Post-8/arms/ppi++|K=-|n=50/rmse",
+          "digits": 4
+        }
+      ],
+      "system": "Post-8"
+    },
+    {
+      "id": "C54",
+      "text": "On RTR+auto_ais_reranking (human-rated attribution rate 0.714), at 50 labels the width calibration ratio is 0.952 for PPI++ and 0.722 for the stratified interval, a gap of 0.230; the stratified interval averages 0.1589 wide and PPI++'s 0.2047, with root mean squared errors of 0.0561 and 0.0548.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/per_system.json#/RTR+auto_ais_reranking",
+        "results/extension/analysis-001/cohort.json#/primary/per_system/RTR+auto_ais_reranking",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "50",
+        "0.714",
+        "0.952",
+        "0.722",
+        "0.230",
+        "0.1589",
+        "0.2047",
+        "0.0561",
+        "0.0548"
+      ],
+      "checks": [
+        {
+          "source": "results/extension/analysis-001/per_system.json#/RTR+auto_ais_reranking/role",
+          "equals": "cohort"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "0.714",
+          "source": "results/extension/analysis-001/per_system.json#/RTR+auto_ais_reranking/truth",
+          "digits": 3
+        },
+        {
+          "value": "0.952",
+          "source": "results/extension/analysis-001/per_system.json#/RTR+auto_ais_reranking/arms/ppi++|K=-|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.722",
+          "source": "results/extension/analysis-001/per_system.json#/RTR+auto_ais_reranking/arms/strat_prop|K=10|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.230",
+          "source": "results/extension/analysis-001/cohort.json#/primary/per_system/RTR+auto_ais_reranking",
+          "digits": 3
+        },
+        {
+          "value": "0.1589",
+          "source": "results/extension/analysis-001/per_system.json#/RTR+auto_ais_reranking/arms/strat_prop|K=10|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.2047",
+          "source": "results/extension/analysis-001/per_system.json#/RTR+auto_ais_reranking/arms/ppi++|K=-|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.0561",
+          "source": "results/extension/analysis-001/per_system.json#/RTR+auto_ais_reranking/arms/strat_prop|K=10|n=50/rmse",
+          "digits": 4
+        },
+        {
+          "value": "0.0548",
+          "source": "results/extension/analysis-001/per_system.json#/RTR+auto_ais_reranking/arms/ppi++|K=-|n=50/rmse",
+          "digits": 4
+        }
+      ],
+      "system": "RTR+auto_ais_reranking"
+    },
+    {
+      "id": "C55",
+      "text": "On RTR-11 (human-rated attribution rate 0.510), at 50 labels the width calibration ratio is 0.960 for PPI++ and 0.736 for the stratified interval, a gap of 0.224; the stratified interval averages 0.1345 wide and PPI++'s 0.1784, with root mean squared errors of 0.0466 and 0.0474.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/per_system.json#/RTR-11",
+        "results/extension/analysis-001/cohort.json#/primary/per_system/RTR-11",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "50",
+        "0.510",
+        "0.960",
+        "0.736",
+        "0.224",
+        "0.1345",
+        "0.1784",
+        "0.0466",
+        "0.0474"
+      ],
+      "checks": [
+        {
+          "source": "results/extension/analysis-001/per_system.json#/RTR-11/role",
+          "equals": "cohort"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "0.510",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-11/truth",
+          "digits": 3
+        },
+        {
+          "value": "0.960",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-11/arms/ppi++|K=-|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.736",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-11/arms/strat_prop|K=10|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.224",
+          "source": "results/extension/analysis-001/cohort.json#/primary/per_system/RTR-11",
+          "digits": 3
+        },
+        {
+          "value": "0.1345",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-11/arms/strat_prop|K=10|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.1784",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-11/arms/ppi++|K=-|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.0466",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-11/arms/strat_prop|K=10|n=50/rmse",
+          "digits": 4
+        },
+        {
+          "value": "0.0474",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-11/arms/ppi++|K=-|n=50/rmse",
+          "digits": 4
+        }
+      ],
+      "system": "RTR-11"
+    },
+    {
+      "id": "C56",
+      "text": "On RTR-12 (human-rated attribution rate 0.633), at 50 labels the width calibration ratio is 0.969 for PPI++ and 0.752 for the stratified interval, a gap of 0.217; the stratified interval averages 0.1538 wide and PPI++'s 0.1955, with root mean squared errors of 0.0522 and 0.0515.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/per_system.json#/RTR-12",
+        "results/extension/analysis-001/cohort.json#/primary/per_system/RTR-12",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "50",
+        "0.633",
+        "0.969",
+        "0.752",
+        "0.217",
+        "0.1538",
+        "0.1955",
+        "0.0522",
+        "0.0515"
+      ],
+      "checks": [
+        {
+          "source": "results/extension/analysis-001/per_system.json#/RTR-12/role",
+          "equals": "cohort"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "0.633",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-12/truth",
+          "digits": 3
+        },
+        {
+          "value": "0.969",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-12/arms/ppi++|K=-|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.752",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-12/arms/strat_prop|K=10|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.217",
+          "source": "results/extension/analysis-001/cohort.json#/primary/per_system/RTR-12",
+          "digits": 3
+        },
+        {
+          "value": "0.1538",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-12/arms/strat_prop|K=10|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.1955",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-12/arms/ppi++|K=-|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.0522",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-12/arms/strat_prop|K=10|n=50/rmse",
+          "digits": 4
+        },
+        {
+          "value": "0.0515",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-12/arms/ppi++|K=-|n=50/rmse",
+          "digits": 4
+        }
+      ],
+      "system": "RTR-12"
+    },
+    {
+      "id": "C57",
+      "text": "On RTR-2 (human-rated attribution rate 0.260), at 50 labels the width calibration ratio is 0.919 for PPI++ and 0.748 for the stratified interval, a gap of 0.171; the stratified interval averages 0.1131 wide and PPI++'s 0.1462, with root mean squared errors of 0.0386 and 0.0406.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/per_system.json#/RTR-2",
+        "results/extension/analysis-001/cohort.json#/primary/per_system/RTR-2",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "50",
+        "0.260",
+        "0.919",
+        "0.748",
+        "0.171",
+        "0.1131",
+        "0.1462",
+        "0.0386",
+        "0.0406"
+      ],
+      "checks": [
+        {
+          "source": "results/extension/analysis-001/per_system.json#/RTR-2/role",
+          "equals": "cohort"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "0.260",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-2/truth",
+          "digits": 3
+        },
+        {
+          "value": "0.919",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-2/arms/ppi++|K=-|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.748",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-2/arms/strat_prop|K=10|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.171",
+          "source": "results/extension/analysis-001/cohort.json#/primary/per_system/RTR-2",
+          "digits": 3
+        },
+        {
+          "value": "0.1131",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-2/arms/strat_prop|K=10|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.1462",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-2/arms/ppi++|K=-|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.0386",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-2/arms/strat_prop|K=10|n=50/rmse",
+          "digits": 4
+        },
+        {
+          "value": "0.0406",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-2/arms/ppi++|K=-|n=50/rmse",
+          "digits": 4
+        }
+      ],
+      "system": "RTR-2"
+    },
+    {
+      "id": "C58",
+      "text": "On RTR-4 (human-rated attribution rate 0.485), at 50 labels the width calibration ratio is 0.966 for PPI++ and 0.756 for the stratified interval, a gap of 0.210; the stratified interval averages 0.1446 wide and PPI++'s 0.1923, with root mean squared errors of 0.0488 and 0.0508.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/per_system.json#/RTR-4",
+        "results/extension/analysis-001/cohort.json#/primary/per_system/RTR-4",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "50",
+        "0.485",
+        "0.966",
+        "0.756",
+        "0.210",
+        "0.1446",
+        "0.1923",
+        "0.0488",
+        "0.0508"
+      ],
+      "checks": [
+        {
+          "source": "results/extension/analysis-001/per_system.json#/RTR-4/role",
+          "equals": "cohort"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "0.485",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-4/truth",
+          "digits": 3
+        },
+        {
+          "value": "0.966",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-4/arms/ppi++|K=-|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.756",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-4/arms/strat_prop|K=10|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.210",
+          "source": "results/extension/analysis-001/cohort.json#/primary/per_system/RTR-4",
+          "digits": 3
+        },
+        {
+          "value": "0.1446",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-4/arms/strat_prop|K=10|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.1923",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-4/arms/ppi++|K=-|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.0488",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-4/arms/strat_prop|K=10|n=50/rmse",
+          "digits": 4
+        },
+        {
+          "value": "0.0508",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-4/arms/ppi++|K=-|n=50/rmse",
+          "digits": 4
+        }
+      ],
+      "system": "RTR-4"
+    },
+    {
+      "id": "C59",
+      "text": "On RTR-6 (human-rated attribution rate 0.538), at 50 labels the width calibration ratio is 0.966 for PPI++ and 0.753 for the stratified interval, a gap of 0.213; the stratified interval averages 0.1442 wide and PPI++'s 0.1857, with root mean squared errors of 0.0489 and 0.0491.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/per_system.json#/RTR-6",
+        "results/extension/analysis-001/cohort.json#/primary/per_system/RTR-6",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "50",
+        "0.538",
+        "0.966",
+        "0.753",
+        "0.213",
+        "0.1442",
+        "0.1857",
+        "0.0489",
+        "0.0491"
+      ],
+      "checks": [
+        {
+          "source": "results/extension/analysis-001/per_system.json#/RTR-6/role",
+          "equals": "cohort"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "0.538",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-6/truth",
+          "digits": 3
+        },
+        {
+          "value": "0.966",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-6/arms/ppi++|K=-|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.753",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-6/arms/strat_prop|K=10|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.213",
+          "source": "results/extension/analysis-001/cohort.json#/primary/per_system/RTR-6",
+          "digits": 3
+        },
+        {
+          "value": "0.1442",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-6/arms/strat_prop|K=10|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.1857",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-6/arms/ppi++|K=-|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.0489",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-6/arms/strat_prop|K=10|n=50/rmse",
+          "digits": 4
+        },
+        {
+          "value": "0.0491",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-6/arms/ppi++|K=-|n=50/rmse",
+          "digits": 4
+        }
+      ],
+      "system": "RTR-6"
+    },
+    {
+      "id": "C60",
+      "text": "On RTR-8 (human-rated attribution rate 0.600), at 50 labels the width calibration ratio is 0.963 for PPI++ and 0.755 for the stratified interval, a gap of 0.207; the stratified interval averages 0.1529 wide and PPI++'s 0.1969, with root mean squared errors of 0.0517 and 0.0522.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/per_system.json#/RTR-8",
+        "results/extension/analysis-001/cohort.json#/primary/per_system/RTR-8",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "50",
+        "0.600",
+        "0.963",
+        "0.755",
+        "0.207",
+        "0.1529",
+        "0.1969",
+        "0.0517",
+        "0.0522"
+      ],
+      "checks": [
+        {
+          "source": "results/extension/analysis-001/per_system.json#/RTR-8/role",
+          "equals": "cohort"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "0.600",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-8/truth",
+          "digits": 3
+        },
+        {
+          "value": "0.963",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-8/arms/ppi++|K=-|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.755",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-8/arms/strat_prop|K=10|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.207",
+          "source": "results/extension/analysis-001/cohort.json#/primary/per_system/RTR-8",
+          "digits": 3
+        },
+        {
+          "value": "0.1529",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-8/arms/strat_prop|K=10|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.1969",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-8/arms/ppi++|K=-|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.0517",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-8/arms/strat_prop|K=10|n=50/rmse",
+          "digits": 4
+        },
+        {
+          "value": "0.0522",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-8/arms/ppi++|K=-|n=50/rmse",
+          "digits": 4
+        }
+      ],
+      "system": "RTR-8"
+    },
+    {
+      "id": "C61",
+      "text": "On RTR-9 (human-rated attribution rate 0.587), at 50 labels the width calibration ratio is 0.957 for PPI++ and 0.755 for the stratified interval, a gap of 0.203; the stratified interval averages 0.1474 wide and PPI++'s 0.1919, with root mean squared errors of 0.0498 and 0.0511.",
+      "label": "separately implemented local validation; clean rerun",
+      "placement": "disclosure",
+      "evidence": [
+        "results/extension/analysis-001/per_system.json#/RTR-9",
+        "results/extension/analysis-001/cohort.json#/primary/per_system/RTR-9",
+        "results/extension/run-001/config.json#/n_grid"
+      ],
+      "display_values": [
+        "50",
+        "0.587",
+        "0.957",
+        "0.755",
+        "0.203",
+        "0.1474",
+        "0.1919",
+        "0.0498",
+        "0.0511"
+      ],
+      "checks": [
+        {
+          "source": "results/extension/analysis-001/per_system.json#/RTR-9/role",
+          "equals": "cohort"
+        },
+        {
+          "value": "50",
+          "source": "results/extension/run-001/config.json#/n_grid/0"
+        },
+        {
+          "value": "0.587",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-9/truth",
+          "digits": 3
+        },
+        {
+          "value": "0.957",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-9/arms/ppi++|K=-|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.755",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-9/arms/strat_prop|K=10|n=50/calibration_ratio",
+          "digits": 3
+        },
+        {
+          "value": "0.203",
+          "source": "results/extension/analysis-001/cohort.json#/primary/per_system/RTR-9",
+          "digits": 3
+        },
+        {
+          "value": "0.1474",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-9/arms/strat_prop|K=10|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.1919",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-9/arms/ppi++|K=-|n=50/mean_width",
+          "digits": 4
+        },
+        {
+          "value": "0.0498",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-9/arms/strat_prop|K=10|n=50/rmse",
+          "digits": 4
+        },
+        {
+          "value": "0.0511",
+          "source": "results/extension/analysis-001/per_system.json#/RTR-9/arms/ppi++|K=-|n=50/rmse",
+          "digits": 4
+        }
+      ],
+      "system": "RTR-9"
+    }
+  ]
+}

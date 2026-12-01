@@ -1,0 +1,6 @@
+{"n": 50, "elapsed_s": 3.54}
+{"n": 100, "elapsed_s": 7.06}
+{"n": 200, "elapsed_s": 10.66}
+{"n": 500, "elapsed_s": 14.16}
+{"k_sweep": [2, 5, 10, 20], "elapsed_s": 18.05}
+{"finished": true, "elapsed_s": 18.19}

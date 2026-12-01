@@ -1,0 +1,65 @@
+{
+  "ran": true,
+  "exit_code": 0,
+  "written_by": "stage 18-19 packager on 2026-12-01, copied from the stage 9 receipts listed here; every output hash below was rechecked against the current file before writing",
+  "seal": {
+    "path": "results/freeze.json",
+    "sha256": "8630da626dfdeb259213fb77bcca46347c96c3f7a61178c7400257de8cbc7dbe"
+  },
+  "steps": [
+    {
+      "name": "extract-001",
+      "receipt": "results/extension/receipts/extract-001.json.gz",
+      "receipt_sha256": "21bf2d9107402d8c65e2dfb3fe5e663e7a5055ae2055c3d53c53893d2fdd54b6",
+      "cmd": "environment/.venv/bin/python scripts/extract_cohort.py --zip ../../cache/attributed-qa/ratings.zip --out-dir data/cohort",
+      "exit_code": 0,
+      "seconds": 1.598,
+      "timed_out": false
+    },
+    {
+      "name": "run-001",
+      "receipt": "results/extension/receipts/run-001.json.gz",
+      "receipt_sha256": "b284167b9593cb3b7c9fc70253ae194fcb7e3dfb64af001011d393adc14eed14",
+      "cmd": "environment/.venv/bin/python scripts/run_extension.py --out results/extension/run-001",
+      "exit_code": 0,
+      "seconds": 1743.271,
+      "timed_out": false
+    },
+    {
+      "name": "analysis-001",
+      "receipt": "results/extension/receipts/analysis-001.json.gz",
+      "receipt_sha256": "12ad8fe10aaf95dea3c4c3cf745d3428018b4fce7dd9454fd69fd6f9ae64bdad",
+      "cmd": "environment/.venv/bin/python scripts/analyse_extension.py --run results/extension/run-001 --out results/extension/analysis-001",
+      "exit_code": 0,
+      "seconds": 84.776,
+      "timed_out": false
+    }
+  ],
+  "outputs": [
+    "data/cohort/llm_as_retriever.csv",
+    "data/cohort/manifest.json",
+    "data/cohort/post_1.csv",
+    "data/cohort/post_2.csv",
+    "data/cohort/post_3.csv",
+    "data/cohort/post_4.csv",
+    "data/cohort/post_5.csv",
+    "data/cohort/post_6.csv",
+    "data/cohort/post_7.csv",
+    "data/cohort/post_8.csv",
+    "data/cohort/post_auto_ais_reranking.csv",
+    "data/cohort/rtr_11.csv",
+    "data/cohort/rtr_12.csv",
+    "data/cohort/rtr_2.csv",
+    "data/cohort/rtr_4.csv",
+    "data/cohort/rtr_6.csv",
+    "data/cohort/rtr_8.csv",
+    "data/cohort/rtr_9.csv",
+    "data/cohort/rtr_auto_ais_reranking.csv",
+    "results/extension/run-001/config.json",
+    "results/extension/run-001/progress.jsonl",
+    "results/extension/run-001/srs_trials.csv.gz",
+    "results/extension/run-001/strat_trials.csv.gz",
+    "results/extension/analysis-001/cohort.json",
+    "results/extension/analysis-001/per_system.json"
+  ]
+}

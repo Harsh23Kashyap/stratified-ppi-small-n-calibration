@@ -1,0 +1,20 @@
+{"system": "RTR-10", "role": "development", "elapsed_s": 82.0, "srs_rows": 21000, "strat_rows": 63000}
+{"system": "LLM-as-retriever", "role": "cohort", "elapsed_s": 162.6, "srs_rows": 42000, "strat_rows": 126000}
+{"system": "Post+auto_ais_reranking", "role": "cohort", "elapsed_s": 245.17, "srs_rows": 63000, "strat_rows": 189000}
+{"system": "Post-1", "role": "cohort", "elapsed_s": 328.33, "srs_rows": 84000, "strat_rows": 252000}
+{"system": "Post-2", "role": "cohort", "elapsed_s": 409.37, "srs_rows": 105000, "strat_rows": 315000}
+{"system": "Post-3", "role": "cohort", "elapsed_s": 490.2, "srs_rows": 126000, "strat_rows": 378000}
+{"system": "Post-4", "role": "cohort", "elapsed_s": 571.66, "srs_rows": 147000, "strat_rows": 441000}
+{"system": "Post-5", "role": "cohort", "elapsed_s": 652.73, "srs_rows": 168000, "strat_rows": 504000}
+{"system": "Post-6", "role": "cohort", "elapsed_s": 734.47, "srs_rows": 189000, "strat_rows": 567000}
+{"system": "Post-7", "role": "cohort", "elapsed_s": 815.07, "srs_rows": 210000, "strat_rows": 630000}
+{"system": "Post-8", "role": "cohort", "elapsed_s": 896.26, "srs_rows": 231000, "strat_rows": 693000}
+{"system": "RTR+auto_ais_reranking", "role": "cohort", "elapsed_s": 977.81, "srs_rows": 252000, "strat_rows": 756000}
+{"system": "RTR-11", "role": "cohort", "elapsed_s": 1060.72, "srs_rows": 273000, "strat_rows": 819000}
+{"system": "RTR-12", "role": "cohort", "elapsed_s": 1142.12, "srs_rows": 294000, "strat_rows": 882000}
+{"system": "RTR-2", "role": "cohort", "elapsed_s": 1223.34, "srs_rows": 315000, "strat_rows": 945000}
+{"system": "RTR-4", "role": "cohort", "elapsed_s": 1304.63, "srs_rows": 336000, "strat_rows": 1008000}
+{"system": "RTR-6", "role": "cohort", "elapsed_s": 1389.1, "srs_rows": 357000, "strat_rows": 1071000}
+{"system": "RTR-8", "role": "cohort", "elapsed_s": 1471.39, "srs_rows": 378000, "strat_rows": 1134000}
+{"system": "RTR-9", "role": "cohort", "elapsed_s": 1559.12, "srs_rows": 399000, "strat_rows": 1197000}
+{"finished": true, "elapsed_s": 1559.12, "srs_rows": 399000, "strat_rows": 1197000}

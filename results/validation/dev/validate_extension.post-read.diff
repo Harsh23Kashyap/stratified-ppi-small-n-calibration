@@ -1,0 +1,38 @@
+--- results/validation/dev/validate_extension.pre-read.py.txt	2026-12-01 04:51:59
++++ validate/validate_extension.py	2026-12-01 04:52:14
+@@ -311,19 +311,23 @@
+                          "tolerance": "4 combined Monte Carlo s.e.", "largest_abs_z": resim_worst, "rows": resim_rows},
+         "independence": {
+             "producer_modules": PRODUCER_MODULES, "validator_imports": imports, "producer_modules_imported": forbidden,
+-            "producer_code_read": False,
++            "producer_code_read_while_writing_checks": False,
++            "producer_code_read_later": ("After the checks were final the agent read scripts/ and src/stratppi_aqa/, to "
++                                         "check them before the clean rerun ran them. The only later edit to the validator "
++                                         "is this independence block; results/validation/dev/validate_extension.pre-read.py.txt "
++                                         "is the file before it (sha256 e6a81c06eed92fb557e39ae41c390c3e153b0206a0673a92bc54c75da1bcd47c)."),
+             "blind_to_claimed_gains": False,
+-            "note": ("Written by a separate agent from PROTOCOL.md, the raw outputs and the paper; no producer code was "
+-                     "read or imported. The agent read CONTINUATION.md and LOCAL_STATUS.json before writing the checks, as "
+-                     "its task required, and those files state the producer's headline numbers, so it was not blind to "
+-                     "them. Metric definitions come from PROTOCOL.md; the comparison tolerances in compare_producer.py "
+-                     "were fixed before the first comparison. Two development attempts came first (results/validation/dev/). "
+-                     "The first showed that the producer reads PROTOCOL.md's 1.96 as the normal quantile 1.959964 and "
+-                     "uses the sd divisor n - 1, which PROTOCOL.md leaves open, and that it gives the Welch interval "
+-                     "width 0 when every variance term is 0 (45 trials of the run, all with every stratum's labels in "
+-                     "agreement); it also exposed a name-format slip in the validator's own comparison of the deployable "
+-                     "list. The validator now computes every reading and checks that no decision depends on the choice. "
+-                     "Separate context, not independent replication."),
++            "note": ("Written by a separate agent from PROTOCOL.md, the raw outputs and the paper; it imports no producer "
++                     "module. The agent read CONTINUATION.md and LOCAL_STATUS.json before writing the checks, as its task "
++                     "required, and those files state the producer's headline numbers, so it was not blind to them. Metric "
++                     "definitions come from PROTOCOL.md; the comparison tolerances in compare_producer.py were fixed before "
++                     "the first comparison. Four development attempts came first (results/validation/dev/). The first showed "
++                     "that the producer reads PROTOCOL.md's 1.96 as the normal quantile 1.959964 and uses the sd divisor "
++                     "n - 1, which PROTOCOL.md leaves open, and that it gives the Welch interval width 0 when every variance "
++                     "term is 0 (45 trials of the run, all with every stratum's labels in agreement); it also exposed a "
++                     "name-format slip in the validator's own comparison of the deployable list. The validator now computes "
++                     "every reading and checks that no decision depends on the choice. Separate context, not independent "
++                     "replication."),
+         },
+         "not_checked": [
+             "The individual draws of the run, which are not stored; the re-simulation checks the mechanism instead.",

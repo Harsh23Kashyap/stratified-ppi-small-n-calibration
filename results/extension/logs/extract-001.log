@@ -1,0 +1,93 @@
+receipt results/extension/receipts/extract-001.json.gz: returncode 0, 1.598 s
+{
+ "LLM-as-retriever": {
+  "family": "LLM-as-retriever",
+  "labeled": 1000,
+  "rows": 3610
+ },
+ "Post+auto_ais_reranking": {
+  "family": "AutoAIS-reranked",
+  "labeled": 1000,
+  "rows": 3610
+ },
+ "Post-1": {
+  "family": "Post/BM25",
+  "labeled": 1000,
+  "rows": 3610
+ },
+ "Post-2": {
+  "family": "Post/BM25",
+  "labeled": 1000,
+  "rows": 3610
+ },
+ "Post-3": {
+  "family": "Post/BM25",
+  "labeled": 1000,
+  "rows": 3610
+ },
+ "Post-4": {
+  "family": "Post/BM25",
+  "labeled": 1000,
+  "rows": 3610
+ },
+ "Post-5": {
+  "family": "Post/GTR",
+  "labeled": 1000,
+  "rows": 3610
+ },
+ "Post-6": {
+  "family": "Post/GTR",
+  "labeled": 1000,
+  "rows": 3610
+ },
+ "Post-7": {
+  "family": "Post/GTR",
+  "labeled": 1000,
+  "rows": 3610
+ },
+ "Post-8": {
+  "family": "Post/GTR",
+  "labeled": 1000,
+  "rows": 3610
+ },
+ "RTR+auto_ais_reranking": {
+  "family": "AutoAIS-reranked",
+  "labeled": 1000,
+  "rows": 3610
+ },
+ "RTR-11": {
+  "family": "RTR/GTR",
+  "labeled": 1000,
+  "rows": 3610
+ },
+ "RTR-12": {
+  "family": "RTR/GTR",
+  "labeled": 1000,
+  "rows": 3610
+ },
+ "RTR-2": {
+  "family": "RTR/BM25",
+  "labeled": 1000,
+  "rows": 3610
+ },
+ "RTR-4": {
+  "family": "RTR/BM25",
+  "labeled": 1000,
+  "rows": 3610
+ },
+ "RTR-6": {
+  "family": "RTR/PT_GTR",
+  "labeled": 1000,
+  "rows": 3610
+ },
+ "RTR-8": {
+  "family": "RTR/PT_GTR",
+  "labeled": 1000,
+  "rows": 3610
+ },
+ "RTR-9": {
+  "family": "RTR/GTR",
+  "labeled": 1000,
+  "rows": 3610
+ }
+}

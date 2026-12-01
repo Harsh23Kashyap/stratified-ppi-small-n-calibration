@@ -1,0 +1,11 @@
+{
+ "passed": true,
+ "checks": 170,
+ "failed": [],
+ "corruption_rejected": "21/21",
+ "primary_endpoint": 0.2135520273555399,
+ "classification": "above target"
+}
+real 38.57
+user 37.52
+sys 0.46

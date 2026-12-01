@@ -1,0 +1,1126 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On AttributedQA, how much of stratified PPI's narrower interval at 50 human labels is extra precision, and how much comes from variance estimates made on 5 labels per stratum?",
+   "display_values": [
+    "50",
+    "5"
+   ],
+   "placement": "first-screen",
+   "label": "locally frozen"
+  },
+  {
+   "id": "C2",
+   "text": "At 50 human labels, averaged over 18 AttributedQA systems, the stratified interval is 22.3 percent narrower than PPI++'s, while the two estimates have the same root mean squared error to four decimals, 0.0493.",
+   "display_values": [
+    "50",
+    "18",
+    "22.3",
+    "0.0493"
+   ],
+   "placement": "first-screen",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C3",
+   "text": "At 500 labels the stratified interval is 13.1 percent narrower than PPI++'s and its root mean squared error is 11.4 percent lower.",
+   "display_values": [
+    "500",
+    "13.1",
+    "11.4"
+   ],
+   "placement": "first-screen",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C4",
+   "text": "The control, PPI++, uses the same number of human labels and of autorater scores (3,000 - n) without strata; at 50 labels its interval averages 0.1851 wide, against 0.1439 for the stratified one.",
+   "display_values": [
+    "3,000",
+    "50",
+    "0.1851",
+    "0.1439"
+   ],
+   "placement": "first-screen",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C5",
+   "text": "The primary endpoint, fixed before the run, is PPI++'s width calibration ratio minus the stratified interval's at 50 labels: it averages 0.214 over 18 of 18 systems (95 percent t interval 0.204 to 0.223) and meets its target, a mean of at least 0.05 with a lower limit of at least 0.03.",
+   "display_values": [
+    "50",
+    "0.214",
+    "18",
+    "95",
+    "0.204",
+    "0.223",
+    "0.05",
+    "0.03"
+   ],
+   "placement": "first-screen",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C6",
+   "text": "The width calibration ratio divides an interval's mean width by 2 x 1.96 times the root mean squared error of its estimates over the same 3,000 trials, so it is near 1 when the stated width matches the real spread.",
+   "display_values": [
+    "2",
+    "1.96",
+    "3,000",
+    "1"
+   ],
+   "placement": "first-screen",
+   "label": "locally frozen"
+  },
+  {
+   "id": "C7",
+   "text": "At 50 labels the ratio averages 0.957 for PPI++ and 0.744 for the stratified interval, and the gap lies between 0.171 and 0.239 on every one of the 18 systems.",
+   "display_values": [
+    "50",
+    "0.957",
+    "0.744",
+    "0.171",
+    "0.239",
+    "18"
+   ],
+   "placement": "first-screen",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C8",
+   "text": "On one system, LLM-as-retriever (human-rated attribution rate 0.46), the stratified interval at 50 labels averages 0.1395 wide and PPI++'s 0.1787, with root mean squared errors of 0.0481 and 0.0478.",
+   "display_values": [
+    "0.46",
+    "50",
+    "0.1395",
+    "0.1787",
+    "0.0481",
+    "0.0478"
+   ],
+   "placement": "first-screen",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C9",
+   "text": "Unless stated otherwise, the stratified interval is StratPPI in the form that reproduces the paper's Figure 2, with K = 10 strata on the autorater score and the labels split evenly across them.",
+   "display_values": [
+    "2",
+    "10"
+   ],
+   "placement": "disclosure",
+   "label": "locally frozen"
+  },
+  {
+   "id": "C10",
+   "text": "Each trial draws n human labels and 3,000 - n autorater scores with replacement from one system's 1,000 labeled answers, and each system has 3,000 trials for every method, n and K.",
+   "display_values": [
+    "3,000",
+    "1,000"
+   ],
+   "placement": "disclosure",
+   "label": "locally frozen"
+  },
+  {
+   "id": "C11",
+   "text": "The gap shrinks as labels grow: 0.214 at n = 50, 0.149 at 75, 0.118 at 100, 0.078 at 150, 0.060 at 200, 0.042 at 300 and 0.019 at 500.",
+   "display_values": [
+    "0.214",
+    "50",
+    "0.149",
+    "75",
+    "0.118",
+    "100",
+    "0.078",
+    "150",
+    "0.060",
+    "200",
+    "0.042",
+    "300",
+    "0.019",
+    "500"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C12",
+   "text": "It meets the target from n = 50 to 200, is inconclusive at n = 300, and is a tie at n = 500, where its 90 percent interval, 0.013 to 0.025, lies inside the 0.03 margin.",
+   "display_values": [
+    "50",
+    "200",
+    "300",
+    "500",
+    "90",
+    "0.013",
+    "0.025",
+    "0.03"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C13",
+   "text": "The answer table fixed before the run gives \"variance artifact\": at 50 labels the extra narrowness comes from the variance estimate, and the estimates themselves are centred on the target.",
+   "display_values": [
+    "50"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C14",
+   "text": "Capping the strata at K = 5 for 50 labels, the primary remedy, raises the stratified interval's coverage to 89.5 percent, short of the 93.5 percent bar, while keeping all of its precision gain over classical.",
+   "display_values": [
+    "5",
+    "50",
+    "89.5",
+    "93.5"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C15",
+   "text": "Variance divisors of n_k - 1 with a Welch t quantile raise the stratified interval's coverage to 91.4 percent at 50 labels.",
+   "display_values": [
+    "1",
+    "91.4",
+    "50"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C16",
+   "text": "A per-stratum variance floor at the uniform-prior rate covers 97.7 percent at 50 labels and meets the protocol's deployable rule, but its interval averages 1.233 times PPI++'s width.",
+   "display_values": [
+    "97.7",
+    "50",
+    "1.233"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C17",
+   "text": "No tested remedy reaches 93.5 percent coverage at 50 labels while staying narrower than PPI++, under either allocation.",
+   "display_values": [
+    "93.5",
+    "50"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C18",
+   "text": "On the 18 systems under this study's design, the paper's own measure, width reduction against the classical interval, is 46.5 percent for the stratified interval and 31.2 percent for PPI++ at 50 labels, while both cut the root mean squared error by 28.7 percent.",
+   "display_values": [
+    "18",
+    "46.5",
+    "31.2",
+    "50",
+    "28.7"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C19",
+   "text": "At 100 labels the stratified interval's ratio falls from 0.963 to 0.936, 0.868 and 0.754 as K rises from 2 to 5, 10 and 20, and it falls at every step on 16 of 18 systems.",
+   "display_values": [
+    "100",
+    "0.963",
+    "0.936",
+    "0.868",
+    "0.754",
+    "2",
+    "5",
+    "10",
+    "20",
+    "16",
+    "18"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C20",
+   "text": "Heuristic allocation, which gives the most confident strata as few as 1 label at n = 50, has a ratio 0.072 lower than proportional allocation on average (95 percent t interval 0.044 to 0.101).",
+   "display_values": [
+    "1",
+    "50",
+    "0.072",
+    "95",
+    "0.044",
+    "0.101"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C21",
+   "text": "All five secondary predictions fixed before the run held after Holm adjustment at a familywise level of 0.05.",
+   "display_values": [
+    "0.05"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C22",
+   "text": "Under this study's design, the stratified interval in its published form covers the true rate in 84.4 percent of trials at 50 labels, averaged over the 18 systems (83.0 to 85.2 by system), against 93.5 percent for PPI++.",
+   "display_values": [
+    "84.4",
+    "50",
+    "18",
+    "83.0",
+    "85.2",
+    "93.5"
+   ],
+   "placement": "methods-and-limits",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C23",
+   "text": "Rebuilt around the same estimates with their true spread, that interval covers 95.1 percent, so the estimates are centred and the shortfall is in the stated width.",
+   "display_values": [
+    "95.1"
+   ],
+   "placement": "methods-and-limits",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C24",
+   "text": "On RTR-10, the system in the paper's own figure, the same design gives the stratified interval 85.1 percent coverage at 50 labels and PPI++ 93.0 percent.",
+   "display_values": [
+    "85.1",
+    "50",
+    "93.0"
+   ],
+   "placement": "methods-and-limits",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C25",
+   "text": "This study draws labels with replacement from each system's 1,000 labeled answers, so the true rate is known, while the paper draws them without replacement from a pool of 3,000 rows, 2,000 of which carry no human label, and reports interval widths only.",
+   "display_values": [
+    "1,000",
+    "3,000",
+    "2,000"
+   ],
+   "placement": "methods-and-limits",
+   "label": "locally frozen"
+  },
+  {
+   "id": "C26",
+   "text": "The paper does not state the variance divisor, the minimum labels per stratum or whether lambda_k is clipped to [0, 1], so this study used the combination that reproduces its Figure 2 widths.",
+   "display_values": [
+    "0",
+    "1",
+    "2"
+   ],
+   "placement": "methods-and-limits",
+   "label": "actual local execution"
+  },
+  {
+   "id": "C27",
+   "text": "The paper states that its coverage guarantees are asymptotic; at 50 labels and 10 strata each stratum gets 5 labels, and on average 5.45 of the 10 strata drew labels that all agree, which sets that stratum's variance estimate to zero.",
+   "display_values": [
+    "50",
+    "10",
+    "5",
+    "5.45"
+   ],
+   "placement": "methods-and-limits",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C28",
+   "text": "Under the same design, clipping lambda_k, as the ppi_py library does for PPI++, gives 89.6 percent coverage at 50 labels, but that form misses the published widths: 46 of 60 reductions fall within 3.0 points.",
+   "display_values": [
+    "89.6",
+    "50",
+    "46",
+    "60",
+    "3.0"
+   ],
+   "placement": "methods-and-limits",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C29",
+   "text": "At 500 labels, 50 per stratum, the stratified interval covers 94.3 percent and PPI++ 94.6 percent.",
+   "display_values": [
+    "500",
+    "50",
+    "94.3",
+    "94.6"
+   ],
+   "placement": "methods-and-limits",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C30",
+   "text": "These results cover AttributedQA with its AutoAIS autorater score, 18 systems answering the same 1,000 questions, n from 50 to 500 and K from 2 to 20; they say nothing about Seahorse, Galaxy, Chatbot Arena or other autoraters.",
+   "display_values": [
+    "18",
+    "1,000",
+    "50",
+    "500",
+    "2",
+    "20"
+   ],
+   "placement": "methods-and-limits",
+   "label": "locally frozen"
+  },
+  {
+   "id": "C31",
+   "text": "The 18 systems were fixed by a rule before the run and nothing was computed on them before the seal, but their label counts and attribution rates had been seen, so they are not an unseen test set.",
+   "display_values": [
+    "18"
+   ],
+   "placement": "methods-and-limits",
+   "label": "locally frozen"
+  },
+  {
+   "id": "C32",
+   "text": "Not yet run: a rerun on a second machine under the protocol's cross-platform tolerance.",
+   "display_values": [],
+   "placement": "methods-and-limits",
+   "label": "unrun"
+  },
+  {
+   "id": "C33",
+   "text": "A variant that draws labels without replacement from each system's 1,000 labeled answers, which would score the paper's kind of sampling against a known rate, is proposed and not yet written.",
+   "display_values": [
+    "1,000"
+   ],
+   "placement": "methods-and-limits",
+   "label": "proposed"
+  },
+  {
+   "id": "C34",
+   "text": "An independent reimplementation of StratPPI, run on RTR-10 under the paper's own sampling design, reproduces all 60 width reductions in the paper's Figure 2 within 3.0 percentage points, the tolerance set before running, with a largest deviation of 1.4 points.",
+   "display_values": [
+    "60",
+    "2",
+    "3.0",
+    "1.4"
+   ],
+   "placement": "disclosure",
+   "label": "actual local execution"
+  },
+  {
+   "id": "C35",
+   "text": "At n = 50 it gives reductions of 23.8, 40.3 and 46.7 percent for PPI++ and the proportional and heuristic stratified intervals, against 23.4, 39.5 and 46.2 read from the figure.",
+   "display_values": [
+    "50",
+    "23.8",
+    "40.3",
+    "46.7",
+    "23.4",
+    "39.5",
+    "46.2"
+   ],
+   "placement": "disclosure",
+   "label": "actual local execution"
+  },
+  {
+   "id": "C36",
+   "text": "Its classical interval widths match the figure within 0.37 percent at all 20 values of n.",
+   "display_values": [
+    "0.37",
+    "20"
+   ],
+   "placement": "disclosure",
+   "label": "actual local execution"
+  },
+  {
+   "id": "C37",
+   "text": "A validator written by a separate agent from the protocol and the raw trial files, importing none of the study code, recomputed 23,839 per-system values and 1,296 cohort values with 0 differences and rejected 21 of 21 planted corruptions.",
+   "display_values": [
+    "23,839",
+    "1,296",
+    "0",
+    "21"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation"
+  },
+  {
+   "id": "C38",
+   "text": "Its own simulation of all 19 systems at n = 50, with 2,000 trials and its own seeds, matched the run within 4 combined Monte Carlo standard errors on coverage and on the ratio for all 152 pairs of system and interval, 8 intervals per system.",
+   "display_values": [
+    "19",
+    "50",
+    "2,000",
+    "4",
+    "152",
+    "8"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation"
+  },
+  {
+   "id": "C39",
+   "text": "A clean rerun in a fresh environment built from the lockfile, with package caches disabled and the network denied, reproduced the trial files and per-system results byte for byte on the same machine.",
+   "display_values": [],
+   "placement": "disclosure",
+   "label": "clean rerun"
+  },
+  {
+   "id": "C40",
+   "text": "The validating agent had read the headline numbers before writing its checks, so the validation is separate context, not independent replication.",
+   "display_values": [],
+   "placement": "disclosure",
+   "label": "separately implemented local validation"
+  },
+  {
+   "id": "C41",
+   "text": "The paper estimates a mean, such as the share of a QA system's answers that humans rate as attributable, from a small set of human labels and a large set scored by an autorater.",
+   "display_values": [],
+   "placement": "first-screen",
+   "label": "locally frozen"
+  },
+  {
+   "id": "C42",
+   "text": "Its method, StratPPI, cuts the items into strata by autorater score, runs a power-tuned PPI estimate inside each stratum, and adds the stratum estimates with known weights, which the paper proves gives valid intervals as the sample grows.",
+   "display_values": [],
+   "placement": "first-screen",
+   "label": "locally frozen"
+  },
+  {
+   "id": "C43",
+   "text": "On AttributedQA, the paper's Figure 2 uses K = 10 equal-mass strata on the autorater score and 1,000 human labels, and reports mean interval width and its reduction against the classical interval.",
+   "display_values": [
+    "2",
+    "10",
+    "1,000"
+   ],
+   "placement": "disclosure",
+   "label": "locally frozen"
+  },
+  {
+   "id": "C44",
+   "text": "On LLM-as-retriever (human-rated attribution rate 0.460), at 50 labels the width calibration ratio is 0.954 for PPI++ and 0.740 for the stratified interval, a gap of 0.213; the stratified interval averages 0.1395 wide and PPI++'s 0.1787, with root mean squared errors of 0.0481 and 0.0478.",
+   "display_values": [
+    "50",
+    "0.460",
+    "0.954",
+    "0.740",
+    "0.213",
+    "0.1395",
+    "0.1787",
+    "0.0481",
+    "0.0478"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C45",
+   "text": "On Post+auto_ais_reranking (human-rated attribution rate 0.590), at 50 labels the width calibration ratio is 0.953 for PPI++ and 0.744 for the stratified interval, a gap of 0.209; the stratified interval averages 0.1643 wide and PPI++'s 0.2121, with root mean squared errors of 0.0563 and 0.0568.",
+   "display_values": [
+    "50",
+    "0.590",
+    "0.953",
+    "0.744",
+    "0.209",
+    "0.1643",
+    "0.2121",
+    "0.0563",
+    "0.0568"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C46",
+   "text": "On Post-1 (human-rated attribution rate 0.478), at 50 labels the width calibration ratio is 0.934 for PPI++ and 0.755 for the stratified interval, a gap of 0.178; the stratified interval averages 0.1453 wide and PPI++'s 0.1855, with root mean squared errors of 0.0491 and 0.0507.",
+   "display_values": [
+    "50",
+    "0.478",
+    "0.934",
+    "0.755",
+    "0.178",
+    "0.1453",
+    "0.1855",
+    "0.0491",
+    "0.0507"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C47",
+   "text": "On Post-2 (human-rated attribution rate 0.491), at 50 labels the width calibration ratio is 0.954 for PPI++ and 0.758 for the stratified interval, a gap of 0.196; the stratified interval averages 0.1516 wide and PPI++'s 0.1920, with root mean squared errors of 0.0510 and 0.0513.",
+   "display_values": [
+    "50",
+    "0.491",
+    "0.954",
+    "0.758",
+    "0.196",
+    "0.1516",
+    "0.1920",
+    "0.0510",
+    "0.0513"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C48",
+   "text": "On Post-3 (human-rated attribution rate 0.469), at 50 labels the width calibration ratio is 0.975 for PPI++ and 0.737 for the stratified interval, a gap of 0.238; the stratified interval averages 0.1430 wide and PPI++'s 0.1849, with root mean squared errors of 0.0495 and 0.0484.",
+   "display_values": [
+    "50",
+    "0.469",
+    "0.975",
+    "0.737",
+    "0.238",
+    "0.1430",
+    "0.1849",
+    "0.0495",
+    "0.0484"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C49",
+   "text": "On Post-4 (human-rated attribution rate 0.486), at 50 labels the width calibration ratio is 0.960 for PPI++ and 0.741 for the stratified interval, a gap of 0.219; the stratified interval averages 0.1470 wide and PPI++'s 0.1885, with root mean squared errors of 0.0506 and 0.0501.",
+   "display_values": [
+    "50",
+    "0.486",
+    "0.960",
+    "0.741",
+    "0.219",
+    "0.1470",
+    "0.1885",
+    "0.0506",
+    "0.0501"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C50",
+   "text": "On Post-5 (human-rated attribution rate 0.494), at 50 labels the width calibration ratio is 0.965 for PPI++ and 0.726 for the stratified interval, a gap of 0.239; the stratified interval averages 0.1287 wide and PPI++'s 0.1623, with root mean squared errors of 0.0452 and 0.0429.",
+   "display_values": [
+    "50",
+    "0.494",
+    "0.965",
+    "0.726",
+    "0.239",
+    "0.1287",
+    "0.1623",
+    "0.0452",
+    "0.0429"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C51",
+   "text": "On Post-6 (human-rated attribution rate 0.556), at 50 labels the width calibration ratio is 0.960 for PPI++ and 0.737 for the stratified interval, a gap of 0.223; the stratified interval averages 0.1507 wide and PPI++'s 0.1913, with root mean squared errors of 0.0522 and 0.0509.",
+   "display_values": [
+    "50",
+    "0.556",
+    "0.960",
+    "0.737",
+    "0.223",
+    "0.1507",
+    "0.1913",
+    "0.0522",
+    "0.0509"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C52",
+   "text": "On Post-7 (human-rated attribution rate 0.474), at 50 labels the width calibration ratio is 0.984 for PPI++ and 0.746 for the stratified interval, a gap of 0.239; the stratified interval averages 0.1255 wide and PPI++'s 0.1631, with root mean squared errors of 0.0429 and 0.0423.",
+   "display_values": [
+    "50",
+    "0.474",
+    "0.984",
+    "0.746",
+    "0.239",
+    "0.1255",
+    "0.1631",
+    "0.0429",
+    "0.0423"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C53",
+   "text": "On Post-8 (human-rated attribution rate 0.519), at 50 labels the width calibration ratio is 0.943 for PPI++ and 0.729 for the stratified interval, a gap of 0.215; the stratified interval averages 0.1449 wide and PPI++'s 0.1827, with root mean squared errors of 0.0507 and 0.0494.",
+   "display_values": [
+    "50",
+    "0.519",
+    "0.943",
+    "0.729",
+    "0.215",
+    "0.1449",
+    "0.1827",
+    "0.0507",
+    "0.0494"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C54",
+   "text": "On RTR+auto_ais_reranking (human-rated attribution rate 0.714), at 50 labels the width calibration ratio is 0.952 for PPI++ and 0.722 for the stratified interval, a gap of 0.230; the stratified interval averages 0.1589 wide and PPI++'s 0.2047, with root mean squared errors of 0.0561 and 0.0548.",
+   "display_values": [
+    "50",
+    "0.714",
+    "0.952",
+    "0.722",
+    "0.230",
+    "0.1589",
+    "0.2047",
+    "0.0561",
+    "0.0548"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C55",
+   "text": "On RTR-11 (human-rated attribution rate 0.510), at 50 labels the width calibration ratio is 0.960 for PPI++ and 0.736 for the stratified interval, a gap of 0.224; the stratified interval averages 0.1345 wide and PPI++'s 0.1784, with root mean squared errors of 0.0466 and 0.0474.",
+   "display_values": [
+    "50",
+    "0.510",
+    "0.960",
+    "0.736",
+    "0.224",
+    "0.1345",
+    "0.1784",
+    "0.0466",
+    "0.0474"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C56",
+   "text": "On RTR-12 (human-rated attribution rate 0.633), at 50 labels the width calibration ratio is 0.969 for PPI++ and 0.752 for the stratified interval, a gap of 0.217; the stratified interval averages 0.1538 wide and PPI++'s 0.1955, with root mean squared errors of 0.0522 and 0.0515.",
+   "display_values": [
+    "50",
+    "0.633",
+    "0.969",
+    "0.752",
+    "0.217",
+    "0.1538",
+    "0.1955",
+    "0.0522",
+    "0.0515"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C57",
+   "text": "On RTR-2 (human-rated attribution rate 0.260), at 50 labels the width calibration ratio is 0.919 for PPI++ and 0.748 for the stratified interval, a gap of 0.171; the stratified interval averages 0.1131 wide and PPI++'s 0.1462, with root mean squared errors of 0.0386 and 0.0406.",
+   "display_values": [
+    "50",
+    "0.260",
+    "0.919",
+    "0.748",
+    "0.171",
+    "0.1131",
+    "0.1462",
+    "0.0386",
+    "0.0406"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C58",
+   "text": "On RTR-4 (human-rated attribution rate 0.485), at 50 labels the width calibration ratio is 0.966 for PPI++ and 0.756 for the stratified interval, a gap of 0.210; the stratified interval averages 0.1446 wide and PPI++'s 0.1923, with root mean squared errors of 0.0488 and 0.0508.",
+   "display_values": [
+    "50",
+    "0.485",
+    "0.966",
+    "0.756",
+    "0.210",
+    "0.1446",
+    "0.1923",
+    "0.0488",
+    "0.0508"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C59",
+   "text": "On RTR-6 (human-rated attribution rate 0.538), at 50 labels the width calibration ratio is 0.966 for PPI++ and 0.753 for the stratified interval, a gap of 0.213; the stratified interval averages 0.1442 wide and PPI++'s 0.1857, with root mean squared errors of 0.0489 and 0.0491.",
+   "display_values": [
+    "50",
+    "0.538",
+    "0.966",
+    "0.753",
+    "0.213",
+    "0.1442",
+    "0.1857",
+    "0.0489",
+    "0.0491"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C60",
+   "text": "On RTR-8 (human-rated attribution rate 0.600), at 50 labels the width calibration ratio is 0.963 for PPI++ and 0.755 for the stratified interval, a gap of 0.207; the stratified interval averages 0.1529 wide and PPI++'s 0.1969, with root mean squared errors of 0.0517 and 0.0522.",
+   "display_values": [
+    "50",
+    "0.600",
+    "0.963",
+    "0.755",
+    "0.207",
+    "0.1529",
+    "0.1969",
+    "0.0517",
+    "0.0522"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  },
+  {
+   "id": "C61",
+   "text": "On RTR-9 (human-rated attribution rate 0.587), at 50 labels the width calibration ratio is 0.957 for PPI++ and 0.755 for the stratified interval, a gap of 0.203; the stratified interval averages 0.1474 wide and PPI++'s 0.1919, with root mean squared errors of 0.0498 and 0.0511.",
+   "display_values": [
+    "50",
+    "0.587",
+    "0.957",
+    "0.755",
+    "0.203",
+    "0.1474",
+    "0.1919",
+    "0.0498",
+    "0.0511"
+   ],
+   "placement": "disclosure",
+   "label": "separately implemented local validation; clean rerun"
+  }
+ ],
+ "application": {
+  "n": "50",
+  "n_claim_id": "C7",
+  "systems": [
+   {
+    "name": "LLM-as-retriever",
+    "family": "LLM-as-retriever",
+    "claim_id": "C44",
+    "values": {
+     "truth": "0.460",
+     "ratio_ppi": "0.954",
+     "ratio_strat": "0.740",
+     "gap": "0.213",
+     "width_ppi": "0.1787",
+     "width_strat": "0.1395",
+     "rmse_ppi": "0.0478",
+     "rmse_strat": "0.0481"
+    }
+   },
+   {
+    "name": "Post+auto_ais_reranking",
+    "family": "AutoAIS-reranked",
+    "claim_id": "C45",
+    "values": {
+     "truth": "0.590",
+     "ratio_ppi": "0.953",
+     "ratio_strat": "0.744",
+     "gap": "0.209",
+     "width_ppi": "0.2121",
+     "width_strat": "0.1643",
+     "rmse_ppi": "0.0568",
+     "rmse_strat": "0.0563"
+    }
+   },
+   {
+    "name": "Post-1",
+    "family": "Post/BM25",
+    "claim_id": "C46",
+    "values": {
+     "truth": "0.478",
+     "ratio_ppi": "0.934",
+     "ratio_strat": "0.755",
+     "gap": "0.178",
+     "width_ppi": "0.1855",
+     "width_strat": "0.1453",
+     "rmse_ppi": "0.0507",
+     "rmse_strat": "0.0491"
+    }
+   },
+   {
+    "name": "Post-2",
+    "family": "Post/BM25",
+    "claim_id": "C47",
+    "values": {
+     "truth": "0.491",
+     "ratio_ppi": "0.954",
+     "ratio_strat": "0.758",
+     "gap": "0.196",
+     "width_ppi": "0.1920",
+     "width_strat": "0.1516",
+     "rmse_ppi": "0.0513",
+     "rmse_strat": "0.0510"
+    }
+   },
+   {
+    "name": "Post-3",
+    "family": "Post/BM25",
+    "claim_id": "C48",
+    "values": {
+     "truth": "0.469",
+     "ratio_ppi": "0.975",
+     "ratio_strat": "0.737",
+     "gap": "0.238",
+     "width_ppi": "0.1849",
+     "width_strat": "0.1430",
+     "rmse_ppi": "0.0484",
+     "rmse_strat": "0.0495"
+    }
+   },
+   {
+    "name": "Post-4",
+    "family": "Post/BM25",
+    "claim_id": "C49",
+    "values": {
+     "truth": "0.486",
+     "ratio_ppi": "0.960",
+     "ratio_strat": "0.741",
+     "gap": "0.219",
+     "width_ppi": "0.1885",
+     "width_strat": "0.1470",
+     "rmse_ppi": "0.0501",
+     "rmse_strat": "0.0506"
+    }
+   },
+   {
+    "name": "Post-5",
+    "family": "Post/GTR",
+    "claim_id": "C50",
+    "values": {
+     "truth": "0.494",
+     "ratio_ppi": "0.965",
+     "ratio_strat": "0.726",
+     "gap": "0.239",
+     "width_ppi": "0.1623",
+     "width_strat": "0.1287",
+     "rmse_ppi": "0.0429",
+     "rmse_strat": "0.0452"
+    }
+   },
+   {
+    "name": "Post-6",
+    "family": "Post/GTR",
+    "claim_id": "C51",
+    "values": {
+     "truth": "0.556",
+     "ratio_ppi": "0.960",
+     "ratio_strat": "0.737",
+     "gap": "0.223",
+     "width_ppi": "0.1913",
+     "width_strat": "0.1507",
+     "rmse_ppi": "0.0509",
+     "rmse_strat": "0.0522"
+    }
+   },
+   {
+    "name": "Post-7",
+    "family": "Post/GTR",
+    "claim_id": "C52",
+    "values": {
+     "truth": "0.474",
+     "ratio_ppi": "0.984",
+     "ratio_strat": "0.746",
+     "gap": "0.239",
+     "width_ppi": "0.1631",
+     "width_strat": "0.1255",
+     "rmse_ppi": "0.0423",
+     "rmse_strat": "0.0429"
+    }
+   },
+   {
+    "name": "Post-8",
+    "family": "Post/GTR",
+    "claim_id": "C53",
+    "values": {
+     "truth": "0.519",
+     "ratio_ppi": "0.943",
+     "ratio_strat": "0.729",
+     "gap": "0.215",
+     "width_ppi": "0.1827",
+     "width_strat": "0.1449",
+     "rmse_ppi": "0.0494",
+     "rmse_strat": "0.0507"
+    }
+   },
+   {
+    "name": "RTR+auto_ais_reranking",
+    "family": "AutoAIS-reranked",
+    "claim_id": "C54",
+    "values": {
+     "truth": "0.714",
+     "ratio_ppi": "0.952",
+     "ratio_strat": "0.722",
+     "gap": "0.230",
+     "width_ppi": "0.2047",
+     "width_strat": "0.1589",
+     "rmse_ppi": "0.0548",
+     "rmse_strat": "0.0561"
+    }
+   },
+   {
+    "name": "RTR-11",
+    "family": "RTR/GTR",
+    "claim_id": "C55",
+    "values": {
+     "truth": "0.510",
+     "ratio_ppi": "0.960",
+     "ratio_strat": "0.736",
+     "gap": "0.224",
+     "width_ppi": "0.1784",
+     "width_strat": "0.1345",
+     "rmse_ppi": "0.0474",
+     "rmse_strat": "0.0466"
+    }
+   },
+   {
+    "name": "RTR-12",
+    "family": "RTR/GTR",
+    "claim_id": "C56",
+    "values": {
+     "truth": "0.633",
+     "ratio_ppi": "0.969",
+     "ratio_strat": "0.752",
+     "gap": "0.217",
+     "width_ppi": "0.1955",
+     "width_strat": "0.1538",
+     "rmse_ppi": "0.0515",
+     "rmse_strat": "0.0522"
+    }
+   },
+   {
+    "name": "RTR-2",
+    "family": "RTR/BM25",
+    "claim_id": "C57",
+    "values": {
+     "truth": "0.260",
+     "ratio_ppi": "0.919",
+     "ratio_strat": "0.748",
+     "gap": "0.171",
+     "width_ppi": "0.1462",
+     "width_strat": "0.1131",
+     "rmse_ppi": "0.0406",
+     "rmse_strat": "0.0386"
+    }
+   },
+   {
+    "name": "RTR-4",
+    "family": "RTR/BM25",
+    "claim_id": "C58",
+    "values": {
+     "truth": "0.485",
+     "ratio_ppi": "0.966",
+     "ratio_strat": "0.756",
+     "gap": "0.210",
+     "width_ppi": "0.1923",
+     "width_strat": "0.1446",
+     "rmse_ppi": "0.0508",
+     "rmse_strat": "0.0488"
+    }
+   },
+   {
+    "name": "RTR-6",
+    "family": "RTR/PT_GTR",
+    "claim_id": "C59",
+    "values": {
+     "truth": "0.538",
+     "ratio_ppi": "0.966",
+     "ratio_strat": "0.753",
+     "gap": "0.213",
+     "width_ppi": "0.1857",
+     "width_strat": "0.1442",
+     "rmse_ppi": "0.0491",
+     "rmse_strat": "0.0489"
+    }
+   },
+   {
+    "name": "RTR-8",
+    "family": "RTR/PT_GTR",
+    "claim_id": "C60",
+    "values": {
+     "truth": "0.600",
+     "ratio_ppi": "0.963",
+     "ratio_strat": "0.755",
+     "gap": "0.207",
+     "width_ppi": "0.1969",
+     "width_strat": "0.1529",
+     "rmse_ppi": "0.0522",
+     "rmse_strat": "0.0517"
+    }
+   },
+   {
+    "name": "RTR-9",
+    "family": "RTR/GTR",
+    "claim_id": "C61",
+    "values": {
+     "truth": "0.587",
+     "ratio_ppi": "0.957",
+     "ratio_strat": "0.755",
+     "gap": "0.203",
+     "width_ppi": "0.1919",
+     "width_strat": "0.1474",
+     "rmse_ppi": "0.0511",
+     "rmse_strat": "0.0498"
+    }
+   }
+  ],
+  "mean": {
+   "label": "Mean of the 18 systems",
+   "claim_ids": [
+    "C2",
+    "C4",
+    "C5",
+    "C7"
+   ],
+   "fields": {
+    "ratio_ppi": "C7",
+    "ratio_strat": "C7",
+    "gap": "C5",
+    "width_ppi": "C4",
+    "width_strat": "C4",
+    "rmse_ppi": "C2",
+    "rmse_strat": "C2"
+   },
+   "values": {
+    "ratio_ppi": "0.957",
+    "ratio_strat": "0.744",
+    "gap": "0.214",
+    "width_ppi": "0.1851",
+    "width_strat": "0.1439",
+    "rmse_ppi": "0.0493",
+    "rmse_strat": "0.0493"
+   }
+  },
+  "gap_range": {
+   "min": "0.171",
+   "max": "0.239",
+   "claim_id": "C7"
+  },
+  "sources": {
+   "results/extension/analysis-001/per_system.json": "ad9ee3e133a7e5dcd45cd1b018087f62ba13ef84252406836f9c89c24ef3bdfb",
+   "results/extension/analysis-001/cohort.json": "0a7163967fbf825cc3ebc0cc507aa6202c0db2b2eb5577c146b66d262189f72d"
+  }
+ },
+ "data_sha256": "d4ca1bc11b8525e298b83fd7da4dcc31d0bc30cfc865eb75ceff4850325f3294"
+}

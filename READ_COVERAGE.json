@@ -1,0 +1,339 @@
+{
+  "paper": {
+    "title": "Stratified Prediction-Powered Inference for Hybrid Language Model Evaluation",
+    "version": "arXiv 2406.04291v2 (3 Dec 2024); proceedings title: Stratified Prediction-Powered Inference for Effective Hybrid Evaluation of Language Models, NeurIPS 2024",
+    "url": "https://arxiv.org/pdf/2406.04291v2",
+    "pdf_sha256": "9fab73121e60b8c2635a123c82189f52c7f3d4b5f282dc457c2939ad84e4955d",
+    "license": "CC BY 4.0",
+    "local_copy": "private/papers/2406.04291v2.pdf"
+  },
+  "pages_total": 20,
+  "pages_read": 20,
+  "reading_method": {
+    "text_layer": "pdftotext -layout, all 20 pages, private/papers/2406.04291v2.txt",
+    "pages_viewed_as_images": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "pages_read_from_text_only": [
+      11,
+      12,
+      13,
+      14
+    ],
+    "why_text_only": "pages 11 to 14 are the reference list; the text layer keeps every entry",
+    "page_images": "private/page-images/p-01.png to p-20.png at 100 dpi"
+  },
+  "figures_total": 3,
+  "figures_inspected": [
+    {
+      "figure": "Figure 1",
+      "page": 8,
+      "how": "embedded raster 3790x2595 composited on white, viewed whole (private/figures/figure1.png)",
+      "notes": "Simulation, K = 2, alpha = 0.1. Rows: coverage, mean CI width, RMSE. Widths agree with closed forms from the stated model: classical 0.329 at n = 100; homogeneous PPI++ and StratPPI about 0.233; different-bias PPI++ about 0.30; different-variance StratPPI opt about 0.067 at n = 1000. Caption says 5k trials, Section 5.1 says 1k."
+    },
+    {
+      "figure": "Figure 2",
+      "page": 9,
+      "how": "embedded raster 3809x2763 composited on white, viewed whole and the AttributedQA row cropped at full resolution (private/figures/figure2-attributedqa-row.png)",
+      "notes": "Real data, K = 10, alpha = 0.05, 1k trials, widths only. AttributedQA row read off the figure: percent reduction at n = 50 about 23.5 (PPI++), 39.5 (prop), 46 (heur); at n about 525 about 19.3, 26.7, 29.6. Classical width about 0.26 at n = 50 and 0.082 at n = 525. n grid 50 to about 525 in steps of 25. Raster is byte-identical to arXiv v1."
+    },
+    {
+      "figure": "Figure 3",
+      "page": 20,
+      "how": "embedded raster 3790x842 composited on white, viewed whole (private/figures/figure3.png)",
+      "notes": "Chatbot Arena, Gemini Ultra judge. Percent reduction: prop about 22 at n = 50 falling to about 2.5 at n about 775; heur about 24 falling to about -2.5; PPI++ about 3 falling to about 0.5."
+    }
+  ],
+  "other_visual_elements_inspected": [
+    {
+      "element": "Algorithm 1",
+      "page": 6,
+      "notes": "Line 11 shows V_Delta = Cov(grad l(X,Y) + lambda_k grad l(X,f(X))); Theorem 2 eq. (11) has a minus sign. Treated as a typo."
+    },
+    {
+      "element": "Equation (62)",
+      "page": 19,
+      "notes": "First term sum_y c(y|x) y - f(x) is identically zero under eq. (60); a square is missing. Eq. (63) is the intended binary form."
+    }
+  ],
+  "paper_source": {
+    "url": "https://arxiv.org/e-print/2406.04291v2",
+    "sha256": "c4627e6c8f1128bd567cabe7ee6efe01aeb10c23f27f7d6e783b125fc33fd76e",
+    "files_read": [
+      "main.tex (included sections)",
+      "sections/04_methods.tex comments",
+      "sections/05_results.tex",
+      "sections/05e_synthetic_results.tex",
+      "sections/05f_real_data_studies.tex including commented-out lines",
+      "sections/06_conclusion.tex comments",
+      "algorithms/stratppi.tex"
+    ],
+    "working_figures_viewed": [
+      "figures/aqa_rtr_reduction.png (earlier AQA RTR panel: prop about 33 and heur about 41.5 at n = 50)",
+      "figures/aqa_post_reduction.png (Post-6 panel, not in the paper: prop about 39 and heur about 46 at n = 50, about 31 and 30 at n = 425)",
+      "figures/aqa-varyk.png (from the Bayesian PPI paper: credible-interval width for K = 2, 4, 8, 16)"
+    ],
+    "not_read": "sections/05a to 05d, cuts.tex and 07_appendix.tex are not included by main.tex; they hold text from the companion Bayesian PPI paper"
+  },
+  "other_versions": [
+    {
+      "version": "arXiv 2406.04291v1",
+      "sha256": "4bf9a2ce1b9c9f441ea4c2bc3144c006bb43f8a7c55cc8f953f5b8b9deeaf304",
+      "pages": 19,
+      "use": "diffed against v2; Figure 2 raster identical; v2 adds Appendix C, the RMSE row of Figure 1 and trial counts"
+    }
+  ],
+  "code": {
+    "repo": "https://github.com/aangelopoulos/ppi_py",
+    "commit": "3d1f0c668444907b39bd045cb9dd38e479ce7dd6",
+    "license": "MIT",
+    "local_copy": "private/src-clone/ppi_py",
+    "selected_component": "classical and PPI++ mean intervals: ppi_mean_pointestimate, ppi_mean_ci, _calc_lam_glm, classical_mean_ci and their utilities",
+    "files_read": [
+      {
+        "path": "ppi_py/ppi.py",
+        "lines": 1905,
+        "scope": "whole file"
+      },
+      {
+        "path": "ppi_py/baselines.py",
+        "lines": 453,
+        "scope": "whole file"
+      },
+      {
+        "path": "ppi_py/utils/statistics_utils.py",
+        "lines": 154,
+        "scope": "whole file"
+      },
+      {
+        "path": "ppi_py/utils/dataset_utils.py",
+        "lines": 35,
+        "scope": "whole file"
+      },
+      {
+        "path": "ppi_py/utils/__init__.py",
+        "lines": 2,
+        "scope": "whole file"
+      },
+      {
+        "path": "ppi_py/datasets/datasets.py",
+        "lines": 44,
+        "scope": "whole file"
+      },
+      {
+        "path": "ppi_py/datasets/__init__.py",
+        "lines": 1,
+        "scope": "whole file"
+      },
+      {
+        "path": "ppi_py/__init__.py",
+        "lines": 5,
+        "scope": "whole file"
+      },
+      {
+        "path": "ppi_py/cross_ppi.py",
+        "lines": 88,
+        "scope": "lines 1 to 88, the mean estimators"
+      },
+      {
+        "path": "ppi_py/ppi_power_analysis.py",
+        "lines": 452,
+        "scope": "lines 1 to 452, shared helpers and the mean power path"
+      },
+      {
+        "path": "tests/test_mean.py",
+        "lines": 159,
+        "scope": "whole file"
+      },
+      {
+        "path": "README.md",
+        "lines": 148,
+        "scope": "whole file"
+      },
+      {
+        "path": "examples/README.md",
+        "lines": 21,
+        "scope": "whole file"
+      },
+      {
+        "path": "examples/utils.py",
+        "lines": 249,
+        "scope": "whole file"
+      },
+      {
+        "path": "examples/galaxies.ipynb",
+        "lines": 140,
+        "scope": "all 7 code cells and 7 markdown cells; outputs not read"
+      },
+      {
+        "path": "setup.py",
+        "lines": 22,
+        "scope": "whole file"
+      },
+      {
+        "path": "pyproject.toml",
+        "lines": 24,
+        "scope": "whole file"
+      },
+      {
+        "path": "LICENSE",
+        "lines": 21,
+        "scope": "whole file"
+      }
+    ],
+    "findings": [
+      "ppi_mean_ci tunes lambda from a lambda = 1 pilot estimate, lambda = Cov_n(Y, Yhat) / ((1 + n/N) Var(Yhat over labeled and unlabeled)), then clips it to [0, 1].",
+      "Both variance terms use numpy std with ddof 0; the interval uses normal quantiles.",
+      "classical_mean_ci uses Y.std() with ddof 0.",
+      "There is no stratified estimator in ppi_py.",
+      "tests/test_mean.py::test_ppi_mean_elem passes lambd_optim_mode while the functions take lam_optim_mode, so it should raise TypeError (read, not run).",
+      "The README warm-up draws unlabeled data as Yhat_total[n:], which overlaps the randomly drawn labeled set (read, not run).",
+      "datasets.load_dataset shells out to gdown through os.system; not to be run without review."
+    ]
+  },
+  "secondary_code": [
+    {
+      "repo": "https://github.com/EmertonData/glide",
+      "commit": "c90f04de0384d6b06e04f57bef2ddf3b5bfe88d8",
+      "license": "Apache-2.0",
+      "local_copy": "private/src-clone/glide",
+      "files_read": [
+        {
+          "path": "glide/engines/stratified_ppi.py",
+          "lines": 49
+        },
+        {
+          "path": "glide/engines/stratified_core.py",
+          "lines": 27
+        },
+        {
+          "path": "glide/engines/ppi_core.py",
+          "lines": 56
+        },
+        {
+          "path": "glide/engines/ppi.py",
+          "lines": 29
+        },
+        {
+          "path": "glide/engines/stratified_classical.py",
+          "lines": 44
+        },
+        {
+          "path": "glide/engines/base.py",
+          "lines": 14
+        },
+        {
+          "path": "glide/estimators/stratified_ppi.py",
+          "lines": 149
+        },
+        {
+          "path": "glide/confidence_intervals/clt.py",
+          "lines": 103
+        },
+        {
+          "path": "glide/core/validation.py",
+          "lines": 211
+        },
+        {
+          "path": "glide/core/utils.py",
+          "lines": 10
+        },
+        {
+          "path": "glide/samplers/stratified.py",
+          "lines": 222
+        },
+        {
+          "path": "glide/samplers/core.py",
+          "lines": 27
+        },
+        {
+          "path": "README.md",
+          "lines": 161
+        },
+        {
+          "path": "pyproject.toml",
+          "lines": 104
+        },
+        {
+          "path": "LICENSE",
+          "lines": 193
+        }
+      ],
+      "findings": [
+        "Stratified PPI++ uses ddof 1 for every variance, does not clip lambda_k, weights strata by their share of all rows, and refuses a stratum with fewer than 2 labeled or 2 unlabeled rows.",
+        "A stratum whose labeled outcomes are all equal is accepted and contributes zero rectifier variance.",
+        "The Neyman sampler allocates by the within-stratum standard deviation of the proxy, not by the paper's f(1 - f) heuristic, and refuses allocations below 2 per stratum."
+      ]
+    }
+  ],
+  "data_inspected": {
+    "file": "cache/attributed-qa/ratings.zip (sha256 ab6556f0919204f9cb6d6411fbb592be86fdd8b1c0eb2895230661bf0bf5a3f4)",
+    "what": "row counts, label counts, score coverage, empty answers and shared labeled questions per system; no statistic of the human labels was computed",
+    "counts": "23 systems x 3,610 rows; nli_score on every row; 19 systems with 1,000 human labels on the same 1,000 questions; RTR-1, RTR-3, RTR-5, RTR-7 with 301, 573, 606, 709 labels; 0 to 5 empty answers per system"
+  },
+  "excluded": [
+    {
+      "path": "ppi_py/ptd.py",
+      "reason": "Predict-Then-Debias bootstrap; not on the mean-interval path the paper compares against"
+    },
+    {
+      "path": "ppi_py/cross_ppi.py lines 89 to 504",
+      "reason": "cross-prediction quantile, OLS and logistic estimators; not used"
+    },
+    {
+      "path": "ppi_py/ppi_power_analysis.py lines 453 to 680",
+      "reason": "OLS, logistic and Poisson power calculations; not used"
+    },
+    {
+      "path": "tests/ except tests/test_mean.py",
+      "reason": "tests for other estimands"
+    },
+    {
+      "path": "examples/*.ipynb except galaxies.ipynb, examples/baselines/",
+      "reason": "other datasets and baselines not in the paper's comparison"
+    },
+    {
+      "path": "docs/, assets/, .github/workflows/black.yml, .readthedocs.yaml, MANIFEST.in",
+      "reason": "documentation build, images and formatting CI"
+    },
+    {
+      "path": "GLIDE modules other than the 12 listed",
+      "reason": "clustered, IPW, multi-proxy, PTD and monitoring code; not stratified PPI"
+    },
+    {
+      "path": "OpenPPI repository",
+      "reason": "no license; file list seen through the API, no file read"
+    },
+    {
+      "path": "Seahorse, Galaxy and Chatbot Arena data",
+      "reason": "not reproducible here (unreleased scores) or held (no license on the scored Galaxy file)"
+    }
+  ],
+  "open_questions": [
+    "Which 2,000 of the 2,610 unlabeled AttributedQA rows formed the paper's unlabeled pool. A commented line in the source says 2,000; the released file has 2,610 per system.",
+    "Plug-in variance details at small n_k: ddof (Appendix B's np.var suggests the NumPy default, ddof 0), whether lambda_k is clipped to [0, 1], and whether lambda_k uses the labeled covariance over n_k and the score variance over n_k + N_k.",
+    "Heuristic allocation rounding and the minimum labels per stratum; at n = 50 the most confident strata receive about 1 to 2 labels.",
+    "Whether the 10 quantile strata were cut on all 3,000 rows or on the unlabeled rows, and whether they were recut per trial.",
+    "Whether labeled draws from the 1,000-item pool were made with or without replacement.",
+    "Why the AQA n grid stops near 525. It matches about 100 labeled items per stratum and a largest heuristic share near 0.19; this is an inference, not a statement in the paper.",
+    "Figure 1 trial count: caption 5k, text 1k. The source holds both synthetic_results.png and synthetic_results_5k_trials.png.",
+    "What changed between the working figure aqa_rtr_reduction.png and the published Figure 2, whose small-n reductions are about 6 points larger.",
+    "Algorithm 1 line 11 sign and the missing square in eq. (62): typos, to confirm with the authors only if it matters."
+  ],
+  "exposure_note": "No interval, PPI++, StratPPI or coverage quantity was computed in stages 3 and 4. The analyst read published per-system results for the 19 complete AttributedQA systems in Liu et al. 2026 (Tables 2, 4, 10, 11, 15, Figure 1) and in Bohnet et al. 2022 (Tables 1 to 3)."
+}

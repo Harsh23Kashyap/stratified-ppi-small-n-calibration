@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "data_sha256": "d4ca1bc11b8525e298b83fd7da4dcc31d0bc30cfc865eb75ceff4850325f3294",
+ "claim_ids": [
+  "C44",
+  "C56"
+ ],
+ "exported_at": "2026-12-01T03:53:11.198Z",
+ "kind": "stratppi-system-comparison",
+ "n_labels": "50",
+ "selected": {
+  "system": "LLM-as-retriever",
+  "family": "LLM-as-retriever",
+  "claim_id": "C44",
+  "values": {
+   "truth": "0.460",
+   "ratio_ppi": "0.954",
+   "ratio_strat": "0.740",
+   "gap": "0.213",
+   "width_ppi": "0.1787",
+   "width_strat": "0.1395",
+   "rmse_ppi": "0.0478",
+   "rmse_strat": "0.0481"
+  }
+ },
+ "compared_with": {
+  "system": "RTR-12",
+  "family": "RTR/GTR",
+  "claim_id": "C56",
+  "values": {
+   "truth": "0.633",
+   "ratio_ppi": "0.969",
+   "ratio_strat": "0.752",
+   "gap": "0.217",
+   "width_ppi": "0.1955",
+   "width_strat": "0.1538",
+   "rmse_ppi": "0.0515",
+   "rmse_strat": "0.0522"
+  }
+ }
+}

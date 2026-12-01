@@ -1,0 +1,5 @@
+planted-difference controls for validate/compare_rerun.py (in memory, nothing written but this log)
+config truth changed -> flagged: ['systems.Post-1.truth']
+config allocation changed -> flagged: ['systems.Post-1.allocations.proportional|K=10|n=50.labeled[0]']
+slice path not the directory swap -> allowed path but swap rule says: False
+cohort primary mean moved by 1e-12 -> flagged: ['primary.mean']

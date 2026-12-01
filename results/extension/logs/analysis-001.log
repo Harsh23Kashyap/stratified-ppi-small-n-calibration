@@ -1,0 +1,6 @@
+queued 2026-11-30T21:29:34Z
+slot held, run receipt present 2026-11-30T22:26:21Z
+run-001 returncode 0
+receipt results/extension/receipts/analysis-001.json.gz: returncode 0, 84.776 s
+{"mode": "protocol", "primary": "above target", "answer": "variance artifact"}
+exit 0 at 2026-11-30T22:27:46Z

@@ -1,0 +1,4186 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "command": "environment/.venv/bin/python validate/validate_extension.py --out results/validation/dev/attempt-03.json",
+ "inputs": {
+  "PROTOCOL.md": "9da0baae4e14d97f30d53b4a9ed71d3e32464bc7492bc3a92c06be8291ce728f",
+  "results/freeze.json": "8630da626dfdeb259213fb77bcca46347c96c3f7a61178c7400257de8cbc7dbe",
+  "../../cache/attributed-qa/ratings.zip": "ab6556f0919204f9cb6d6411fbb592be86fdd8b1c0eb2895230661bf0bf5a3f4",
+  "data/cohort/manifest.json": "236242119b822d262f32df9dc5d5a21a290da1dac62b87d8824b116ee8ba4e20",
+  "data/dev/rtr10.csv": "e91b4976f0324c464c0879eb2537c0bb5003de0461798043d09cb9e1965021ce",
+  "results/extension/run-001/config.json": "fc0326d6d89643cd4a011bb1b514edd43ef7ef0f833fd7746435464dbfbeec06",
+  "results/extension/run-001/progress.jsonl": "338897d321d1dc2ca11dccf57b16ea4b04cf76ffe13f0da51ba112964f1d55d4",
+  "results/extension/run-001/srs_trials.csv.gz": "a7e01f58beb60c272195b536a1f4e7f1e093602496c0a6786d079cfa25637f36",
+  "results/extension/run-001/strat_trials.csv.gz": "f927f1d189d9974de7db169260bd76734dcf1f11ddb520444b68532e8b53eee6",
+  "results/extension/receipts/extract-001.json.gz": "21bf2d9107402d8c65e2dfb3fe5e663e7a5055ae2055c3d53c53893d2fdd54b6",
+  "results/extension/receipts/run-001.json.gz": "b284167b9593cb3b7c9fc70253ae194fcb7e3dfb64af001011d393adc14eed14",
+  "results/extension/receipts/analysis-001.json.gz": "12ad8fe10aaf95dea3c4c3cf745d3428018b4fce7dd9454fd69fd6f9ae64bdad",
+  "results/extension/analysis-001/per_system.json": "ad9ee3e133a7e5dcd45cd1b018087f62ba13ef84252406836f9c89c24ef3bdfb",
+  "results/extension/analysis-001/cohort.json": "0a7163967fbf825cc3ebc0cc507aa6202c0db2b2eb5577c146b66d262189f72d",
+  "data/cohort/llm_as_retriever.csv": "cefeee0a0020da67a98fe3d4e646fecd14e2cd4dfd83444d3c001ce3fbf18545",
+  "data/cohort/post_auto_ais_reranking.csv": "e668a75fcf232842b4d358da4069696140a1e77b3f66ae98747ffcd2aa9b5b78",
+  "data/cohort/post_1.csv": "bde0a12f74f2e21b6f83b93066228a024313920b7b272d2355344c55f24a699c",
+  "data/cohort/post_2.csv": "c706467e5ab0fd3b540ccd89d001a990f7aa765758317bc60e1a86f337514305",
+  "data/cohort/post_3.csv": "263adff7b3c0b82779d8d50a38a3bb4e6169f82a30f70359d78ba266fb08b7a0",
+  "data/cohort/post_4.csv": "37d45982f6e3405ccd9dee6d141d9d5742bb87e7ab736732538faa20d2e7c378",
+  "data/cohort/post_5.csv": "d26c84b3e042d20b457304ae4c98dc27ba1bcb66b931a33f95485601b41c21f5",
+  "data/cohort/post_6.csv": "a621af9cae6d184fb86c1ad481d9836881e9b9f824b9677616b7b30721e1efbc",
+  "data/cohort/post_7.csv": "eb12a9ca6a91cf638bcd8a1bb18fc46873f32119c8ad62f0260acc0f078ff488",
+  "data/cohort/post_8.csv": "7e031bd4ac9547de1e325667b3678ab139b7742ea70626276cdda19d6293c397",
+  "data/cohort/rtr_auto_ais_reranking.csv": "5baed636b83b824e1a39f255c28a1dc4d3e71758c61b6f16a7db125907caafb1",
+  "data/cohort/rtr_2.csv": "524d7a33ffeb522541d3aae948986cca3f72806239a4d6591962bd78869a5d93",
+  "data/cohort/rtr_4.csv": "bc55c1494e7324a8d8b2d7d847ff0343df3f409e7ee89a6da2a323caeb6a9659",
+  "data/cohort/rtr_6.csv": "d57830131d09592c68d3ebb62af825522af4fe991e21d37a30f355bea0bd824d",
+  "data/cohort/rtr_8.csv": "9890d4d49a530a480e4192176e038eb0069580eeff1d247c02ae0090e4b9be48",
+  "data/cohort/rtr_9.csv": "5eb84f536ab1f4b02fcea35eea71251e6d8b975bd2e6bdbc568680a2098e09f4",
+  "data/cohort/rtr_11.csv": "98041ccc307cb847f7cbaaedd84476e316b4a3cf83a7e9fa6aa8a8b92ffc9a61",
+  "data/cohort/rtr_12.csv": "28c24f0abfaac419a34bf7fc271e1ec8407206fdd2586d12b8f4580af1279076"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "zip: sha256 is the pinned value",
+   "ok": true,
+   "detail": "ab6556f0919204f9cb6d6411fbb592be86fdd8b1c0eb2895230661bf0bf5a3f4"
+  },
+  {
+   "name": "zip: one member, ratings.csv",
+   "ok": true,
+   "detail": "['ratings.csv']"
+  },
+  {
+   "name": "zip: ratings.csv header",
+   "ok": true,
+   "detail": "['', 'question', 'answer', 'passage', 'nli_score', 'human_rating', 'auto_ais', 'system_name', 'attribution']"
+  },
+  {
+   "name": "zip: 83,030 rows, 23 systems of 3,610 rows",
+   "ok": true,
+   "detail": "83030 rows, 23 systems, sizes [3610]"
+  },
+  {
+   "name": "zip: 21,189 human labels in all",
+   "ok": true,
+   "detail": "21189"
+  },
+  {
+   "name": "zip: the four partially labeled systems have 301, 573, 606 and 709 labels",
+   "ok": true,
+   "detail": "{\"RTR-1\": 301, \"RTR-3\": 573, \"RTR-5\": 606, \"RTR-7\": 709}"
+  },
+  {
+   "name": "zip: every row has an nli_score in [0, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "membership: the rule applied to ratings.zip gives the 18 systems named in PROTOCOL.md",
+   "ok": true,
+   "detail": "18 systems: ['LLM-as-retriever', 'Post+auto_ais_reranking', 'Post-1', 'Post-2', 'Post-3', 'Post-4', 'Post-5', 'Post-6', 'Post-7', 'Post-8', 'RTR+auto_ais_reranking', 'RTR-11', 'RTR-12', 'RTR-2', 'RTR-4', 'RTR-6', 'RTR-8', 'RTR-9']"
+  },
+  {
+   "name": "membership: manifest lists exactly the rule's systems",
+   "ok": true,
+   "detail": "18 in manifest"
+  },
+  {
+   "name": "membership: config.json holds the 18 cohort systems and RTR-10 as development, nothing else",
+   "ok": true,
+   "detail": "19 systems in config"
+  },
+  {
+   "name": "membership: families follow the rule of PROTOCOL.md (7 families)",
+   "ok": true,
+   "detail": "7 families in manifest"
+  },
+  {
+   "name": "split: the 19 complete systems share one set of 1,000 labeled questions",
+   "ok": true,
+   "detail": "19 complete systems"
+  },
+  {
+   "name": "manifest: input hash, row count and label counts equal ratings.zip",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "manifest: records the shared set of labeled questions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "manifest: written under the protocol seal",
+   "ok": true,
+   "detail": "{\"seal\": \"results/freeze.json\", \"seal_sha256\": \"8630da626dfdeb259213fb77bcca46347c96c3f7a61178c7400257de8cbc7dbe\", \"label\": \"protocol\", \"sealed_at\": \"2026-12-01T02:22:30+0530\", \"checker\": \"prt.integrity.check_seal\"}"
+  },
+  {
+   "name": "manifest: every slice has 3,610 rows and 1,000 labels",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hash: config.json records the manifest's sha256",
+   "ok": true,
+   "detail": "236242119b822d262f32df9dc5d5a21a290da1dac62b87d8824b116ee8ba4e20"
+  },
+  {
+   "name": "config: fixed parameters equal PROTOCOL.md (protocol mode, 3,000 trials, alpha 0.05, seed 4291, grid)",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "config: the 21 stratified draw sets of PROTOCOL.md",
+   "ok": true,
+   "detail": "21 sets"
+  },
+  {
+   "name": "config: no system lost a draw set to an empty stratum (invalid_K empty)",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "environment: numpy, scipy and ppi-python versions in config.json equal uv.lock",
+   "ok": true,
+   "detail": "{\"python\": \"3.13.14\", \"numpy\": \"2.5.5\", \"scipy\": \"1.18.1\", \"ppi-python\": \"0.2.3\"}"
+  },
+  {
+   "name": "seal: results/freeze.json has the recorded sha256",
+   "ok": true,
+   "detail": "8630da626dfdeb259213fb77bcca46347c96c3f7a61178c7400257de8cbc7dbe"
+  },
+  {
+   "name": "seal: every sealed file is unchanged",
+   "ok": true,
+   "detail": "39 files, changed: []"
+  },
+  {
+   "name": "seal: PROTOCOL.md is sealed at the recorded sha256",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt extract-001.json.gz: return code 0, no timeout, every input and output hash matches",
+   "ok": true,
+   "detail": "20 files, mismatched: []"
+  },
+  {
+   "name": "receipt run-001.json.gz: return code 0, no timeout, every input and output hash matches",
+   "ok": true,
+   "detail": "8 files, mismatched: []"
+  },
+  {
+   "name": "receipt analysis-001.json.gz: return code 0, no timeout, every input and output hash matches",
+   "ok": true,
+   "detail": "5 files, mismatched: []"
+  },
+  {
+   "name": "progress: the run finished with 399,000 and 1,197,000 trial rows, one entry per system in order",
+   "ok": true,
+   "detail": "20 lines"
+  },
+  {
+   "name": "split: RTR-10 is read from the sealed development slice and never from data/cohort",
+   "ok": true,
+   "detail": "data/dev/rtr10.csv"
+  },
+  {
+   "name": "slice RTR-10: sha256 matches manifest, config.json and the extraction receipt",
+   "ok": true,
+   "detail": "e91b4976f0324c464c0879eb2537c0bb5003de0461798043d09cb9e1965021ce"
+  },
+  {
+   "name": "slice RTR-10: every row equals its row in ratings.zip, in file order",
+   "ok": true,
+   "detail": "3610 rows, 0 differ"
+  },
+  {
+   "name": "slice RTR-10: 1,000 labeled rows",
+   "ok": true,
+   "detail": "1000"
+  },
+  {
+   "name": "target RTR-10: mean label of the slice equals config.json",
+   "ok": true,
+   "detail": "recomputed 0.655, config 0.655"
+  },
+  {
+   "name": "design RTR-10: strata, weights, sigmas and 21 allocations rebuilt from the scores match config.json",
+   "ok": true,
+   "detail": "21 draw sets"
+  },
+  {
+   "name": "identity RTR-10: allocations sum to n and 3,000 - n with at least 1 per stratum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slice LLM-as-retriever: sha256 matches manifest, config.json and the extraction receipt",
+   "ok": true,
+   "detail": "cefeee0a0020da67a98fe3d4e646fecd14e2cd4dfd83444d3c001ce3fbf18545"
+  },
+  {
+   "name": "slice LLM-as-retriever: every row equals its row in ratings.zip, in file order",
+   "ok": true,
+   "detail": "3610 rows, 0 differ"
+  },
+  {
+   "name": "slice LLM-as-retriever: 1,000 labeled rows",
+   "ok": true,
+   "detail": "1000"
+  },
+  {
+   "name": "target LLM-as-retriever: mean label of the slice equals config.json",
+   "ok": true,
+   "detail": "recomputed 0.46, config 0.46"
+  },
+  {
+   "name": "design LLM-as-retriever: strata, weights, sigmas and 21 allocations rebuilt from the scores match config.json",
+   "ok": true,
+   "detail": "21 draw sets"
+  },
+  {
+   "name": "identity LLM-as-retriever: allocations sum to n and 3,000 - n with at least 1 per stratum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slice Post+auto_ais_reranking: sha256 matches manifest, config.json and the extraction receipt",
+   "ok": true,
+   "detail": "e668a75fcf232842b4d358da4069696140a1e77b3f66ae98747ffcd2aa9b5b78"
+  },
+  {
+   "name": "slice Post+auto_ais_reranking: every row equals its row in ratings.zip, in file order",
+   "ok": true,
+   "detail": "3610 rows, 0 differ"
+  },
+  {
+   "name": "slice Post+auto_ais_reranking: 1,000 labeled rows",
+   "ok": true,
+   "detail": "1000"
+  },
+  {
+   "name": "target Post+auto_ais_reranking: mean label of the slice equals config.json",
+   "ok": true,
+   "detail": "recomputed 0.59, config 0.59"
+  },
+  {
+   "name": "design Post+auto_ais_reranking: strata, weights, sigmas and 21 allocations rebuilt from the scores match config.json",
+   "ok": true,
+   "detail": "21 draw sets"
+  },
+  {
+   "name": "identity Post+auto_ais_reranking: allocations sum to n and 3,000 - n with at least 1 per stratum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slice Post-1: sha256 matches manifest, config.json and the extraction receipt",
+   "ok": true,
+   "detail": "bde0a12f74f2e21b6f83b93066228a024313920b7b272d2355344c55f24a699c"
+  },
+  {
+   "name": "slice Post-1: every row equals its row in ratings.zip, in file order",
+   "ok": true,
+   "detail": "3610 rows, 0 differ"
+  },
+  {
+   "name": "slice Post-1: 1,000 labeled rows",
+   "ok": true,
+   "detail": "1000"
+  },
+  {
+   "name": "target Post-1: mean label of the slice equals config.json",
+   "ok": true,
+   "detail": "recomputed 0.478, config 0.478"
+  },
+  {
+   "name": "design Post-1: strata, weights, sigmas and 21 allocations rebuilt from the scores match config.json",
+   "ok": true,
+   "detail": "21 draw sets"
+  },
+  {
+   "name": "identity Post-1: allocations sum to n and 3,000 - n with at least 1 per stratum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slice Post-2: sha256 matches manifest, config.json and the extraction receipt",
+   "ok": true,
+   "detail": "c706467e5ab0fd3b540ccd89d001a990f7aa765758317bc60e1a86f337514305"
+  },
+  {
+   "name": "slice Post-2: every row equals its row in ratings.zip, in file order",
+   "ok": true,
+   "detail": "3610 rows, 0 differ"
+  },
+  {
+   "name": "slice Post-2: 1,000 labeled rows",
+   "ok": true,
+   "detail": "1000"
+  },
+  {
+   "name": "target Post-2: mean label of the slice equals config.json",
+   "ok": true,
+   "detail": "recomputed 0.491, config 0.491"
+  },
+  {
+   "name": "design Post-2: strata, weights, sigmas and 21 allocations rebuilt from the scores match config.json",
+   "ok": true,
+   "detail": "21 draw sets"
+  },
+  {
+   "name": "identity Post-2: allocations sum to n and 3,000 - n with at least 1 per stratum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slice Post-3: sha256 matches manifest, config.json and the extraction receipt",
+   "ok": true,
+   "detail": "263adff7b3c0b82779d8d50a38a3bb4e6169f82a30f70359d78ba266fb08b7a0"
+  },
+  {
+   "name": "slice Post-3: every row equals its row in ratings.zip, in file order",
+   "ok": true,
+   "detail": "3610 rows, 0 differ"
+  },
+  {
+   "name": "slice Post-3: 1,000 labeled rows",
+   "ok": true,
+   "detail": "1000"
+  },
+  {
+   "name": "target Post-3: mean label of the slice equals config.json",
+   "ok": true,
+   "detail": "recomputed 0.469, config 0.469"
+  },
+  {
+   "name": "design Post-3: strata, weights, sigmas and 21 allocations rebuilt from the scores match config.json",
+   "ok": true,
+   "detail": "21 draw sets"
+  },
+  {
+   "name": "identity Post-3: allocations sum to n and 3,000 - n with at least 1 per stratum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slice Post-4: sha256 matches manifest, config.json and the extraction receipt",
+   "ok": true,
+   "detail": "37d45982f6e3405ccd9dee6d141d9d5742bb87e7ab736732538faa20d2e7c378"
+  },
+  {
+   "name": "slice Post-4: every row equals its row in ratings.zip, in file order",
+   "ok": true,
+   "detail": "3610 rows, 0 differ"
+  },
+  {
+   "name": "slice Post-4: 1,000 labeled rows",
+   "ok": true,
+   "detail": "1000"
+  },
+  {
+   "name": "target Post-4: mean label of the slice equals config.json",
+   "ok": true,
+   "detail": "recomputed 0.486, config 0.486"
+  },
+  {
+   "name": "design Post-4: strata, weights, sigmas and 21 allocations rebuilt from the scores match config.json",
+   "ok": true,
+   "detail": "21 draw sets"
+  },
+  {
+   "name": "identity Post-4: allocations sum to n and 3,000 - n with at least 1 per stratum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slice Post-5: sha256 matches manifest, config.json and the extraction receipt",
+   "ok": true,
+   "detail": "d26c84b3e042d20b457304ae4c98dc27ba1bcb66b931a33f95485601b41c21f5"
+  },
+  {
+   "name": "slice Post-5: every row equals its row in ratings.zip, in file order",
+   "ok": true,
+   "detail": "3610 rows, 0 differ"
+  },
+  {
+   "name": "slice Post-5: 1,000 labeled rows",
+   "ok": true,
+   "detail": "1000"
+  },
+  {
+   "name": "target Post-5: mean label of the slice equals config.json",
+   "ok": true,
+   "detail": "recomputed 0.494, config 0.494"
+  },
+  {
+   "name": "design Post-5: strata, weights, sigmas and 21 allocations rebuilt from the scores match config.json",
+   "ok": true,
+   "detail": "21 draw sets"
+  },
+  {
+   "name": "identity Post-5: allocations sum to n and 3,000 - n with at least 1 per stratum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slice Post-6: sha256 matches manifest, config.json and the extraction receipt",
+   "ok": true,
+   "detail": "a621af9cae6d184fb86c1ad481d9836881e9b9f824b9677616b7b30721e1efbc"
+  },
+  {
+   "name": "slice Post-6: every row equals its row in ratings.zip, in file order",
+   "ok": true,
+   "detail": "3610 rows, 0 differ"
+  },
+  {
+   "name": "slice Post-6: 1,000 labeled rows",
+   "ok": true,
+   "detail": "1000"
+  },
+  {
+   "name": "target Post-6: mean label of the slice equals config.json",
+   "ok": true,
+   "detail": "recomputed 0.556, config 0.556"
+  },
+  {
+   "name": "design Post-6: strata, weights, sigmas and 21 allocations rebuilt from the scores match config.json",
+   "ok": true,
+   "detail": "21 draw sets"
+  },
+  {
+   "name": "identity Post-6: allocations sum to n and 3,000 - n with at least 1 per stratum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slice Post-7: sha256 matches manifest, config.json and the extraction receipt",
+   "ok": true,
+   "detail": "eb12a9ca6a91cf638bcd8a1bb18fc46873f32119c8ad62f0260acc0f078ff488"
+  },
+  {
+   "name": "slice Post-7: every row equals its row in ratings.zip, in file order",
+   "ok": true,
+   "detail": "3610 rows, 0 differ"
+  },
+  {
+   "name": "slice Post-7: 1,000 labeled rows",
+   "ok": true,
+   "detail": "1000"
+  },
+  {
+   "name": "target Post-7: mean label of the slice equals config.json",
+   "ok": true,
+   "detail": "recomputed 0.474, config 0.474"
+  },
+  {
+   "name": "design Post-7: strata, weights, sigmas and 21 allocations rebuilt from the scores match config.json",
+   "ok": true,
+   "detail": "21 draw sets"
+  },
+  {
+   "name": "identity Post-7: allocations sum to n and 3,000 - n with at least 1 per stratum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slice Post-8: sha256 matches manifest, config.json and the extraction receipt",
+   "ok": true,
+   "detail": "7e031bd4ac9547de1e325667b3678ab139b7742ea70626276cdda19d6293c397"
+  },
+  {
+   "name": "slice Post-8: every row equals its row in ratings.zip, in file order",
+   "ok": true,
+   "detail": "3610 rows, 0 differ"
+  },
+  {
+   "name": "slice Post-8: 1,000 labeled rows",
+   "ok": true,
+   "detail": "1000"
+  },
+  {
+   "name": "target Post-8: mean label of the slice equals config.json",
+   "ok": true,
+   "detail": "recomputed 0.519, config 0.519"
+  },
+  {
+   "name": "design Post-8: strata, weights, sigmas and 21 allocations rebuilt from the scores match config.json",
+   "ok": true,
+   "detail": "21 draw sets"
+  },
+  {
+   "name": "identity Post-8: allocations sum to n and 3,000 - n with at least 1 per stratum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slice RTR+auto_ais_reranking: sha256 matches manifest, config.json and the extraction receipt",
+   "ok": true,
+   "detail": "5baed636b83b824e1a39f255c28a1dc4d3e71758c61b6f16a7db125907caafb1"
+  },
+  {
+   "name": "slice RTR+auto_ais_reranking: every row equals its row in ratings.zip, in file order",
+   "ok": true,
+   "detail": "3610 rows, 0 differ"
+  },
+  {
+   "name": "slice RTR+auto_ais_reranking: 1,000 labeled rows",
+   "ok": true,
+   "detail": "1000"
+  },
+  {
+   "name": "target RTR+auto_ais_reranking: mean label of the slice equals config.json",
+   "ok": true,
+   "detail": "recomputed 0.714, config 0.714"
+  },
+  {
+   "name": "design RTR+auto_ais_reranking: strata, weights, sigmas and 21 allocations rebuilt from the scores match config.json",
+   "ok": true,
+   "detail": "21 draw sets"
+  },
+  {
+   "name": "identity RTR+auto_ais_reranking: allocations sum to n and 3,000 - n with at least 1 per stratum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slice RTR-2: sha256 matches manifest, config.json and the extraction receipt",
+   "ok": true,
+   "detail": "524d7a33ffeb522541d3aae948986cca3f72806239a4d6591962bd78869a5d93"
+  },
+  {
+   "name": "slice RTR-2: every row equals its row in ratings.zip, in file order",
+   "ok": true,
+   "detail": "3610 rows, 0 differ"
+  },
+  {
+   "name": "slice RTR-2: 1,000 labeled rows",
+   "ok": true,
+   "detail": "1000"
+  },
+  {
+   "name": "target RTR-2: mean label of the slice equals config.json",
+   "ok": true,
+   "detail": "recomputed 0.26, config 0.26"
+  },
+  {
+   "name": "design RTR-2: strata, weights, sigmas and 21 allocations rebuilt from the scores match config.json",
+   "ok": true,
+   "detail": "21 draw sets"
+  },
+  {
+   "name": "identity RTR-2: allocations sum to n and 3,000 - n with at least 1 per stratum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slice RTR-4: sha256 matches manifest, config.json and the extraction receipt",
+   "ok": true,
+   "detail": "bc55c1494e7324a8d8b2d7d847ff0343df3f409e7ee89a6da2a323caeb6a9659"
+  },
+  {
+   "name": "slice RTR-4: every row equals its row in ratings.zip, in file order",
+   "ok": true,
+   "detail": "3610 rows, 0 differ"
+  },
+  {
+   "name": "slice RTR-4: 1,000 labeled rows",
+   "ok": true,
+   "detail": "1000"
+  },
+  {
+   "name": "target RTR-4: mean label of the slice equals config.json",
+   "ok": true,
+   "detail": "recomputed 0.485, config 0.485"
+  },
+  {
+   "name": "design RTR-4: strata, weights, sigmas and 21 allocations rebuilt from the scores match config.json",
+   "ok": true,
+   "detail": "21 draw sets"
+  },
+  {
+   "name": "identity RTR-4: allocations sum to n and 3,000 - n with at least 1 per stratum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slice RTR-6: sha256 matches manifest, config.json and the extraction receipt",
+   "ok": true,
+   "detail": "d57830131d09592c68d3ebb62af825522af4fe991e21d37a30f355bea0bd824d"
+  },
+  {
+   "name": "slice RTR-6: every row equals its row in ratings.zip, in file order",
+   "ok": true,
+   "detail": "3610 rows, 0 differ"
+  },
+  {
+   "name": "slice RTR-6: 1,000 labeled rows",
+   "ok": true,
+   "detail": "1000"
+  },
+  {
+   "name": "target RTR-6: mean label of the slice equals config.json",
+   "ok": true,
+   "detail": "recomputed 0.538, config 0.538"
+  },
+  {
+   "name": "design RTR-6: strata, weights, sigmas and 21 allocations rebuilt from the scores match config.json",
+   "ok": true,
+   "detail": "21 draw sets"
+  },
+  {
+   "name": "identity RTR-6: allocations sum to n and 3,000 - n with at least 1 per stratum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slice RTR-8: sha256 matches manifest, config.json and the extraction receipt",
+   "ok": true,
+   "detail": "9890d4d49a530a480e4192176e038eb0069580eeff1d247c02ae0090e4b9be48"
+  },
+  {
+   "name": "slice RTR-8: every row equals its row in ratings.zip, in file order",
+   "ok": true,
+   "detail": "3610 rows, 0 differ"
+  },
+  {
+   "name": "slice RTR-8: 1,000 labeled rows",
+   "ok": true,
+   "detail": "1000"
+  },
+  {
+   "name": "target RTR-8: mean label of the slice equals config.json",
+   "ok": true,
+   "detail": "recomputed 0.6, config 0.6"
+  },
+  {
+   "name": "design RTR-8: strata, weights, sigmas and 21 allocations rebuilt from the scores match config.json",
+   "ok": true,
+   "detail": "21 draw sets"
+  },
+  {
+   "name": "identity RTR-8: allocations sum to n and 3,000 - n with at least 1 per stratum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slice RTR-9: sha256 matches manifest, config.json and the extraction receipt",
+   "ok": true,
+   "detail": "5eb84f536ab1f4b02fcea35eea71251e6d8b975bd2e6bdbc568680a2098e09f4"
+  },
+  {
+   "name": "slice RTR-9: every row equals its row in ratings.zip, in file order",
+   "ok": true,
+   "detail": "3610 rows, 0 differ"
+  },
+  {
+   "name": "slice RTR-9: 1,000 labeled rows",
+   "ok": true,
+   "detail": "1000"
+  },
+  {
+   "name": "target RTR-9: mean label of the slice equals config.json",
+   "ok": true,
+   "detail": "recomputed 0.587, config 0.587"
+  },
+  {
+   "name": "design RTR-9: strata, weights, sigmas and 21 allocations rebuilt from the scores match config.json",
+   "ok": true,
+   "detail": "21 draw sets"
+  },
+  {
+   "name": "identity RTR-9: allocations sum to n and 3,000 - n with at least 1 per stratum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slice RTR-11: sha256 matches manifest, config.json and the extraction receipt",
+   "ok": true,
+   "detail": "98041ccc307cb847f7cbaaedd84476e316b4a3cf83a7e9fa6aa8a8b92ffc9a61"
+  },
+  {
+   "name": "slice RTR-11: every row equals its row in ratings.zip, in file order",
+   "ok": true,
+   "detail": "3610 rows, 0 differ"
+  },
+  {
+   "name": "slice RTR-11: 1,000 labeled rows",
+   "ok": true,
+   "detail": "1000"
+  },
+  {
+   "name": "target RTR-11: mean label of the slice equals config.json",
+   "ok": true,
+   "detail": "recomputed 0.51, config 0.51"
+  },
+  {
+   "name": "design RTR-11: strata, weights, sigmas and 21 allocations rebuilt from the scores match config.json",
+   "ok": true,
+   "detail": "21 draw sets"
+  },
+  {
+   "name": "identity RTR-11: allocations sum to n and 3,000 - n with at least 1 per stratum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slice RTR-12: sha256 matches manifest, config.json and the extraction receipt",
+   "ok": true,
+   "detail": "28c24f0abfaac419a34bf7fc271e1ec8407206fdd2586d12b8f4580af1279076"
+  },
+  {
+   "name": "slice RTR-12: every row equals its row in ratings.zip, in file order",
+   "ok": true,
+   "detail": "3610 rows, 0 differ"
+  },
+  {
+   "name": "slice RTR-12: 1,000 labeled rows",
+   "ok": true,
+   "detail": "1000"
+  },
+  {
+   "name": "target RTR-12: mean label of the slice equals config.json",
+   "ok": true,
+   "detail": "recomputed 0.633, config 0.633"
+  },
+  {
+   "name": "design RTR-12: strata, weights, sigmas and 21 allocations rebuilt from the scores match config.json",
+   "ok": true,
+   "detail": "21 draw sets"
+  },
+  {
+   "name": "identity RTR-12: allocations sum to n and 3,000 - n with at least 1 per stratum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "structure: trial file headers",
+   "ok": true,
+   "detail": "['system', 'n', 'trial', 'classical_est', 'classical_half', 'ppipp_est', 'ppipp_half'] / ['system', 'scheme', 'K', 'n', 'trial', 'pub_est', 'pub_half', 'clip_est', 'clip_half', 'welch_half', 'floor_half', 'zero_strata']"
+  },
+  {
+   "name": "structure srs: every draw set present with trials 0 to 2,999 in order",
+   "ok": true,
+   "detail": "399000 rows (expected 399000), 133 draw sets, 0 split blocks, missing [], extra [], out-of-sequence []"
+  },
+  {
+   "name": "structure strat: every draw set present with trials 0 to 2,999 in order",
+   "ok": true,
+   "detail": "1197000 rows (expected 1197000), 399 draw sets, 0 split blocks, missing [], extra [], out-of-sequence []"
+  },
+  {
+   "name": "values srs: every estimate and half-width finite, no negative half-width",
+   "ok": true,
+   "detail": "0 non-finite, 0 negative"
+  },
+  {
+   "name": "identity srs: classical estimate is a count over n and its half-width is z sqrt(p(1-p)/n)",
+   "ok": true,
+   "detail": "0 rows break it"
+  },
+  {
+   "name": "values strat: every published, clipped and floor value finite, no negative half-width",
+   "ok": true,
+   "detail": "0 non-finite, 0 negative"
+  },
+  {
+   "name": "structure strat: the Welch column is filled exactly where every stratum has at least 2 labels",
+   "ok": true,
+   "detail": "0 rows break it"
+  },
+  {
+   "name": "identity strat: floor and Welch half-widths never below the published one on the same row",
+   "ok": true,
+   "detail": "0 rows break it"
+  },
+  {
+   "name": "identity strat: zero-variance strata count lies between the 1-label strata and K",
+   "ok": true,
+   "detail": "0 rows break it"
+  },
+  {
+   "name": "format srs: every stored float is the shortest repr of its value (exact round trip)",
+   "ok": true,
+   "detail": "0 values are not"
+  },
+  {
+   "name": "format strat: every stored float is the shortest repr of its value (exact round trip)",
+   "ok": true,
+   "detail": "0 values are not"
+  },
+  {
+   "name": "identity metrics: RMSE squared equals bias squared plus the variance of the estimates",
+   "ok": true,
+   "detail": "0 arms break it"
+  },
+  {
+   "name": "recompute: own bootstrap and delta-method s.e. of the ratio agree within 15 percent",
+   "ok": true,
+   "detail": "ratio of the two s.e. from 0.922 to 1.070"
+  },
+  {
+   "name": "recompute: no interval endpoint lies within 1e-12 of its target, so coverage counts are unambiguous",
+   "ok": true,
+   "detail": "0 trials"
+  },
+  {
+   "name": "robustness: every classification, condition, answer, remedy flag and Holm decision is the same whether 1.96 is read literally or as the normal quantile, and with either sd divisor",
+   "ok": true,
+   "detail": "4 of 4 readings agree"
+  },
+  {
+   "name": "convention: the producer's ratios and sd follow one reading throughout",
+   "ok": true,
+   "detail": "constant z, sd divisor n - 1: 1778 arms"
+  },
+  {
+   "name": "convention: that reading is the validator's own (z = 1.959964, divisor n - 1)",
+   "ok": true,
+   "detail": "producer reading ('z', 1)"
+  },
+  {
+   "name": "compare per_system.json: every metric, count and paired comparison equals the validator's own value",
+   "ok": true,
+   "detail": "23839 values compared, 0 differ: []"
+  },
+  {
+   "name": "compare cohort.json: primary endpoint, intervals, conditions, answer, remedies, Holm family and descriptive tables",
+   "ok": true,
+   "detail": "1296 values compared, 0 differ: []"
+  },
+  {
+   "name": "compare cohort.json: run and seal recorded",
+   "ok": true,
+   "detail": "results/extension/run-001"
+  },
+  {
+   "name": "primary: at least 15 cohort systems have both arms",
+   "ok": true,
+   "detail": "18 systems"
+  },
+  {
+   "name": "split: the primary mean is over the 18 cohort systems and excludes RTR-10",
+   "ok": true,
+   "detail": "18 systems 0.2135520273555399, with RTR-10 0.2128832201949208"
+  },
+  {
+   "name": "resimulation: own StratPPI code with one stratum and clipping equals ppi_py PPI++ (200 random cases)",
+   "ok": true,
+   "detail": "largest difference 1.67e-16"
+  },
+  {
+   "name": "resimulation: 19 systems at n = 50, 2000 trials, own seeds; coverage and ratio within 4 combined Monte Carlo s.e. of the run",
+   "ok": true,
+   "detail": "152 comparisons, 0 outside, largest |z| 3.14"
+  },
+  {
+   "name": "corruption control: every slice re-serialised unchanged passes the slice checks",
+   "ok": true,
+   "detail": "19 slices, failing: []"
+  },
+  {
+   "name": "corruption: every planted corruption is rejected",
+   "ok": true,
+   "detail": "21 of 21 rejected"
+  },
+  {
+   "name": "independence: no validator file imports a producer module",
+   "ok": true,
+   "detail": "imports: ['argparse', 'ast', 'cohort_stats', 'common', 'compare_producer', 'copy', 'corruptions', 'csv', 'design_rules', 'gzip', 'hashlib', 'inputs_check', 'io', 'json', 'numpy', 'os', 'platform', 'ppi_py', 're', 'recompute', 'resimulate', 'scipy', 'sys', 'time', 'trial_checks', 'zipfile', 'zlib']"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: two trial rows swapped inside one draw set",
+   "rejected": true,
+   "rejected_by": [
+    "structure strat: every draw set present with trials 0 to 2,999 in order"
+   ],
+   "detail": "('LLM-as-retriever', 'proportional', '10', '50'), trials 10 and 11"
+  },
+  {
+   "name": "reorder: one row moved out of its draw set's block",
+   "rejected": true,
+   "rejected_by": [
+    "structure strat: every draw set present with trials 0 to 2,999 in order"
+   ],
+   "detail": "('LLM-as-retriever', 'proportional', '10', '50') appears in two blocks"
+  },
+  {
+   "name": "reorder: PPI++ estimates of trial 0 swapped between two systems (swap two scores)",
+   "rejected": true,
+   "rejected_by": [
+    "compare per_system.json"
+   ],
+   "detail": "Post-1.ppi++|K=-|n=50.coverage: validator 0.9323333333333333, producer 0.9326666666666666; Post-1.ppi++|K=-|n=50.coverage_mc_se: validator 0.0045857710688930265, producer 0.004575279793103936; Post-1.ppi++|K=-|n=50.rmse: validator 0.050788987728559394, producer 0.050682193689091624"
+  },
+  {
+   "name": "reorder: first two rows of a slice swapped",
+   "rejected": true,
+   "rejected_by": [
+    "slice Post-2: sha256 matches manifest, config.json and the extraction receipt",
+    "slice Post-2: every row equals its row in ratings.zip, in file order"
+   ],
+   "detail": "Post-2"
+  },
+  {
+   "name": "score change: one autorater score changed in a copy of a slice",
+   "rejected": true,
+   "rejected_by": [
+    "slice Post-3: sha256 matches manifest, config.json and the extraction receipt",
+    "slice Post-3: every row equals its row in ratings.zip, in file order",
+    "design Post-3: strata, weights, sigmas and 21 allocations rebuilt from the scores match config.json"
+   ],
+   "detail": "Post-3, row 0"
+  },
+  {
+   "name": "score change: one trial's published StratPPI estimate shifted by 0.01",
+   "rejected": true,
+   "rejected_by": [
+    "compare per_system.json"
+   ],
+   "detail": "Post-1.strat_prop|K=10|n=50.rmse: validator 0.04906946492780152, producer 0.049068853390571675; Post-1.strat_prop|K=10|n=50.bias: validator 5.257828255783118e-05, producer 4.924494922449785e-05; Post-1.strat_prop|K=10|n=50.calibration_ratio: validator 0.755302957869411, producer 0.7553123710887271"
+  },
+  {
+   "name": "membership: a cohort system dropped (Post-3)",
+   "rejected": true,
+   "rejected_by": [
+    "membership: manifest lists exactly the rule's systems",
+    "membership: families follow the rule of PROTOCOL.md (7 families)",
+    "membership: config.json holds the 18 cohort systems and RTR-10 as development, nothing else",
+    "membership: families follow the rule of PROTOCOL.md (7 families)",
+    "primary endpoint recomputed on the reduced cohort differs from cohort.json"
+   ],
+   "detail": "mean over 17 systems 0.21209918816818027"
+  },
+  {
+   "name": "membership: RTR-10 added to the cohort",
+   "rejected": true,
+   "rejected_by": [
+    "membership: config.json holds the 18 cohort systems and RTR-10 as development, nothing else",
+    "membership: families follow the rule of PROTOCOL.md (7 families)",
+    "primary endpoint recomputed with RTR-10 differs from cohort.json"
+   ],
+   "detail": "mean over 19 systems 0.2128832201949208"
+  },
+  {
+   "name": "membership: a partially labeled system (RTR-7) put in place of RTR-9",
+   "rejected": true,
+   "rejected_by": [
+    "membership: manifest lists exactly the rule's systems",
+    "membership: families follow the rule of PROTOCOL.md (7 families)",
+    "hash: config.json records the manifest's sha256"
+   ],
+   "detail": ""
+  },
+  {
+   "name": "membership: one system's slice replaced by another system's slice",
+   "rejected": true,
+   "rejected_by": [
+    "slice Post-6: sha256 matches manifest, config.json and the extraction receipt",
+    "slice Post-6: every row equals its row in ratings.zip, in file order"
+   ],
+   "detail": "Post-7 rows under Post-6"
+  },
+  {
+   "name": "design: one label moved between strata in a config.json allocation",
+   "rejected": true,
+   "rejected_by": [
+    "design Post-8: strata, weights, sigmas and 21 allocations rebuilt from the scores match config.json"
+   ],
+   "detail": "Post-8, proportional K = 10, n = 50"
+  },
+  {
+   "name": "label flip: one human Y changed to N in a copy of a slice",
+   "rejected": true,
+   "rejected_by": [
+    "slice Post-4: sha256 matches manifest, config.json and the extraction receipt",
+    "slice Post-4: every row equals its row in ratings.zip, in file order",
+    "target Post-4: mean label of the slice equals config.json"
+   ],
+   "detail": "Post-4, row 0"
+  },
+  {
+   "name": "label flip: one human label flipped on the ratings.zip side",
+   "rejected": true,
+   "rejected_by": [
+    "slice Post-5: every row equals its row in ratings.zip, in file order"
+   ],
+   "detail": "Post-5, row 0"
+  },
+  {
+   "name": "half-widths: published and floor half-widths swapped on one row",
+   "rejected": true,
+   "rejected_by": [
+    "identity strat: floor and Welch half-widths never below the published one on the same row",
+    "compare per_system.json"
+   ],
+   "detail": "('Post-2', 'proportional', '10', '50'), trial 0"
+  },
+  {
+   "name": "deleted trial row",
+   "rejected": true,
+   "rejected_by": [
+    "structure srs: every draw set present with trials 0 to 2,999 in order"
+   ],
+   "detail": "('Post-3', '50'), trial 100"
+  },
+  {
+   "name": "structure: Welch half-width blanked where every stratum has 2 labels",
+   "rejected": true,
+   "rejected_by": [
+    "structure strat: the Welch column is filled exactly where every stratum has at least 2 labels"
+   ],
+   "detail": "('Post-7', 'proportional', '10', '50')"
+  },
+  {
+   "name": "planted per-system gap: one system's PPI++ ratio raised by 0.02 in per_system.json",
+   "rejected": true,
+   "rejected_by": [
+    "compare per_system.json"
+   ],
+   "detail": "Post-4.ppi++|K=-|n=50.calibration_ratio: validator 0.9601266275685736, producer 0.9801266275685736"
+  },
+  {
+   "name": "planted cohort gap: one system's gap and the primary mean raised in cohort.json",
+   "rejected": true,
+   "rejected_by": [
+    "compare cohort.json"
+   ],
+   "detail": "primary.mean: validator 0.2135520273555399, producer 0.21466313846665103"
+  },
+  {
+   "name": "planted classification: primary label and answer changed in cohort.json",
+   "rejected": true,
+   "rejected_by": [
+    "compare cohort.json"
+   ],
+   "detail": "primary.classification: validator 'above target', producer 'tie'; answer: validator 'variance artifact', producer 'real precision'"
+  },
+  {
+   "name": "target change: one system's target raised by 0.001 in config.json",
+   "rejected": true,
+   "rejected_by": [
+    "target Post-6: mean label of the slice equals config.json"
+   ],
+   "detail": "Post-6"
+  },
+  {
+   "name": "hash: one byte flipped in the stored simple random trial file",
+   "rejected": true,
+   "rejected_by": [
+    "receipt hash of srs_trials.csv.gz",
+    "gzip read fails: BadGzipFile"
+   ],
+   "detail": ""
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.2135520273555399,
+  "primary": {
+   "systems": 18,
+   "se": 0.00442132531597472,
+   "ci95": [
+    0.20422384632922763,
+    0.22288020838185219
+   ],
+   "ci90": [
+    0.2058606600977043,
+    0.22124339461337553
+   ],
+   "classification": "above target",
+   "mc_only_ci95": [
+    0.2062218704866663,
+    0.22088218422441352
+   ],
+   "family_bootstrap_ci95": {
+    "pooled": [
+     0.20426348255086646,
+     0.2221428606925345
+    ],
+    "family_means": [
+     0.20324840296681188,
+     0.21989374564102557
+    ]
+   },
+   "leave_one_family_out": {
+    "RTR/BM25": 0.21646155866400696,
+    "RTR/PT_GTR": 0.2139931712164021,
+    "RTR/GTR": 0.2133422962933876,
+    "Post/BM25": 0.2151650936549585,
+    "Post/GTR": 0.20915873484240183,
+    "AutoAIS-reranked": 0.2128233263172632,
+    "LLM-as-retriever": 0.21355894187480562
+   },
+   "per_system_gap": {
+    "LLM-as-retriever": 0.21343448052802327,
+    "Post+auto_ais_reranking": 0.20914910704400191,
+    "Post-1": 0.17825209834117361,
+    "Post-2": 0.19600259818666277,
+    "Post-3": 0.23825029354065352,
+    "Post-4": 0.21912019116180936,
+    "Post-5": 0.23897256774663322,
+    "Post-6": 0.22312951159821848,
+    "Post-7": 0.23875787995252107,
+    "Post-8": 0.21485424530871977,
+    "RTR+auto_ais_reranking": 0.2296141642795052,
+    "RTR-2": 0.17072420354913365,
+    "RTR-4": 0.2098273502264738,
+    "RTR-6": 0.2127771598359185,
+    "RTR-8": 0.20726859310136647,
+    "RTR-9": 0.20261448867166265,
+    "RTR-11": 0.22428925756749551,
+    "RTR-12": 0.21689830175974567
+   }
+  },
+  "answer": "variance artifact",
+  "primary_endpoint_by_reading": {
+   "z, sd divisor n - 1": 0.2135520273555399,
+   "z, sd divisor n": 0.2135520273555399,
+   "1.96, sd divisor n - 1": 0.2135481032869238,
+   "1.96, sd divisor n": 0.2135481032869238
+  },
+  "decisions": {
+   "primary": "above target",
+   "answer": "variance artifact",
+   "conditions": {
+    "a": true,
+    "b": true,
+    "c": true,
+    "f": false,
+    "g": false,
+    "d": true
+   },
+   "gap_by_n": {
+    "50": "above target",
+    "75": "above target",
+    "100": "above target",
+    "150": "above target",
+    "200": "above target",
+    "300": "inconclusive",
+    "500": "tie"
+   },
+   "remedies": {
+    "strat_prop|k_cap|n=50": [
+     false,
+     true,
+     false
+    ],
+    "strat_prop|welch|n=50": [
+     false,
+     true,
+     false
+    ],
+    "strat_prop|floor|n=50": [
+     true,
+     true,
+     true
+    ],
+    "strat_prop|k_cap|n=75": [
+     false,
+     true,
+     false
+    ],
+    "strat_prop|welch|n=75": [
+     false,
+     true,
+     false
+    ],
+    "strat_prop|floor|n=75": [
+     true,
+     true,
+     true
+    ],
+    "strat_heur|k_cap|n=50": [
+     false,
+     true,
+     false
+    ],
+    "strat_heur|welch|n=50": [
+     null,
+     null,
+     null
+    ],
+    "strat_heur|floor|n=50": [
+     true,
+     true,
+     true
+    ],
+    "strat_heur|k_cap|n=75": [
+     false,
+     true,
+     false
+    ],
+    "strat_heur|welch|n=75": [
+     null,
+     null,
+     null
+    ],
+    "strat_heur|floor|n=75": [
+     true,
+     true,
+     true
+    ]
+   },
+   "deployable_n50": [
+    "strat_prop|floor|n=50"
+   ],
+   "holm": {
+    "H1": true,
+    "H2": true,
+    "H3": true,
+    "H4": true,
+    "H5": true
+   },
+   "k_sweep_falls": 16,
+   "heuristic_ranks": {
+    "Post+auto_ais_reranking": 1,
+    "RTR+auto_ais_reranking": 2
+   }
+  },
+  "conditions": {
+   "a": {
+    "mean": 0.7438894351995788,
+    "se": 0.0026048829700189833,
+    "ci95": [
+     0.7383936125310001,
+     0.7493852578681576
+    ],
+    "systems": 18,
+    "met": true
+   },
+   "b": {
+    "mean": 0.8436851851851852,
+    "se": 0.0016268606402040258,
+    "ci95": [
+     0.8402528092635189,
+     0.8471175611068515
+    ],
+    "systems": 18,
+    "met": true
+   },
+   "c": {
+    "mean": 0.01911313511209913,
+    "ci95": [
+     0.011632906714176407,
+     0.02659336351002185
+    ],
+    "met": true
+   },
+   "f": {
+    "mean": 0.8436851851851852,
+    "se": 0.0016268606402040258,
+    "ci95": [
+     0.8402528092635189,
+     0.8471175611068515
+    ],
+    "systems": 18,
+    "met": false
+   },
+   "g": {
+    "per_n": {
+     "50": false,
+     "75": false,
+     "100": false,
+     "150": false,
+     "200": false,
+     "300": false,
+     "500": true
+    },
+    "met": false
+   },
+   "d": {
+    "mean": 0.9507407407407406,
+    "se": 0.0005257049460572402,
+    "ci95": [
+     0.949631600256205,
+     0.9518498812252761
+    ],
+    "systems": 18,
+    "met": true
+   }
+  },
+  "gap_by_n": {
+   "50": {
+    "classification": "above target",
+    "mean": 0.2135520273555399,
+    "ci95": [
+     0.20422384632922763,
+     0.22288020838185219
+    ],
+    "systems": 18
+   },
+   "75": {
+    "classification": "above target",
+    "mean": 0.14928825412595223,
+    "ci95": [
+     0.14290418073876185,
+     0.1556723275131426
+    ],
+    "systems": 18
+   },
+   "100": {
+    "classification": "above target",
+    "mean": 0.11765668010419122,
+    "ci95": [
+     0.10764815720245441,
+     0.12766520300592804
+    ],
+    "systems": 18
+   },
+   "150": {
+    "classification": "above target",
+    "mean": 0.07788275878006741,
+    "ci95": [
+     0.06859163683702921,
+     0.08717388072310561
+    ],
+    "systems": 18
+   },
+   "200": {
+    "classification": "above target",
+    "mean": 0.05954176054643361,
+    "ci95": [
+     0.05329706431212003,
+     0.0657864567807472
+    ],
+    "systems": 18
+   },
+   "300": {
+    "classification": "inconclusive",
+    "mean": 0.04176508639350254,
+    "ci95": [
+     0.03465233822076992,
+     0.048877834566235165
+    ],
+    "systems": 18
+   },
+   "500": {
+    "classification": "tie",
+    "mean": 0.01911313511209913,
+    "ci95": [
+     0.011632906714176407,
+     0.02659336351002185
+    ],
+    "systems": 18
+   }
+  },
+  "remedies": {
+   "strat_prop|k_cap|n=50": {
+    "arm": [
+     "strat_prop",
+     5,
+     50
+    ],
+    "systems": 18,
+    "coverage_mean": 0.8947962962962962,
+    "coverage_se": 0.0014841547232265172,
+    "coverage_ci95": [
+     0.8916650035413181,
+     0.8979275890512743
+    ],
+    "restores_coverage": false,
+    "rmse_share": 1.0464050025567542,
+    "rmse_share_ci95": [
+     1.0273612706577655,
+     1.0675185924812565
+    ],
+    "keeps_precision": true,
+    "deployable": false,
+    "width_share": 0.8498730415559558,
+    "width_share_ci95": [
+     0.8344074047712652,
+     0.8628765785585452
+    ],
+    "width_ratio_to_ppipp": 0.8788983547863918
+   },
+   "strat_prop|welch|n=50": {
+    "arm": [
+     "strat_prop_welch",
+     10,
+     50
+    ],
+    "systems": 18,
+    "coverage_mean": 0.9139444444444444,
+    "coverage_se": 0.001780685938350302,
+    "coverage_ci95": [
+     0.9101875255124843,
+     0.9177013633764046
+    ],
+    "restores_coverage": false,
+    "rmse_share": 1.0,
+    "rmse_share_ci95": [
+     1.0,
+     1.0
+    ],
+    "keeps_precision": true,
+    "deployable": false,
+    "width_share": 0.7567096515132925,
+    "width_share_ci95": [
+     0.7428656770489346,
+     0.7681129037272767
+    ],
+    "width_ratio_to_ppipp": 0.9432348152128586
+   },
+   "strat_prop|floor|n=50": {
+    "arm": [
+     "strat_prop_floor",
+     10,
+     50
+    ],
+    "systems": 18,
+    "coverage_mean": 0.9771851851851852,
+    "coverage_se": 0.001994040180089859,
+    "coverage_ci95": [
+     0.9729781281504061,
+     0.9813922422199642
+    ],
+    "restores_coverage": true,
+    "rmse_share": 1.0,
+    "rmse_share_ci95": [
+     1.0,
+     1.0
+    ],
+    "keeps_precision": true,
+    "deployable": true,
+    "width_share": 0.337751562365583,
+    "width_share_ci95": [
+     0.3106750582595657,
+     0.3583597622167469
+    ],
+    "width_ratio_to_ppipp": 1.23259498482537
+   },
+   "strat_prop|k_cap|n=75": {
+    "arm": [
+     "strat_prop",
+     7,
+     75
+    ],
+    "systems": 18,
+    "coverage_mean": 0.9042962962962964,
+    "coverage_se": 0.0012570466271653365,
+    "coverage_ci95": [
+     0.9016441597402401,
+     0.9069484328523526
+    ],
+    "restores_coverage": false,
+    "rmse_share": 1.0205050278487071,
+    "rmse_share_ci95": [
+     0.9984320233424946,
+     1.0425772140369323
+    ],
+    "keeps_precision": true,
+    "deployable": false,
+    "width_share": 0.9332750876446636,
+    "width_share_ci95": [
+     0.9237940635449036,
+     0.9426743803433324
+    ],
+    "width_ratio_to_ppipp": 0.8717879832841174
+   },
+   "strat_prop|welch|n=75": {
+    "arm": [
+     "strat_prop_welch",
+     10,
+     75
+    ],
+    "systems": 18,
+    "coverage_mean": 0.9222222222222223,
+    "coverage_se": 0.0008835624728493959,
+    "coverage_ci95": [
+     0.9203580683530157,
+     0.9240863760914289
+    ],
+    "restores_coverage": false,
+    "rmse_share": 1.0,
+    "rmse_share_ci95": [
+     1.0,
+     1.0
+    ],
+    "keeps_precision": true,
+    "deployable": false,
+    "width_share": 0.8354365979672961,
+    "width_share_ci95": [
+     0.8252612404932609,
+     0.8439026822263045
+    ],
+    "width_ratio_to_ppipp": 0.9325070019302149
+   },
+   "strat_prop|floor|n=75": {
+    "arm": [
+     "strat_prop_floor",
+     10,
+     75
+    ],
+    "systems": 18,
+    "coverage_mean": 0.9746111111111111,
+    "coverage_se": 0.0014379567728081293,
+    "coverage_ci95": [
+     0.9715772875115896,
+     0.9776449347106326
+    ],
+    "restores_coverage": true,
+    "rmse_share": 1.0,
+    "rmse_share_ci95": [
+     1.0,
+     1.0
+    ],
+    "keeps_precision": true,
+    "deployable": true,
+    "width_share": 0.4575453578131801,
+    "width_share_ci95": [
+     0.4318348603434633,
+     0.4762828502582551
+    ],
+    "width_ratio_to_ppipp": 1.166261307938811
+   },
+   "strat_heur|k_cap|n=50": {
+    "arm": [
+     "strat_heur",
+     5,
+     50
+    ],
+    "systems": 18,
+    "coverage_mean": 0.883537037037037,
+    "coverage_se": 0.0067422802833813165,
+    "coverage_ci95": [
+     0.8693120690650407,
+     0.8977620050090334
+    ],
+    "restores_coverage": false,
+    "rmse_share": 0.9843432744632048,
+    "rmse_share_ci95": [
+     0.9439996800414203,
+     1.0296672242089908
+    ],
+    "keeps_precision": true,
+    "deployable": false,
+    "width_share": 0.8390503042512322,
+    "width_share_ci95": [
+     0.801821645362655,
+     0.8685565886308081
+    ],
+    "width_ratio_to_ppipp": 0.7972752023563585
+   },
+   "strat_heur|welch|n=50": {
+    "arm": [
+     "strat_heur_welch",
+     10,
+     50
+    ],
+    "systems": 0
+   },
+   "strat_heur|floor|n=50": {
+    "arm": [
+     "strat_heur_floor",
+     10,
+     50
+    ],
+    "systems": 18,
+    "coverage_mean": 0.9973333333333332,
+    "coverage_se": 0.0011622230970141294,
+    "coverage_ci95": [
+     0.9948812569383351,
+     0.9997854097283313
+    ],
+    "restores_coverage": true,
+    "rmse_share": 1.0,
+    "rmse_share_ci95": [
+     1.0,
+     1.0
+    ],
+    "keeps_precision": true,
+    "deployable": true,
+    "width_share": -0.6515171835494429,
+    "width_share_ci95": [
+     -0.7523719347050739,
+     -0.5784395979354561
+    ],
+    "width_ratio_to_ppipp": 1.9887107197458826
+   },
+   "strat_heur|k_cap|n=75": {
+    "arm": [
+     "strat_heur",
+     7,
+     75
+    ],
+    "systems": 18,
+    "coverage_mean": 0.8895555555555555,
+    "coverage_se": 0.005939051368247633,
+    "coverage_ci95": [
+     0.8770252524612744,
+     0.9020858586498367
+    ],
+    "restores_coverage": false,
+    "rmse_share": 1.0775167862784725,
+    "rmse_share_ci95": [
+     1.0158202494282544,
+     1.19573378711975
+    ],
+    "keeps_precision": true,
+    "deployable": false,
+    "width_share": 0.9179841046357292,
+    "width_share_ci95": [
+     0.8864009510988928,
+     0.9422124333682679
+    ],
+    "width_ratio_to_ppipp": 0.7910617855300309
+   },
+   "strat_heur|welch|n=75": {
+    "arm": [
+     "strat_heur_welch",
+     10,
+     75
+    ],
+    "systems": 0
+   },
+   "strat_heur|floor|n=75": {
+    "arm": [
+     "strat_heur_floor",
+     10,
+     75
+    ],
+    "systems": 18,
+    "coverage_mean": 0.9970370370370369,
+    "coverage_se": 0.001399213621061143,
+    "coverage_ci95": [
+     0.9940849543426056,
+     0.9999891197314683
+    ],
+    "restores_coverage": true,
+    "rmse_share": 1.0,
+    "rmse_share_ci95": [
+     1.0,
+     1.0
+    ],
+    "keeps_precision": true,
+    "deployable": true,
+    "width_share": -0.8722236877164217,
+    "width_share_ci95": [
+     -1.0248079572583626,
+     -0.7537473367594973
+    ],
+    "width_ratio_to_ppipp": 2.0807049730841367
+   }
+  },
+  "deployable_remedies_n50": [
+   "strat_prop|floor|n=50"
+  ],
+  "holm": {
+   "H1": {
+    "predicted_sign": -1,
+    "mean": -0.07227908266026188,
+    "se": 0.013401025061702243,
+    "ci95": [
+     -0.10055277409437594,
+     -0.04400539122614782
+    ],
+    "t": -5.39354880148853,
+    "p": 4.851189136573651e-05,
+    "p_holm": 4.851189136573651e-05,
+    "systems": 18,
+    "systems_below_floor": null,
+    "supported": true
+   },
+   "H2": {
+    "predicted_sign": 1,
+    "mean": 0.20872328864109566,
+    "se": 0.0032407995632306365,
+    "ci95": [
+     0.20188579923795624,
+     0.21556077804423507
+    ],
+    "t": 64.4048743431164,
+    "p": 9.402127665683906e-22,
+    "p_holm": 4.701063832841953e-21,
+    "systems": 18,
+    "systems_below_floor": null,
+    "supported": true
+   },
+   "H3": {
+    "predicted_sign": 1,
+    "mean": 0.05111111111111111,
+    "se": 0.0018819557496705989,
+    "ci95": [
+     0.0471405315536631,
+     0.05508169066855911
+    ],
+    "t": 27.158508439987045,
+    "p": 1.91890587261645e-15,
+    "p_holm": 3.8378117452329e-15,
+    "systems": 18,
+    "systems_below_floor": null,
+    "supported": true
+   },
+   "H4": {
+    "predicted_sign": 1,
+    "mean": 0.07025925925925923,
+    "se": 0.0015238495084147847,
+    "ci95": [
+     0.06704421782813208,
+     0.07347430069038638
+    ],
+    "t": 46.10642906092993,
+    "p": 2.6751409234098246e-19,
+    "p_holm": 8.025422770229474e-19,
+    "systems": 18,
+    "systems_below_floor": 0,
+    "supported": true
+   },
+   "H5": {
+    "predicted_sign": 1,
+    "mean": 0.13349999999999998,
+    "se": 0.002463274178905949,
+    "ci95": [
+     0.12830294576486964,
+     0.13869705423513032
+    ],
+    "t": 54.19615938136993,
+    "p": 1.743816114452807e-20,
+    "p_holm": 6.975264457811228e-20,
+    "systems": 18,
+    "systems_below_floor": 0,
+    "supported": true
+   }
+  },
+  "k_sweep_n100": {
+   "mean_ratio": {
+    "2": 0.9629892384195463,
+    "5": 0.9355818898628497,
+    "10": 0.8683522412726978,
+    "20": 0.7542659497784505
+   },
+   "systems_falling_every_step": 16
+  },
+  "heuristic_shortfall_ranks": {
+   "Post+auto_ais_reranking": 1,
+   "RTR+auto_ais_reranking": 2
+  },
+  "rtr10_reported_apart": {
+   "gap_n50": 0.20084469130377725,
+   "gap_mc_se": 0.015932001310183217,
+   "ppipp": {
+    "ratio": 0.9478227959301446,
+    "coverage": 0.9303333333333333
+   },
+   "strat_prop_k10": {
+    "ratio": 0.7469781046263674,
+    "coverage": 0.8506666666666667
+   }
+  },
+  "cohort_means_n50": {
+   "ppipp": {
+    "mean_width": 0.18513768903299546,
+    "rmse": 0.049327252046298724,
+    "bias": 0.0004501178605760788,
+    "coverage": 0.9351111111111111,
+    "ratio": 0.9574414625551189,
+    "tv_coverage": 0.949574074074074,
+    "systems": 18
+   },
+   "strat_prop_k10": {
+    "mean_width": 0.14388353391715067,
+    "rmse": 0.049349084942283926,
+    "bias": -0.0006984011961994029,
+    "coverage": 0.8436851851851852,
+    "ratio": 0.7438894351995788,
+    "tv_coverage": 0.9507407407407406,
+    "systems": 18
+   },
+   "classical": {
+    "mean_width": 0.2693187489817318,
+    "rmse": 0.06924445815393601,
+    "bias": 1.2962962962973354e-05,
+    "coverage": 0.9432592592592594,
+    "ratio": 0.9922878482783466,
+    "tv_coverage": 0.9520000000000002,
+    "systems": 18
+   }
+  }
+ },
+ "comparison_with_producer": {
+  "per_system_values_compared": 23839,
+  "per_system_differences": [],
+  "cohort_values_compared": 1296,
+  "cohort_differences": [],
+  "conventions_found": {
+   "constant": "z",
+   "sd_estimate_divisor": "n - 1",
+   "arms_per_reading": {
+    "z|1": 1778
+   },
+   "family_bootstrap_reading": [
+    "pooled",
+    "family_means"
+   ],
+   "reduction_aggregation": {
+    "mean_of_system_pct": 70,
+    "pct_of_means": 0
+   }
+  },
+  "tolerances": "- deterministic floats: relative 1e-9 with an absolute floor of 1e-12;\n- coverage: the count of covered trials must be equal;\n- counts, booleans, labels and names: equal;\n- bootstrap standard errors and anything built from them: within 15 percent relative (PROTOCOL.md);\n- family bootstrap interval: each endpoint within 0.002 of the validator's own bootstrap;\n- remedy share intervals (bootstrap over systems): each endpoint within 0.01;\n- p-values: relative 1e-6, or both below 1e-12."
+ },
+ "resimulation": {
+  "systems": [
+   "RTR-10",
+   "LLM-as-retriever",
+   "Post+auto_ais_reranking",
+   "Post-1",
+   "Post-2",
+   "Post-3",
+   "Post-4",
+   "Post-5",
+   "Post-6",
+   "Post-7",
+   "Post-8",
+   "RTR+auto_ais_reranking",
+   "RTR-2",
+   "RTR-4",
+   "RTR-6",
+   "RTR-8",
+   "RTR-9",
+   "RTR-11",
+   "RTR-12"
+  ],
+  "n": 50,
+  "trials": 2000,
+  "seed": 777,
+  "tolerance": "4 combined Monte Carlo s.e.",
+  "largest_abs_z": 3.136701725182136,
+  "rows": [
+   {
+    "arm": [
+     "classical",
+     0,
+     50
+    ],
+    "resim_coverage": 0.9475,
+    "run_coverage": 0.9483333333333334,
+    "z_coverage": 0.12982178505573985,
+    "resim_ratio": 1.0107047495327404,
+    "run_ratio": 1.0007839516409103,
+    "z_ratio": 0.4835888995168909,
+    "ok": true,
+    "system": "RTR-10"
+   },
+   {
+    "arm": [
+     "ppipp",
+     0,
+     50
+    ],
+    "resim_coverage": 0.9315,
+    "run_coverage": 0.9303333333333333,
+    "z_coverage": 0.15949103793846842,
+    "resim_ratio": 0.9591176762872433,
+    "run_ratio": 0.9478227959301446,
+    "z_ratio": 0.557833955113153,
+    "ok": true,
+    "system": "RTR-10"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8515,
+    "run_coverage": 0.8506666666666667,
+    "z_coverage": 0.08110586392336915,
+    "resim_ratio": 0.7581347989884003,
+    "run_ratio": 0.7469781046263674,
+    "z_ratio": 0.7218944940959501,
+    "ok": true,
+    "system": "RTR-10"
+   },
+   {
+    "arm": [
+     "strat_prop_clip",
+     10,
+     50
+    ],
+    "resim_coverage": 0.9055,
+    "run_coverage": 0.9046666666666666,
+    "z_coverage": 0.09852921311191698,
+    "resim_ratio": 0.8796721292797107,
+    "run_ratio": 0.8710213156249736,
+    "z_ratio": 0.48491474470926815,
+    "ok": true,
+    "system": "RTR-10"
+   },
+   {
+    "arm": [
+     "strat_prop_floor",
+     10,
+     50
+    ],
+    "resim_coverage": 0.977,
+    "run_coverage": 0.9743333333333334,
+    "z_coverage": 0.6027775751962079,
+    "resim_ratio": 1.1298973558631207,
+    "run_ratio": 1.1092846421204279,
+    "z_ratio": 0.9189086399432292,
+    "ok": true,
+    "system": "RTR-10"
+   },
+   {
+    "arm": [
+     "strat_prop_welch",
+     10,
+     50
+    ],
+    "resim_coverage": 0.914,
+    "run_coverage": 0.916,
+    "z_coverage": 0.24816493559302616,
+    "resim_ratio": 0.9077264781244408,
+    "run_ratio": 0.8940995751238029,
+    "z_ratio": 0.7404449983292182,
+    "ok": true,
+    "system": "RTR-10"
+   },
+   {
+    "arm": [
+     "strat_heur",
+     10,
+     50
+    ],
+    "resim_coverage": 0.839,
+    "run_coverage": 0.8286666666666667,
+    "z_coverage": 0.9641519754103915,
+    "resim_ratio": 0.6978381076932398,
+    "run_ratio": 0.6764061194154289,
+    "z_ratio": 1.2132771108887046,
+    "ok": true,
+    "system": "RTR-10"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     5,
+     50
+    ],
+    "resim_coverage": 0.8965,
+    "run_coverage": 0.896,
+    "z_coverage": 0.05681260341816705,
+    "resim_ratio": 0.8396762043531245,
+    "run_ratio": 0.8523086546591714,
+    "z_ratio": 0.719254302933655,
+    "ok": true,
+    "system": "RTR-10"
+   },
+   {
+    "arm": [
+     "classical",
+     0,
+     50
+    ],
+    "resim_coverage": 0.942,
+    "run_coverage": 0.938,
+    "z_coverage": 0.5853101456473085,
+    "resim_ratio": 1.0053717102968165,
+    "run_ratio": 0.9925839180410178,
+    "z_ratio": 0.628058414375968,
+    "ok": true,
+    "system": "LLM-as-retriever"
+   },
+   {
+    "arm": [
+     "ppipp",
+     0,
+     50
+    ],
+    "resim_coverage": 0.938,
+    "run_coverage": 0.9323333333333333,
+    "z_coverage": 0.8005292074650329,
+    "resim_ratio": 0.9752939507993128,
+    "run_ratio": 0.9538804622847464,
+    "z_ratio": 1.081311772164625,
+    "ok": true,
+    "system": "LLM-as-retriever"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8495,
+    "run_coverage": 0.8426666666666667,
+    "z_coverage": 0.6571787072807498,
+    "resim_ratio": 0.7394403962099504,
+    "run_ratio": 0.7404459817567232,
+    "z_ratio": 0.06351256937180706,
+    "ok": true,
+    "system": "LLM-as-retriever"
+   },
+   {
+    "arm": [
+     "strat_prop_clip",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8995,
+    "run_coverage": 0.895,
+    "z_coverage": 0.5144121282271227,
+    "resim_ratio": 0.8643300791642984,
+    "run_ratio": 0.8486140871377787,
+    "z_ratio": 0.8716119652993287,
+    "ok": true,
+    "system": "LLM-as-retriever"
+   },
+   {
+    "arm": [
+     "strat_prop_floor",
+     10,
+     50
+    ],
+    "resim_coverage": 0.9785,
+    "run_coverage": 0.9803333333333333,
+    "z_coverage": 0.44536304901054474,
+    "resim_ratio": 1.1924656011636652,
+    "run_ratio": 1.1917574658475982,
+    "z_ratio": 0.028497990071055183,
+    "ok": true,
+    "system": "LLM-as-retriever"
+   },
+   {
+    "arm": [
+     "strat_prop_welch",
+     10,
+     50
+    ],
+    "resim_coverage": 0.913,
+    "run_coverage": 0.92,
+    "z_coverage": 0.8733039350380231,
+    "resim_ratio": 0.9011985757441879,
+    "run_ratio": 0.9019667182159763,
+    "z_ratio": 0.04005947010887472,
+    "ok": true,
+    "system": "LLM-as-retriever"
+   },
+   {
+    "arm": [
+     "strat_heur",
+     10,
+     50
+    ],
+    "resim_coverage": 0.824,
+    "run_coverage": 0.821,
+    "z_coverage": 0.27216739369968845,
+    "resim_ratio": 0.6691896389459524,
+    "run_ratio": 0.6565992833151985,
+    "z_ratio": 0.7369676804641762,
+    "ok": true,
+    "system": "LLM-as-retriever"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     5,
+     50
+    ],
+    "resim_coverage": 0.8875,
+    "run_coverage": 0.902,
+    "z_coverage": 1.6273940999793939,
+    "resim_ratio": 0.8257327197848218,
+    "run_ratio": 0.8733845185227285,
+    "z_ratio": 2.6748090798398296,
+    "ok": true,
+    "system": "LLM-as-retriever"
+   },
+   {
+    "arm": [
+     "classical",
+     0,
+     50
+    ],
+    "resim_coverage": 0.9405,
+    "run_coverage": 0.927,
+    "z_coverage": 1.8990201669099909,
+    "resim_ratio": 1.0005446368857571,
+    "run_ratio": 0.9749426641945278,
+    "z_ratio": 1.2323457669134734,
+    "ok": true,
+    "system": "Post+auto_ais_reranking"
+   },
+   {
+    "arm": [
+     "ppipp",
+     0,
+     50
+    ],
+    "resim_coverage": 0.931,
+    "run_coverage": 0.9296666666666666,
+    "z_coverage": 0.18158662517343652,
+    "resim_ratio": 0.9516791336048597,
+    "run_ratio": 0.9529972384156828,
+    "z_ratio": 0.06401543544219933,
+    "ok": true,
+    "system": "Post+auto_ais_reranking"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     10,
+     50
+    ],
+    "resim_coverage": 0.854,
+    "run_coverage": 0.8476666666666667,
+    "z_coverage": 0.6169411085003298,
+    "resim_ratio": 0.7487314776330991,
+    "run_ratio": 0.7438481313716809,
+    "z_ratio": 0.3089771015231363,
+    "ok": true,
+    "system": "Post+auto_ais_reranking"
+   },
+   {
+    "arm": [
+     "strat_prop_clip",
+     10,
+     50
+    ],
+    "resim_coverage": 0.9005,
+    "run_coverage": 0.9043333333333333,
+    "z_coverage": 0.4467097338097705,
+    "resim_ratio": 0.86624888341782,
+    "run_ratio": 0.8630948245569975,
+    "z_ratio": 0.17512037062803934,
+    "ok": true,
+    "system": "Post+auto_ais_reranking"
+   },
+   {
+    "arm": [
+     "strat_prop_floor",
+     10,
+     50
+    ],
+    "resim_coverage": 0.958,
+    "run_coverage": 0.9636666666666667,
+    "z_coverage": 1.0050524521088369,
+    "resim_ratio": 1.0708477124817124,
+    "run_ratio": 1.0671911770523894,
+    "z_ratio": 0.1655083402680171,
+    "ok": true,
+    "system": "Post+auto_ais_reranking"
+   },
+   {
+    "arm": [
+     "strat_prop_welch",
+     10,
+     50
+    ],
+    "resim_coverage": 0.9085,
+    "run_coverage": 0.9043333333333333,
+    "z_coverage": 0.49658783254686584,
+    "resim_ratio": 0.8891136402227149,
+    "run_ratio": 0.8834582894954948,
+    "z_ratio": 0.30276458515022164,
+    "ok": true,
+    "system": "Post+auto_ais_reranking"
+   },
+   {
+    "arm": [
+     "strat_heur",
+     10,
+     50
+    ],
+    "resim_coverage": 0.667,
+    "run_coverage": 0.6756666666666666,
+    "z_coverage": 0.6387371304540465,
+    "resim_ratio": 0.533305034582244,
+    "run_ratio": 0.5334450557520756,
+    "z_ratio": 0.01227193624489135,
+    "ok": true,
+    "system": "Post+auto_ais_reranking"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     5,
+     50
+    ],
+    "resim_coverage": 0.8925,
+    "run_coverage": 0.8916666666666667,
+    "z_coverage": 0.09307011306739205,
+    "resim_ratio": 0.8475039754528892,
+    "run_ratio": 0.8628658591072297,
+    "z_ratio": 0.8828962642578094,
+    "ok": true,
+    "system": "Post+auto_ais_reranking"
+   },
+   {
+    "arm": [
+     "classical",
+     0,
+     50
+    ],
+    "resim_coverage": 0.943,
+    "run_coverage": 0.9323333333333333,
+    "z_coverage": 1.5411298229577135,
+    "resim_ratio": 0.9819222281817677,
+    "run_ratio": 0.9701453679042301,
+    "z_ratio": 0.5886749983892537,
+    "ok": true,
+    "system": "Post-1"
+   },
+   {
+    "arm": [
+     "ppipp",
+     0,
+     50
+    ],
+    "resim_coverage": 0.945,
+    "run_coverage": 0.9326666666666666,
+    "z_coverage": 1.8005214375964778,
+    "resim_ratio": 0.9538668253649443,
+    "run_ratio": 0.9335644694299007,
+    "z_ratio": 0.9852939580234271,
+    "ok": true,
+    "system": "Post-1"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8435,
+    "run_coverage": 0.8503333333333334,
+    "z_coverage": 0.6562446375998672,
+    "resim_ratio": 0.742454971550796,
+    "run_ratio": 0.7553123710887271,
+    "z_ratio": 0.8247674425709002,
+    "ok": true,
+    "system": "Post-1"
+   },
+   {
+    "arm": [
+     "strat_prop_clip",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8895,
+    "run_coverage": 0.9,
+    "z_coverage": 1.1802605748994874,
+    "resim_ratio": 0.8571470529545172,
+    "run_ratio": 0.8672937062858068,
+    "z_ratio": 0.573701200949271,
+    "ok": true,
+    "system": "Post-1"
+   },
+   {
+    "arm": [
+     "strat_prop_floor",
+     10,
+     50
+    ],
+    "resim_coverage": 0.973,
+    "run_coverage": 0.9766666666666667,
+    "z_coverage": 0.8052912198265231,
+    "resim_ratio": 1.1624385660342091,
+    "run_ratio": 1.1785222928021244,
+    "z_ratio": 0.6790420539367177,
+    "ok": true,
+    "system": "Post-1"
+   },
+   {
+    "arm": [
+     "strat_prop_welch",
+     10,
+     50
+    ],
+    "resim_coverage": 0.907,
+    "run_coverage": 0.921,
+    "z_coverage": 1.717713831531065,
+    "resim_ratio": 0.8994783609630822,
+    "run_ratio": 0.9143657113584681,
+    "z_ratio": 0.7942442444575318,
+    "ok": true,
+    "system": "Post-1"
+   },
+   {
+    "arm": [
+     "strat_heur",
+     10,
+     50
+    ],
+    "resim_coverage": 0.79,
+    "run_coverage": 0.7956666666666666,
+    "z_coverage": 0.4838822273701192,
+    "resim_ratio": 0.6180145046872114,
+    "run_ratio": 0.6275409462810286,
+    "z_ratio": 0.6421152309421571,
+    "ok": true,
+    "system": "Post-1"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     5,
+     50
+    ],
+    "resim_coverage": 0.896,
+    "run_coverage": 0.9013333333333333,
+    "z_coverage": 0.6108282286617385,
+    "resim_ratio": 0.8518640798542517,
+    "run_ratio": 0.8581076939355815,
+    "z_ratio": 0.3448470282631778,
+    "ok": true,
+    "system": "Post-1"
+   },
+   {
+    "arm": [
+     "classical",
+     0,
+     50
+    ],
+    "resim_coverage": 0.9595,
+    "run_coverage": 0.954,
+    "z_coverage": 0.9424404454992756,
+    "resim_ratio": 1.006457987907013,
+    "run_ratio": 1.0035826752382428,
+    "z_ratio": 0.13654967266339652,
+    "ok": true,
+    "system": "Post-2"
+   },
+   {
+    "arm": [
+     "ppipp",
+     0,
+     50
+    ],
+    "resim_coverage": 0.932,
+    "run_coverage": 0.94,
+    "z_coverage": 1.125889848606999,
+    "resim_ratio": 0.96824373778522,
+    "run_ratio": 0.9537868792246084,
+    "z_ratio": 0.7252263785273723,
+    "ok": true,
+    "system": "Post-2"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     10,
+     50
+    ],
+    "resim_coverage": 0.84,
+    "run_coverage": 0.8523333333333334,
+    "z_coverage": 1.180486860457074,
+    "resim_ratio": 0.7507857773947135,
+    "run_ratio": 0.7577842810379456,
+    "z_ratio": 0.43702437869446487,
+    "ok": true,
+    "system": "Post-2"
+   },
+   {
+    "arm": [
+     "strat_prop_clip",
+     10,
+     50
+    ],
+    "resim_coverage": 0.897,
+    "run_coverage": 0.905,
+    "z_coverage": 0.9246619017875383,
+    "resim_ratio": 0.866134989667161,
+    "run_ratio": 0.8822399631105581,
+    "z_ratio": 0.8718012051597318,
+    "ok": true,
+    "system": "Post-2"
+   },
+   {
+    "arm": [
+     "strat_prop_floor",
+     10,
+     50
+    ],
+    "resim_coverage": 0.973,
+    "run_coverage": 0.9706666666666667,
+    "z_coverage": 0.4905332501319381,
+    "resim_ratio": 1.1412899781731767,
+    "run_ratio": 1.1472982738789514,
+    "z_ratio": 0.2532479798634947,
+    "ok": true,
+    "system": "Post-2"
+   },
+   {
+    "arm": [
+     "strat_prop_welch",
+     10,
+     50
+    ],
+    "resim_coverage": 0.9125,
+    "run_coverage": 0.92,
+    "z_coverage": 0.9341836351985002,
+    "resim_ratio": 0.9027400054492174,
+    "run_ratio": 0.910530566619518,
+    "z_ratio": 0.40665201973864507,
+    "ok": true,
+    "system": "Post-2"
+   },
+   {
+    "arm": [
+     "strat_heur",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8065,
+    "run_coverage": 0.804,
+    "z_coverage": 0.21879638162961706,
+    "resim_ratio": 0.6551661871435146,
+    "run_ratio": 0.6532958798984841,
+    "z_ratio": 0.1256593196326665,
+    "ok": true,
+    "system": "Post-2"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     5,
+     50
+    ],
+    "resim_coverage": 0.8925,
+    "run_coverage": 0.899,
+    "z_coverage": 0.7348588154688278,
+    "resim_ratio": 0.8510509985843738,
+    "run_ratio": 0.8617033297151744,
+    "z_ratio": 0.602245085436015,
+    "ok": true,
+    "system": "Post-2"
+   },
+   {
+    "arm": [
+     "classical",
+     0,
+     50
+    ],
+    "resim_coverage": 0.9565,
+    "run_coverage": 0.9533333333333334,
+    "z_coverage": 0.5304849672193849,
+    "resim_ratio": 1.0012962483857895,
+    "run_ratio": 1.0076037620179006,
+    "z_ratio": 0.2919540552762652,
+    "ok": true,
+    "system": "Post-3"
+   },
+   {
+    "arm": [
+     "ppipp",
+     0,
+     50
+    ],
+    "resim_coverage": 0.9385,
+    "run_coverage": 0.9413333333333334,
+    "z_coverage": 0.41211447100789733,
+    "resim_ratio": 0.9647325287597613,
+    "run_ratio": 0.9751602335446652,
+    "z_ratio": 0.5069179775603259,
+    "ok": true,
+    "system": "Post-3"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     10,
+     50
+    ],
+    "resim_coverage": 0.858,
+    "run_coverage": 0.8426666666666667,
+    "z_coverage": 1.495588477166729,
+    "resim_ratio": 0.7651353031374772,
+    "run_ratio": 0.7369099400040117,
+    "z_ratio": 1.8418650857793843,
+    "ok": true,
+    "system": "Post-3"
+   },
+   {
+    "arm": [
+     "strat_prop_clip",
+     10,
+     50
+    ],
+    "resim_coverage": 0.91,
+    "run_coverage": 0.897,
+    "z_coverage": 1.5347635598472171,
+    "resim_ratio": 0.8740609593942446,
+    "run_ratio": 0.8504358441914808,
+    "z_ratio": 1.3476131241677038,
+    "ok": true,
+    "system": "Post-3"
+   },
+   {
+    "arm": [
+     "strat_prop_floor",
+     10,
+     50
+    ],
+    "resim_coverage": 0.9865,
+    "run_coverage": 0.9756666666666667,
+    "z_coverage": 2.837875571391756,
+    "resim_ratio": 1.2124533443817496,
+    "run_ratio": 1.167570649548028,
+    "z_ratio": 1.9051766123484053,
+    "ok": true,
+    "system": "Post-3"
+   },
+   {
+    "arm": [
+     "strat_prop_welch",
+     10,
+     50
+    ],
+    "resim_coverage": 0.9245,
+    "run_coverage": 0.9126666666666666,
+    "z_coverage": 1.5093167154846556,
+    "resim_ratio": 0.9276511362323274,
+    "run_ratio": 0.8929859746299748,
+    "z_ratio": 1.8805233466633513,
+    "ok": true,
+    "system": "Post-3"
+   },
+   {
+    "arm": [
+     "strat_heur",
+     10,
+     50
+    ],
+    "resim_coverage": 0.819,
+    "run_coverage": 0.8213333333333334,
+    "z_coverage": 0.21036011343437255,
+    "resim_ratio": 0.6954669958288547,
+    "run_ratio": 0.6927544629193491,
+    "z_ratio": 0.17635679417210604,
+    "ok": true,
+    "system": "Post-3"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     5,
+     50
+    ],
+    "resim_coverage": 0.898,
+    "run_coverage": 0.89,
+    "z_coverage": 0.9033274090827786,
+    "resim_ratio": 0.8685455850633576,
+    "run_ratio": 0.841026758798626,
+    "z_ratio": 1.506978083958335,
+    "ok": true,
+    "system": "Post-3"
+   },
+   {
+    "arm": [
+     "classical",
+     0,
+     50
+    ],
+    "resim_coverage": 0.9535,
+    "run_coverage": 0.9566666666666667,
+    "z_coverage": 0.5278702106765717,
+    "resim_ratio": 0.9879946304803604,
+    "run_ratio": 0.9857999930788076,
+    "z_ratio": 0.1084876779590359,
+    "ok": true,
+    "system": "Post-4"
+   },
+   {
+    "arm": [
+     "ppipp",
+     0,
+     50
+    ],
+    "resim_coverage": 0.9415,
+    "run_coverage": 0.9333333333333333,
+    "z_coverage": 1.1753384048642574,
+    "resim_ratio": 0.9528073324402506,
+    "run_ratio": 0.9601266275685736,
+    "z_ratio": 0.37177126473753097,
+    "ok": true,
+    "system": "Post-4"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8565,
+    "run_coverage": 0.8453333333333334,
+    "z_coverage": 1.0895708836448241,
+    "resim_ratio": 0.7535597092705084,
+    "run_ratio": 0.7410064364067642,
+    "z_ratio": 0.7864353177193814,
+    "ok": true,
+    "system": "Post-4"
+   },
+   {
+    "arm": [
+     "strat_prop_clip",
+     10,
+     50
+    ],
+    "resim_coverage": 0.9065,
+    "run_coverage": 0.897,
+    "z_coverage": 1.1105539040709562,
+    "resim_ratio": 0.8676276700780766,
+    "run_ratio": 0.8512337932136989,
+    "z_ratio": 0.9067338072550141,
+    "ok": true,
+    "system": "Post-4"
+   },
+   {
+    "arm": [
+     "strat_prop_floor",
+     10,
+     50
+    ],
+    "resim_coverage": 0.9765,
+    "run_coverage": 0.9753333333333334,
+    "z_coverage": 0.2642434934295208,
+    "resim_ratio": 1.1692312512406546,
+    "run_ratio": 1.1473369962110807,
+    "z_ratio": 0.9024544317616296,
+    "ok": true,
+    "system": "Post-4"
+   },
+   {
+    "arm": [
+     "strat_prop_welch",
+     10,
+     50
+    ],
+    "resim_coverage": 0.915,
+    "run_coverage": 0.9156666666666666,
+    "z_coverage": 0.08292752308826272,
+    "resim_ratio": 0.9099021279282014,
+    "run_ratio": 0.8942382923999975,
+    "z_ratio": 0.8174675247439905,
+    "ok": true,
+    "system": "Post-4"
+   },
+   {
+    "arm": [
+     "strat_heur",
+     10,
+     50
+    ],
+    "resim_coverage": 0.781,
+    "run_coverage": 0.7943333333333333,
+    "z_coverage": 1.1269711030074039,
+    "resim_ratio": 0.623353338948373,
+    "run_ratio": 0.6326357832170282,
+    "z_ratio": 0.625080503959493,
+    "ok": true,
+    "system": "Post-4"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     5,
+     50
+    ],
+    "resim_coverage": 0.9115,
+    "run_coverage": 0.897,
+    "z_coverage": 1.7192495790655324,
+    "resim_ratio": 0.8545682839263128,
+    "run_ratio": 0.8609064782432261,
+    "z_ratio": 0.3406434952077625,
+    "ok": true,
+    "system": "Post-4"
+   },
+   {
+    "arm": [
+     "classical",
+     0,
+     50
+    ],
+    "resim_coverage": 0.924,
+    "run_coverage": 0.933,
+    "z_coverage": 1.2032236098722409,
+    "resim_ratio": 0.9565307258041572,
+    "run_ratio": 0.9928618210472954,
+    "z_ratio": 1.7838940457020198,
+    "ok": true,
+    "system": "Post-5"
+   },
+   {
+    "arm": [
+     "ppipp",
+     0,
+     50
+    ],
+    "resim_coverage": 0.938,
+    "run_coverage": 0.9396666666666667,
+    "z_coverage": 0.24062342553527485,
+    "resim_ratio": 0.9545204353997484,
+    "run_ratio": 0.965142529386083,
+    "z_ratio": 0.5206734434651132,
+    "ok": true,
+    "system": "Post-5"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8515,
+    "run_coverage": 0.8306666666666667,
+    "z_coverage": 1.9853844005900354,
+    "resim_ratio": 0.7694589473305681,
+    "run_ratio": 0.7261699616394498,
+    "z_ratio": 2.828804991681332,
+    "ok": true,
+    "system": "Post-5"
+   },
+   {
+    "arm": [
+     "strat_prop_clip",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8985,
+    "run_coverage": 0.8846666666666667,
+    "z_coverage": 1.550403300738377,
+    "resim_ratio": 0.889219884048344,
+    "run_ratio": 0.8341057968219319,
+    "z_ratio": 3.136701725182136,
+    "ok": true,
+    "system": "Post-5"
+   },
+   {
+    "arm": [
+     "strat_prop_floor",
+     10,
+     50
+    ],
+    "resim_coverage": 0.992,
+    "run_coverage": 0.987,
+    "z_coverage": 1.7413043075028791,
+    "resim_ratio": 1.3190380086981117,
+    "run_ratio": 1.2448605804800255,
+    "z_ratio": 2.9119502253839418,
+    "ok": true,
+    "system": "Post-5"
+   },
+   {
+    "arm": [
+     "strat_prop_welch",
+     10,
+     50
+    ],
+    "resim_coverage": 0.932,
+    "run_coverage": 0.909,
+    "z_coverage": 2.987743760892086,
+    "resim_ratio": 0.9516152014403946,
+    "run_ratio": 0.8974443331745007,
+    "z_ratio": 2.8901588014411987,
+    "ok": true,
+    "system": "Post-5"
+   },
+   {
+    "arm": [
+     "strat_heur",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8455,
+    "run_coverage": 0.8666666666666667,
+    "z_coverage": 2.077226940724609,
+    "resim_ratio": 0.7193770450374745,
+    "run_ratio": 0.7386257629011023,
+    "z_ratio": 1.1189391356271985,
+    "ok": true,
+    "system": "Post-5"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     5,
+     50
+    ],
+    "resim_coverage": 0.896,
+    "run_coverage": 0.8906666666666667,
+    "z_coverage": 0.5998500562265692,
+    "resim_ratio": 0.8633995493413545,
+    "run_ratio": 0.8538061593422211,
+    "z_ratio": 0.532879453148657,
+    "ok": true,
+    "system": "Post-5"
+   },
+   {
+    "arm": [
+     "classical",
+     0,
+     50
+    ],
+    "resim_coverage": 0.9395,
+    "run_coverage": 0.9563333333333334,
+    "z_coverage": 2.5869946321915296,
+    "resim_ratio": 0.9626273163261082,
+    "run_ratio": 1.003840556232955,
+    "z_ratio": 2.004678612378013,
+    "ok": true,
+    "system": "Post-6"
+   },
+   {
+    "arm": [
+     "ppipp",
+     0,
+     50
+    ],
+    "resim_coverage": 0.936,
+    "run_coverage": 0.931,
+    "z_coverage": 0.6976480073357842,
+    "resim_ratio": 0.9561012604793627,
+    "run_ratio": 0.9597248417727867,
+    "z_ratio": 0.17955863698835692,
+    "ok": true,
+    "system": "Post-6"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8455,
+    "run_coverage": 0.8403333333333334,
+    "z_coverage": 0.4925344004589772,
+    "resim_ratio": 0.7574227215380851,
+    "run_ratio": 0.7365953301745682,
+    "z_ratio": 1.3102312307001538,
+    "ok": true,
+    "system": "Post-6"
+   },
+   {
+    "arm": [
+     "strat_prop_clip",
+     10,
+     50
+    ],
+    "resim_coverage": 0.892,
+    "run_coverage": 0.8923333333333333,
+    "z_coverage": 0.03722296090044195,
+    "resim_ratio": 0.8684022418106617,
+    "run_ratio": 0.8443323504384307,
+    "z_ratio": 1.3623558461007272,
+    "ok": true,
+    "system": "Post-6"
+   },
+   {
+    "arm": [
+     "strat_prop_floor",
+     10,
+     50
+    ],
+    "resim_coverage": 0.9785,
+    "run_coverage": 0.972,
+    "z_coverage": 1.468542230177572,
+    "resim_ratio": 1.1577506867085543,
+    "run_ratio": 1.1210586040906727,
+    "z_ratio": 1.5471086623594636,
+    "ok": true,
+    "system": "Post-6"
+   },
+   {
+    "arm": [
+     "strat_prop_welch",
+     10,
+     50
+    ],
+    "resim_coverage": 0.914,
+    "run_coverage": 0.9066666666666666,
+    "z_coverage": 0.8925227156952401,
+    "resim_ratio": 0.9121963507508191,
+    "run_ratio": 0.8860264044399132,
+    "z_ratio": 1.374443423378256,
+    "ok": true,
+    "system": "Post-6"
+   },
+   {
+    "arm": [
+     "strat_heur",
+     10,
+     50
+    ],
+    "resim_coverage": 0.811,
+    "run_coverage": 0.8016666666666666,
+    "z_coverage": 0.819727781156149,
+    "resim_ratio": 0.642308929807673,
+    "run_ratio": 0.6318073839432592,
+    "z_ratio": 0.673779934261818,
+    "ok": true,
+    "system": "Post-6"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     5,
+     50
+    ],
+    "resim_coverage": 0.9085,
+    "run_coverage": 0.8963333333333333,
+    "z_coverage": 1.4285363703995095,
+    "resim_ratio": 0.881568207322912,
+    "run_ratio": 0.85977556946463,
+    "z_ratio": 1.187706479815968,
+    "ok": true,
+    "system": "Post-6"
+   },
+   {
+    "arm": [
+     "classical",
+     0,
+     50
+    ],
+    "resim_coverage": 0.94,
+    "run_coverage": 0.9383333333333334,
+    "z_coverage": 0.2418560631754121,
+    "resim_ratio": 0.9936101217394253,
+    "run_ratio": 1.0180811433540076,
+    "z_ratio": 1.1690962397723688,
+    "ok": true,
+    "system": "Post-7"
+   },
+   {
+    "arm": [
+     "ppipp",
+     0,
+     50
+    ],
+    "resim_coverage": 0.9385,
+    "run_coverage": 0.9473333333333334,
+    "z_coverage": 1.3096867212826298,
+    "resim_ratio": 0.9687449743641344,
+    "run_ratio": 0.9843936184600366,
+    "z_ratio": 0.7787367815782122,
+    "ok": true,
+    "system": "Post-7"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8335,
+    "run_coverage": 0.8493333333333334,
+    "z_coverage": 1.4958136951609922,
+    "resim_ratio": 0.727863167020888,
+    "run_ratio": 0.7456357385075155,
+    "z_ratio": 1.153507372873648,
+    "ok": true,
+    "system": "Post-7"
+   },
+   {
+    "arm": [
+     "strat_prop_clip",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8895,
+    "run_coverage": 0.8996666666666666,
+    "z_coverage": 1.1421510481443802,
+    "resim_ratio": 0.8374598607759188,
+    "run_ratio": 0.8736891251463387,
+    "z_ratio": 2.083509982670892,
+    "ok": true,
+    "system": "Post-7"
+   },
+   {
+    "arm": [
+     "strat_prop_floor",
+     10,
+     50
+    ],
+    "resim_coverage": 0.9885,
+    "run_coverage": 0.9886666666666667,
+    "z_coverage": 0.05430628404499803,
+    "resim_ratio": 1.2779925908754832,
+    "run_ratio": 1.3042398713424324,
+    "z_ratio": 1.0045624013766312,
+    "ok": true,
+    "system": "Post-7"
+   },
+   {
+    "arm": [
+     "strat_prop_welch",
+     10,
+     50
+    ],
+    "resim_coverage": 0.9165,
+    "run_coverage": 0.9213333333333333,
+    "z_coverage": 0.611749251691687,
+    "resim_ratio": 0.9062758771682639,
+    "run_ratio": 0.9257837648885423,
+    "z_ratio": 1.029403428615225,
+    "ok": true,
+    "system": "Post-7"
+   },
+   {
+    "arm": [
+     "strat_heur",
+     10,
+     50
+    ],
+    "resim_coverage": 0.864,
+    "run_coverage": 0.8646666666666667,
+    "z_coverage": 0.0674267803475528,
+    "resim_ratio": 0.7281323329094497,
+    "run_ratio": 0.7459464563108904,
+    "z_ratio": 1.0178616676096113,
+    "ok": true,
+    "system": "Post-7"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     5,
+     50
+    ],
+    "resim_coverage": 0.8845,
+    "run_coverage": 0.8816666666666667,
+    "z_coverage": 0.3057810074255133,
+    "resim_ratio": 0.8450376904681701,
+    "run_ratio": 0.8446222260285723,
+    "z_ratio": 0.023342688553002797,
+    "ok": true,
+    "system": "Post-7"
+   },
+   {
+    "arm": [
+     "classical",
+     0,
+     50
+    ],
+    "resim_coverage": 0.935,
+    "run_coverage": 0.9326666666666666,
+    "z_coverage": 0.32570960231248514,
+    "resim_ratio": 0.9919408018289798,
+    "run_ratio": 0.9837035927123788,
+    "z_ratio": 0.4154505827172204,
+    "ok": true,
+    "system": "Post-8"
+   },
+   {
+    "arm": [
+     "ppipp",
+     0,
+     50
+    ],
+    "resim_coverage": 0.9315,
+    "run_coverage": 0.9353333333333333,
+    "z_coverage": 0.5312531823706851,
+    "resim_ratio": 0.9450466372503711,
+    "run_ratio": 0.9434541910349239,
+    "z_ratio": 0.084495532259568,
+    "ok": true,
+    "system": "Post-8"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8365,
+    "run_coverage": 0.835,
+    "z_coverage": 0.1402979365973451,
+    "resim_ratio": 0.7200501551829952,
+    "run_ratio": 0.7285999457262041,
+    "z_ratio": 0.5418442374539576,
+    "ok": true,
+    "system": "Post-8"
+   },
+   {
+    "arm": [
+     "strat_prop_clip",
+     10,
+     50
+    ],
+    "resim_coverage": 0.891,
+    "run_coverage": 0.894,
+    "z_coverage": 0.33510141726836523,
+    "resim_ratio": 0.8385508960731637,
+    "run_ratio": 0.8403277763667197,
+    "z_ratio": 0.09750319324930583,
+    "ok": true,
+    "system": "Post-8"
+   },
+   {
+    "arm": [
+     "strat_prop_floor",
+     10,
+     50
+    ],
+    "resim_coverage": 0.976,
+    "run_coverage": 0.9753333333333334,
+    "z_coverage": 0.15008238031548585,
+    "resim_ratio": 1.1375165844836324,
+    "run_ratio": 1.1448241139679518,
+    "z_ratio": 0.3011210360196921,
+    "ok": true,
+    "system": "Post-8"
+   },
+   {
+    "arm": [
+     "strat_prop_welch",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8975,
+    "run_coverage": 0.907,
+    "z_coverage": 1.103503830280868,
+    "resim_ratio": 0.8708138891417301,
+    "run_ratio": 0.8805327929386035,
+    "z_ratio": 0.512834732457791,
+    "ok": true,
+    "system": "Post-8"
+   },
+   {
+    "arm": [
+     "strat_heur",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8175,
+    "run_coverage": 0.826,
+    "z_coverage": 0.7679664366566752,
+    "resim_ratio": 0.675040310871537,
+    "run_ratio": 0.6895055700198378,
+    "z_ratio": 0.9158476675524507,
+    "ok": true,
+    "system": "Post-8"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     5,
+     50
+    ],
+    "resim_coverage": 0.875,
+    "run_coverage": 0.8916666666666667,
+    "z_coverage": 1.7880201671932048,
+    "resim_ratio": 0.8198035450014077,
+    "run_ratio": 0.8390476994475399,
+    "z_ratio": 1.112303349101818,
+    "ok": true,
+    "system": "Post-8"
+   },
+   {
+    "arm": [
+     "classical",
+     0,
+     50
+    ],
+    "resim_coverage": 0.953,
+    "run_coverage": 0.9593333333333334,
+    "z_coverage": 1.0644664179565704,
+    "resim_ratio": 0.9718727518250114,
+    "run_ratio": 0.976811749927482,
+    "z_ratio": 0.2464908607108381,
+    "ok": true,
+    "system": "RTR+auto_ais_reranking"
+   },
+   {
+    "arm": [
+     "ppipp",
+     0,
+     50
+    ],
+    "resim_coverage": 0.924,
+    "run_coverage": 0.926,
+    "z_coverage": 0.26271857836986606,
+    "resim_ratio": 0.9516815365222784,
+    "run_ratio": 0.9520953917779539,
+    "z_ratio": 0.020626346695328025,
+    "ok": true,
+    "system": "RTR+auto_ais_reranking"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     10,
+     50
+    ],
+    "resim_coverage": 0.841,
+    "run_coverage": 0.8296666666666667,
+    "z_coverage": 1.0616216399213354,
+    "resim_ratio": 0.7414561633493704,
+    "run_ratio": 0.7224812274984487,
+    "z_ratio": 1.2362093870314657,
+    "ok": true,
+    "system": "RTR+auto_ais_reranking"
+   },
+   {
+    "arm": [
+     "strat_prop_clip",
+     10,
+     50
+    ],
+    "resim_coverage": 0.898,
+    "run_coverage": 0.8823333333333333,
+    "z_coverage": 1.7471688375501537,
+    "resim_ratio": 0.8597794339709484,
+    "run_ratio": 0.8399524558769945,
+    "z_ratio": 1.1121626636360353,
+    "ok": true,
+    "system": "RTR+auto_ais_reranking"
+   },
+   {
+    "arm": [
+     "strat_prop_floor",
+     10,
+     50
+    ],
+    "resim_coverage": 0.9685,
+    "run_coverage": 0.959,
+    "z_coverage": 1.783893392445407,
+    "resim_ratio": 1.091743354090124,
+    "run_ratio": 1.064411418078426,
+    "z_ratio": 1.2421159668945827,
+    "ok": true,
+    "system": "RTR+auto_ais_reranking"
+   },
+   {
+    "arm": [
+     "strat_prop_welch",
+     10,
+     50
+    ],
+    "resim_coverage": 0.9085,
+    "run_coverage": 0.8983333333333333,
+    "z_coverage": 1.1980916439177394,
+    "resim_ratio": 0.8836371158522248,
+    "run_ratio": 0.8611218138244204,
+    "z_ratio": 1.2376618279568865,
+    "ok": true,
+    "system": "RTR+auto_ais_reranking"
+   },
+   {
+    "arm": [
+     "strat_heur",
+     10,
+     50
+    ],
+    "resim_coverage": 0.732,
+    "run_coverage": 0.7196666666666667,
+    "z_coverage": 0.9591701114567571,
+    "resim_ratio": 0.5873237410846243,
+    "run_ratio": 0.5741240122866595,
+    "z_ratio": 1.0076614982429393,
+    "ok": true,
+    "system": "RTR+auto_ais_reranking"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     5,
+     50
+    ],
+    "resim_coverage": 0.8985,
+    "run_coverage": 0.893,
+    "z_coverage": 0.6249628441688765,
+    "resim_ratio": 0.8600237256423682,
+    "run_ratio": 0.8597003183345758,
+    "z_ratio": 0.01816359349179993,
+    "ok": true,
+    "system": "RTR+auto_ais_reranking"
+   },
+   {
+    "arm": [
+     "classical",
+     0,
+     50
+    ],
+    "resim_coverage": 0.952,
+    "run_coverage": 0.948,
+    "z_coverage": 0.638225646272603,
+    "resim_ratio": 0.9813488561198266,
+    "run_ratio": 0.9899213557761724,
+    "z_ratio": 0.41903507343820345,
+    "ok": true,
+    "system": "RTR-2"
+   },
+   {
+    "arm": [
+     "ppipp",
+     0,
+     50
+    ],
+    "resim_coverage": 0.919,
+    "run_coverage": 0.916,
+    "z_coverage": 0.3783625637003403,
+    "resim_ratio": 0.9178703400999582,
+    "run_ratio": 0.918573403488827,
+    "z_ratio": 0.035893520492509,
+    "ok": true,
+    "system": "RTR-2"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8395,
+    "run_coverage": 0.8446666666666667,
+    "z_coverage": 0.4901668745238019,
+    "resim_ratio": 0.7389566645173651,
+    "run_ratio": 0.7478491999396933,
+    "z_ratio": 0.5506580188518362,
+    "ok": true,
+    "system": "RTR-2"
+   },
+   {
+    "arm": [
+     "strat_prop_clip",
+     10,
+     50
+    ],
+    "resim_coverage": 0.889,
+    "run_coverage": 0.8923333333333333,
+    "z_coverage": 0.3695401754602907,
+    "resim_ratio": 0.8398206217055343,
+    "run_ratio": 0.8497615055075406,
+    "z_ratio": 0.5552116012356664,
+    "ok": true,
+    "system": "RTR-2"
+   },
+   {
+    "arm": [
+     "strat_prop_floor",
+     10,
+     50
+    ],
+    "resim_coverage": 0.992,
+    "run_coverage": 0.995,
+    "z_coverage": 1.264761175328342,
+    "resim_ratio": 1.4076074035539667,
+    "run_ratio": 1.4237115148411337,
+    "z_ratio": 0.5470699849339715,
+    "ok": true,
+    "system": "RTR-2"
+   },
+   {
+    "arm": [
+     "strat_prop_welch",
+     10,
+     50
+    ],
+    "resim_coverage": 0.9195,
+    "run_coverage": 0.9306666666666666,
+    "z_coverage": 1.4597434330046695,
+    "resim_ratio": 0.9419245587834646,
+    "run_ratio": 0.9528194222804215,
+    "z_ratio": 0.5361699260742502,
+    "ok": true,
+    "system": "RTR-2"
+   },
+   {
+    "arm": [
+     "strat_heur",
+     10,
+     50
+    ],
+    "resim_coverage": 0.868,
+    "run_coverage": 0.878,
+    "z_coverage": 1.0369888634561664,
+    "resim_ratio": 0.71421498709346,
+    "run_ratio": 0.7370360165325749,
+    "z_ratio": 1.2589192628682397,
+    "ok": true,
+    "system": "RTR-2"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     5,
+     50
+    ],
+    "resim_coverage": 0.8805,
+    "run_coverage": 0.8876666666666667,
+    "z_coverage": 0.7734851176851332,
+    "resim_ratio": 0.8537426048073737,
+    "run_ratio": 0.8486013006633776,
+    "z_ratio": 0.2855899008243453,
+    "ok": true,
+    "system": "RTR-2"
+   },
+   {
+    "arm": [
+     "classical",
+     0,
+     50
+    ],
+    "resim_coverage": 0.9345,
+    "run_coverage": 0.9366666666666666,
+    "z_coverage": 0.3052583483544904,
+    "resim_ratio": 0.9793719262374074,
+    "run_ratio": 0.9856794530640406,
+    "z_ratio": 0.3140616435198723,
+    "ok": true,
+    "system": "RTR-4"
+   },
+   {
+    "arm": [
+     "ppipp",
+     0,
+     50
+    ],
+    "resim_coverage": 0.927,
+    "run_coverage": 0.9376666666666666,
+    "z_coverage": 1.4608017164883624,
+    "resim_ratio": 0.9455113775923263,
+    "run_ratio": 0.9660363336189812,
+    "z_ratio": 1.062968768809522,
+    "ok": true,
+    "system": "RTR-4"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     10,
+     50
+    ],
+    "resim_coverage": 0.853,
+    "run_coverage": 0.8483333333333334,
+    "z_coverage": 0.4541599463759992,
+    "resim_ratio": 0.7638345669769779,
+    "run_ratio": 0.7562089833925074,
+    "z_ratio": 0.480585646059907,
+    "ok": true,
+    "system": "RTR-4"
+   },
+   {
+    "arm": [
+     "strat_prop_clip",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8975,
+    "run_coverage": 0.899,
+    "z_coverage": 0.1717646240569963,
+    "resim_ratio": 0.8712447241527744,
+    "run_ratio": 0.8629204448086768,
+    "z_ratio": 0.4636262277733789,
+    "ok": true,
+    "system": "RTR-4"
+   },
+   {
+    "arm": [
+     "strat_prop_floor",
+     10,
+     50
+    ],
+    "resim_coverage": 0.9845,
+    "run_coverage": 0.9786666666666667,
+    "z_coverage": 1.5272137602897278,
+    "resim_ratio": 1.201334093540117,
+    "run_ratio": 1.1908418657812168,
+    "z_ratio": 0.43448876045200624,
+    "ok": true,
+    "system": "RTR-4"
+   },
+   {
+    "arm": [
+     "strat_prop_welch",
+     10,
+     50
+    ],
+    "resim_coverage": 0.9215,
+    "run_coverage": 0.9156666666666666,
+    "z_coverage": 0.7413766590526201,
+    "resim_ratio": 0.9251351184209541,
+    "run_ratio": 0.9159695296956303,
+    "z_ratio": 0.48027193584050243,
+    "ok": true,
+    "system": "RTR-4"
+   },
+   {
+    "arm": [
+     "strat_heur",
+     10,
+     50
+    ],
+    "resim_coverage": 0.835,
+    "run_coverage": 0.8393333333333334,
+    "z_coverage": 0.40614170337390143,
+    "resim_ratio": 0.7272762945620888,
+    "run_ratio": 0.7124378272867297,
+    "z_ratio": 0.9070369963786077,
+    "ok": true,
+    "system": "RTR-4"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     5,
+     50
+    ],
+    "resim_coverage": 0.906,
+    "run_coverage": 0.8983333333333333,
+    "z_coverage": 0.8971586662231912,
+    "resim_ratio": 0.8738270382948207,
+    "run_ratio": 0.8714951960983011,
+    "z_ratio": 0.1253662963362267,
+    "ok": true,
+    "system": "RTR-4"
+   },
+   {
+    "arm": [
+     "classical",
+     0,
+     50
+    ],
+    "resim_coverage": 0.9425,
+    "run_coverage": 0.9303333333333333,
+    "z_coverage": 1.7434175405290653,
+    "resim_ratio": 0.9870857611407758,
+    "run_ratio": 0.9871480726226679,
+    "z_ratio": 0.003034400267492537,
+    "ok": true,
+    "system": "RTR-6"
+   },
+   {
+    "arm": [
+     "ppipp",
+     0,
+     50
+    ],
+    "resim_coverage": 0.9415,
+    "run_coverage": 0.9393333333333334,
+    "z_coverage": 0.3176183544212981,
+    "resim_ratio": 0.9641051850816758,
+    "run_ratio": 0.9655198118223919,
+    "z_ratio": 0.07184162244435108,
+    "ok": true,
+    "system": "RTR-6"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8515,
+    "run_coverage": 0.8493333333333334,
+    "z_coverage": 0.2105652049217498,
+    "resim_ratio": 0.7556916739647749,
+    "run_ratio": 0.7527426519864734,
+    "z_ratio": 0.18790618931196684,
+    "ok": true,
+    "system": "RTR-6"
+   },
+   {
+    "arm": [
+     "strat_prop_clip",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8925,
+    "run_coverage": 0.8986666666666666,
+    "z_coverage": 0.696779197800744,
+    "resim_ratio": 0.8599899852132225,
+    "run_ratio": 0.8615956445353539,
+    "z_ratio": 0.09014404762670936,
+    "ok": true,
+    "system": "RTR-6"
+   },
+   {
+    "arm": [
+     "strat_prop_floor",
+     10,
+     50
+    ],
+    "resim_coverage": 0.9775,
+    "run_coverage": 0.98,
+    "z_coverage": 0.5970991734217439,
+    "resim_ratio": 1.1889751917661469,
+    "run_ratio": 1.184485494613971,
+    "z_ratio": 0.1874250544706982,
+    "ok": true,
+    "system": "RTR-6"
+   },
+   {
+    "arm": [
+     "strat_prop_welch",
+     10,
+     50
+    ],
+    "resim_coverage": 0.9145,
+    "run_coverage": 0.915,
+    "z_coverage": 0.062007887967074786,
+    "resim_ratio": 0.915789618700067,
+    "run_ratio": 0.9119890715772668,
+    "z_ratio": 0.2011881132656774,
+    "ok": true,
+    "system": "RTR-6"
+   },
+   {
+    "arm": [
+     "strat_heur",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8465,
+    "run_coverage": 0.8403333333333334,
+    "z_coverage": 0.5887900436504703,
+    "resim_ratio": 0.7250966163975672,
+    "run_ratio": 0.7026580306317641,
+    "z_ratio": 1.3726449693652318,
+    "ok": true,
+    "system": "RTR-6"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     5,
+     50
+    ],
+    "resim_coverage": 0.8945,
+    "run_coverage": 0.9063333333333333,
+    "z_coverage": 1.3620204475320652,
+    "resim_ratio": 0.849265396776613,
+    "run_ratio": 0.8706786717935073,
+    "z_ratio": 1.1973961051151092,
+    "ok": true,
+    "system": "RTR-6"
+   },
+   {
+    "arm": [
+     "classical",
+     0,
+     50
+    ],
+    "resim_coverage": 0.944,
+    "run_coverage": 0.936,
+    "z_coverage": 1.1744404390293917,
+    "resim_ratio": 0.9958752153299096,
+    "run_ratio": 0.983265287090608,
+    "z_ratio": 0.6182993954148174,
+    "ok": true,
+    "system": "RTR-8"
+   },
+   {
+    "arm": [
+     "ppipp",
+     0,
+     50
+    ],
+    "resim_coverage": 0.9375,
+    "run_coverage": 0.9336666666666666,
+    "z_coverage": 0.5424337965403332,
+    "resim_ratio": 0.9789004317905624,
+    "run_ratio": 0.9625906141531766,
+    "z_ratio": 0.8135024172530716,
+    "ok": true,
+    "system": "RTR-8"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8475,
+    "run_coverage": 0.847,
+    "z_coverage": 0.04815291760388075,
+    "resim_ratio": 0.7585555907260667,
+    "run_ratio": 0.7553220210518101,
+    "z_ratio": 0.2074177735975581,
+    "ok": true,
+    "system": "RTR-8"
+   },
+   {
+    "arm": [
+     "strat_prop_clip",
+     10,
+     50
+    ],
+    "resim_coverage": 0.897,
+    "run_coverage": 0.8953333333333333,
+    "z_coverage": 0.1894028848985057,
+    "resim_ratio": 0.868210201003669,
+    "run_ratio": 0.8710692976674339,
+    "z_ratio": 0.15896405871528468,
+    "ok": true,
+    "system": "RTR-8"
+   },
+   {
+    "arm": [
+     "strat_prop_floor",
+     10,
+     50
+    ],
+    "resim_coverage": 0.9785,
+    "run_coverage": 0.975,
+    "z_coverage": 0.810587594935336,
+    "resim_ratio": 1.145593833574089,
+    "run_ratio": 1.1404556152027174,
+    "z_ratio": 0.2247144758466711,
+    "ok": true,
+    "system": "RTR-8"
+   },
+   {
+    "arm": [
+     "strat_prop_welch",
+     10,
+     50
+    ],
+    "resim_coverage": 0.916,
+    "run_coverage": 0.9126666666666666,
+    "z_coverage": 0.4133196052271805,
+    "resim_ratio": 0.9104064248768954,
+    "run_ratio": 0.9063028775923487,
+    "z_ratio": 0.2206345124873988,
+    "ok": true,
+    "system": "RTR-8"
+   },
+   {
+    "arm": [
+     "strat_heur",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8355,
+    "run_coverage": 0.8123333333333334,
+    "z_coverage": 2.1189196316159062,
+    "resim_ratio": 0.6916670674470647,
+    "run_ratio": 0.6688524974243814,
+    "z_ratio": 1.4327177039066181,
+    "ok": true,
+    "system": "RTR-8"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     5,
+     50
+    ],
+    "resim_coverage": 0.9,
+    "run_coverage": 0.901,
+    "z_coverage": 0.1156761409498785,
+    "resim_ratio": 0.8820092065504408,
+    "run_ratio": 0.8635123710587386,
+    "z_ratio": 1.0055457843710107,
+    "ok": true,
+    "system": "RTR-8"
+   },
+   {
+    "arm": [
+     "classical",
+     0,
+     50
+    ],
+    "resim_coverage": 0.9405,
+    "run_coverage": 0.9413333333333334,
+    "z_coverage": 0.12235314240592704,
+    "resim_ratio": 0.985619463509434,
+    "run_ratio": 0.9902515355852509,
+    "z_ratio": 0.23396360296113125,
+    "ok": true,
+    "system": "RTR-9"
+   },
+   {
+    "arm": [
+     "ppipp",
+     0,
+     50
+    ],
+    "resim_coverage": 0.9355,
+    "run_coverage": 0.9366666666666666,
+    "z_coverage": 0.1650841394123956,
+    "resim_ratio": 0.953259008415856,
+    "run_ratio": 0.9573492197669276,
+    "z_ratio": 0.21359330070311175,
+    "ok": true,
+    "system": "RTR-9"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     10,
+     50
+    ],
+    "resim_coverage": 0.858,
+    "run_coverage": 0.8423333333333334,
+    "z_coverage": 1.5275483206182647,
+    "resim_ratio": 0.7558545512273419,
+    "run_ratio": 0.7547347310952649,
+    "z_ratio": 0.07118168346344624,
+    "ok": true,
+    "system": "RTR-9"
+   },
+   {
+    "arm": [
+     "strat_prop_clip",
+     10,
+     50
+    ],
+    "resim_coverage": 0.907,
+    "run_coverage": 0.8996666666666666,
+    "z_coverage": 0.8626594222921313,
+    "resim_ratio": 0.8665909810551621,
+    "run_ratio": 0.8680273783447031,
+    "z_ratio": 0.08001583783364134,
+    "ok": true,
+    "system": "RTR-9"
+   },
+   {
+    "arm": [
+     "strat_prop_floor",
+     10,
+     50
+    ],
+    "resim_coverage": 0.979,
+    "run_coverage": 0.9756666666666667,
+    "z_coverage": 0.7814905164234599,
+    "resim_ratio": 1.1705050684521539,
+    "run_ratio": 1.1683830347448567,
+    "z_ratio": 0.08897468541962374,
+    "ok": true,
+    "system": "RTR-9"
+   },
+   {
+    "arm": [
+     "strat_prop_welch",
+     10,
+     50
+    ],
+    "resim_coverage": 0.9305,
+    "run_coverage": 0.909,
+    "z_coverage": 2.7777714022406212,
+    "resim_ratio": 0.9130524241071422,
+    "run_ratio": 0.9115893273104305,
+    "z_ratio": 0.07737217722105035,
+    "ok": true,
+    "system": "RTR-9"
+   },
+   {
+    "arm": [
+     "strat_heur",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8375,
+    "run_coverage": 0.856,
+    "z_coverage": 1.7708833338581456,
+    "resim_ratio": 0.7170610753584062,
+    "run_ratio": 0.7434635083555825,
+    "z_ratio": 1.6058153424692305,
+    "ok": true,
+    "system": "RTR-9"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     5,
+     50
+    ],
+    "resim_coverage": 0.89,
+    "run_coverage": 0.8996666666666666,
+    "z_coverage": 1.0873176347492797,
+    "resim_ratio": 0.8263929243488303,
+    "run_ratio": 0.8619645656931061,
+    "z_ratio": 1.9621237244567358,
+    "ok": true,
+    "system": "RTR-9"
+   },
+   {
+    "arm": [
+     "classical",
+     0,
+     50
+    ],
+    "resim_coverage": 0.9585,
+    "run_coverage": 0.9596666666666667,
+    "z_coverage": 0.20373660290672999,
+    "resim_ratio": 1.0112174602763109,
+    "run_ratio": 1.0031861899440027,
+    "z_ratio": 0.3897050531318894,
+    "ok": true,
+    "system": "RTR-11"
+   },
+   {
+    "arm": [
+     "ppipp",
+     0,
+     50
+    ],
+    "resim_coverage": 0.941,
+    "run_coverage": 0.945,
+    "z_coverage": 0.5957257360491031,
+    "resim_ratio": 0.9619063064523127,
+    "run_ratio": 0.9604937359211247,
+    "z_ratio": 0.07008096741196705,
+    "ok": true,
+    "system": "RTR-11"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8535,
+    "run_coverage": 0.8366666666666667,
+    "z_coverage": 1.6192581335307632,
+    "resim_ratio": 0.7602280071580284,
+    "run_ratio": 0.7362044783536292,
+    "z_ratio": 1.5159804334281908,
+    "ok": true,
+    "system": "RTR-11"
+   },
+   {
+    "arm": [
+     "strat_prop_clip",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8995,
+    "run_coverage": 0.8836666666666667,
+    "z_coverage": 1.776152696512794,
+    "resim_ratio": 0.8711838887452495,
+    "run_ratio": 0.8460341870348729,
+    "z_ratio": 1.3931435991850993,
+    "ok": true,
+    "system": "RTR-11"
+   },
+   {
+    "arm": [
+     "strat_prop_floor",
+     10,
+     50
+    ],
+    "resim_coverage": 0.986,
+    "run_coverage": 0.9843333333333333,
+    "z_coverage": 0.48027733457268273,
+    "resim_ratio": 1.256295233543583,
+    "run_ratio": 1.220380539978707,
+    "z_ratio": 1.4069491235370617,
+    "ok": true,
+    "system": "RTR-11"
+   },
+   {
+    "arm": [
+     "strat_prop_welch",
+     10,
+     50
+    ],
+    "resim_coverage": 0.9205,
+    "run_coverage": 0.914,
+    "z_coverage": 0.8202834255007253,
+    "resim_ratio": 0.9315481464982159,
+    "run_ratio": 0.9028417618199329,
+    "z_ratio": 1.488360378330991,
+    "ok": true,
+    "system": "RTR-11"
+   },
+   {
+    "arm": [
+     "strat_heur",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8245,
+    "run_coverage": 0.834,
+    "z_coverage": 0.8727067280689618,
+    "resim_ratio": 0.6427733351651663,
+    "run_ratio": 0.6584211108194422,
+    "z_ratio": 0.9329933012002392,
+    "ok": true,
+    "system": "RTR-11"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     5,
+     50
+    ],
+    "resim_coverage": 0.8875,
+    "run_coverage": 0.888,
+    "z_coverage": 0.054857722086101283,
+    "resim_ratio": 0.8695377760890433,
+    "run_ratio": 0.8442569358674121,
+    "z_ratio": 1.4250663551927512,
+    "ok": true,
+    "system": "RTR-11"
+   },
+   {
+    "arm": [
+     "classical",
+     0,
+     50
+    ],
+    "resim_coverage": 0.9455,
+    "run_coverage": 0.9456666666666667,
+    "z_coverage": 0.02544842205301934,
+    "resim_ratio": 1.009321177101268,
+    "run_ratio": 1.0117721311786472,
+    "z_ratio": 0.11980821157760306,
+    "ok": true,
+    "system": "RTR-12"
+   },
+   {
+    "arm": [
+     "ppipp",
+     0,
+     50
+    ],
+    "resim_coverage": 0.9365,
+    "run_coverage": 0.935,
+    "z_coverage": 0.21214856490900036,
+    "resim_ratio": 0.9875057298333552,
+    "run_ratio": 0.969056724320746,
+    "z_ratio": 0.8959881708989856,
+    "ok": true,
+    "system": "RTR-12"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8475,
+    "run_coverage": 0.852,
+    "z_coverage": 0.43573675441597964,
+    "resim_ratio": 0.7526252948828605,
+    "run_ratio": 0.7521584225610003,
+    "z_ratio": 0.029415260356179636,
+    "ok": true,
+    "system": "RTR-12"
+   },
+   {
+    "arm": [
+     "strat_prop_clip",
+     10,
+     50
+    ],
+    "resim_coverage": 0.8945,
+    "run_coverage": 0.9003333333333333,
+    "z_coverage": 0.6643562337633859,
+    "resim_ratio": 0.856451543889445,
+    "run_ratio": 0.8760656886511207,
+    "z_ratio": 1.0836369627996252,
+    "ok": true,
+    "system": "RTR-12"
+   },
+   {
+    "arm": [
+     "strat_prop_floor",
+     10,
+     50
+    ],
+    "resim_coverage": 0.9685,
+    "run_coverage": 0.9763333333333334,
+    "z_coverage": 1.634925359261487,
+    "resim_ratio": 1.12994676332003,
+    "run_ratio": 1.131016985927579,
+    "z_ratio": 0.04595695608854081,
+    "ok": true,
+    "system": "RTR-12"
+   },
+   {
+    "arm": [
+     "strat_prop_welch",
+     10,
+     50
+    ],
+    "resim_coverage": 0.913,
+    "run_coverage": 0.918,
+    "z_coverage": 0.6210940518470826,
+    "resim_ratio": 0.9025748983746942,
+    "run_ratio": 0.9015709332086586,
+    "z_ratio": 0.053057803048119336,
+    "ok": true,
+    "system": "RTR-12"
+   },
+   {
+    "arm": [
+     "strat_heur",
+     10,
+     50
+    ],
+    "resim_coverage": 0.85,
+    "run_coverage": 0.828,
+    "z_coverage": 2.08606257007498,
+    "resim_ratio": 0.714290246148302,
+    "run_ratio": 0.6898367578123159,
+    "z_ratio": 1.5804759728746722,
+    "ok": true,
+    "system": "RTR-12"
+   },
+   {
+    "arm": [
+     "strat_prop",
+     5,
+     50
+    ],
+    "resim_coverage": 0.8955,
+    "run_coverage": 0.891,
+    "z_coverage": 0.5057684502225488,
+    "resim_ratio": 0.8626991234384873,
+    "run_ratio": 0.8501318680584702,
+    "z_ratio": 0.6835450342549927,
+    "ok": true,
+    "system": "RTR-12"
+   }
+  ]
+ },
+ "independence": {
+  "producer_modules": [
+   "stratppi_aqa",
+   "run_extension",
+   "analyse_extension",
+   "extract_cohort"
+  ],
+  "validator_imports": [
+   "argparse",
+   "ast",
+   "cohort_stats",
+   "common",
+   "compare_producer",
+   "copy",
+   "corruptions",
+   "csv",
+   "design_rules",
+   "gzip",
+   "hashlib",
+   "inputs_check",
+   "io",
+   "json",
+   "numpy",
+   "os",
+   "platform",
+   "ppi_py",
+   "re",
+   "recompute",
+   "resimulate",
+   "scipy",
+   "sys",
+   "time",
+   "trial_checks",
+   "zipfile",
+   "zlib"
+  ],
+  "producer_modules_imported": [],
+  "producer_code_read": false,
+  "blind_to_claimed_gains": false,
+  "note": "Written by a separate agent from PROTOCOL.md, the raw outputs and the paper; no producer code was read or imported. The agent read CONTINUATION.md and LOCAL_STATUS.json before writing the checks, as its task required, and those files state the producer's headline numbers, so it was not blind to them. Metric definitions come from PROTOCOL.md; the comparison tolerances in compare_producer.py were fixed before the first comparison. Two development attempts came first (results/validation/dev/). The first showed that the producer reads PROTOCOL.md's 1.96 as the normal quantile 1.959964 and uses the sd divisor n - 1, which PROTOCOL.md leaves open, and that it gives the Welch interval width 0 when every variance term is 0 (45 trials of the run, all with every stratum's labels in agreement); it also exposed a name-format slip in the validator's own comparison of the deployable list. The validator now computes every reading and checks that no decision depends on the choice. Separate context, not independent replication."
+ },
+ "not_checked": [
+  "The individual draws of the run, which are not stored; the re-simulation checks the mechanism instead.",
+  "The producer's bootstrap draws: its bootstrap s.e. and intervals are compared with the validator's own bootstrap within the stated tolerances, not reproduced draw for draw.",
+  "Seahorse, Galaxy, Chatbot Arena and the four partially labeled AttributedQA systems, which the protocol excludes."
+ ],
+ "environment": {
+  "python": "3.13.14",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O"
+ },
+ "elapsed_s": 36.5
+}

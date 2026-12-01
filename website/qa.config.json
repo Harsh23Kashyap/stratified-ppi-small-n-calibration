@@ -1,0 +1,21 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["stratppi-site-prefs"],
+  "steps": [
+    {"name": "open the saved example in the explorer", "actions": [{"click": "#open-example"}], "expect": [{"visible": "#system-select"}, {"text": ["#sel-name", "LLM-as-retriever"]}, {"text": ["#cmp-name", "Mean of the 18 systems"]}]},
+    {"name": "select another system", "actions": [{"select": ["#system-select", "RTR-11"]}], "expect": [{"text": ["#sel-name", "RTR-11 at 50 labels"]}, {"text": ["#explorer-status", "Showing RTR-11"]}, {"count": [".mark.is-selected", 1]}]},
+    {"name": "compare with a second system", "actions": [{"select": ["#compare-select", "Post-3"]}], "expect": [{"text": ["#cmp-name", "Post-3"]}, {"count": [".mark.is-compared", 1]}, {"text": [".case-compared .claim-meta", "C"]}]},
+    {"name": "compare with the mean again", "actions": [{"select": ["#compare-select", "mean"]}], "expect": [{"text": ["#cmp-name", "Mean of the 18 systems"]}, {"count": [".mark.is-compared", 0]}]},
+    {"name": "open methods and limits", "actions": [{"click": "#limits > summary"}], "expect": [{"visible": "#limits [data-claim=C22]"}, {"visible": "#limits [data-claim=C25]"}]},
+    {"name": "open the paper and our reproduction", "actions": [{"click": "#paper-repro > summary"}], "expect": [{"visible": "#paper-repro [data-claim=C34]"}]},
+    {"name": "step through the gauge and pause", "actions": [{"click": "#play"}, {"wait": 1500}, {"click": "#play"}], "expect": [{"text": ["#playstate", "Paused at step"]}]},
+    {"name": "reset the gauge", "actions": [{"click": "#reset"}], "expect": [{"text": ["#playstate", "Paused at step 1 of 4"]}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"hidden": "#reset"}, {"visible": "#cohort-gauge .g-strat .g-bar"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "Paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"before": [{"click": "#open-example"}, {"select": ["#compare-select", "RTR-12"]}], "trigger": "#export", "checker": "python3 tools/check_export.py {file} --self-test"},
+  "minTabStops": 8
+}

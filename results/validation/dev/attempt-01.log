@@ -1,0 +1,16 @@
+{
+ "passed": false,
+ "checks": 168,
+ "failed": [
+  "compare per_system.json: every metric, count and paired comparison equals the validator's own value",
+  "compare cohort.json: primary endpoint, intervals, conditions, answer, remedies, Holm family and descriptive tables",
+  "split: the primary mean excludes RTR-10 (adding it changes the mean)",
+  "resimulation: 19 systems at n = 50, 2000 trials, own seeds; coverage and ratio within 4 combined Monte Carlo s.e. of the run"
+ ],
+ "corruption_rejected": "19/19",
+ "primary_endpoint": 0.2135481032869238,
+ "classification": "above target"
+}
+real 38.73
+user 37.58
+sys 0.54

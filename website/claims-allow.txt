@@ -1,0 +1,12 @@
+# Structural numbers the site shows that are not study results
+# Step numbers of the gauge walkthrough
+1
+2
+3
+4
+# Citation: NeurIPS year, arXiv id, license versions
+2024
+2406.04291
+2.0
+1.1
+4.0

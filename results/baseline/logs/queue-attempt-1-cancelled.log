@@ -1,0 +1,8 @@
+queued 2026-11-30T18:39:32Z
+time: command terminated abnormally
+real 3290.56
+user 0.05
+sys 0.02
+exit=143
+ended 2026-11-30T19:34:23Z
+note: cancelled by the engineer after 55 minutes in the heavy-job queue, before it started; nothing ran. Resubmitted as one job that runs the baseline and the stage 7 check in sequence (logs/stage6-7.log).
