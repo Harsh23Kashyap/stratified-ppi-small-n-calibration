@@ -125,17 +125,23 @@ function firstScreen(data: StudyData): HTMLElement {
 
   const open = h("button", { id: "open-example", type: "button", class: "primary" }, "Open this system in the explorer");
   open.addEventListener("click", () => openExplorer("LLM-as-retriever"));
+  const explore = h("button", { id: "open-study-explorer", type: "button", class: "primary" }, "Compare the saved systems");
+  explore.addEventListener("click", () => openExplorer("LLM-as-retriever"));
   return h("div", { class: "first" },
     h("section", { class: "first-grid wrap", "aria-labelledby": "q-head" },
       h("div", { class: "first-text" },
-        h("h2", { id: "q-head", class: "label-head" }, "The question"),
-        claim("C1", "claim-question"),
-        h("h2", {}, "At 50 human labels, averaged over 18 systems"),
-        claim("C5", "claim-lead"),
-        claim("C7"),
-        claim("C2"),
-        h("h3", {}, "The control: PPI++ at 50 labels, the same labels and autorater scores"),
-        claim("C4")),
+        h("p", { class: "study-scope" }, "50 human labels · 18 saved systems"),
+        h("h2", { id: "q-head", class: "result-heading" }, "Narrower intervals, similar estimation error"),
+        claim("C2", "claim-lead"),
+        h("dl", { class: "result-metrics", "aria-label": "Mean width calibration ratios at 50 labels" },
+          h("div", {}, h("dt", {}, "PPI++"), h("dd", {}, mean.ratio_ppi)),
+          h("div", {}, h("dt", {}, "Stratified PPI"), h("dd", {}, mean.ratio_strat))),
+        h("p", { class: "metric-definition" }, "Width ÷ (2 × 1.96 × RMSE). Inspect how the stated widths compare with repeated-run spread."),
+        h("p", { class: "action opening-action" }, explore),
+        disclosure("research-question", "Read the full research question", claim("C1", "claim-question")),
+        disclosure("endpoint-details", "Exact endpoint, uncertainty and control",
+          claim("C5"), claim("C7"),
+          h("h3", {}, "The control: the same labels and autorater scores"), claim("C4"))),
       h("div", { class: "first-side" },
         h("figure", { class: "first-gauge" },
           h("figcaption", {}, h("h3", { class: "fig-title" }, "Stated width against real spread: mean of the 18 systems at 50 labels")),
@@ -144,12 +150,6 @@ function firstScreen(data: StudyData): HTMLElement {
           h("h2", { id: "ex-head" }, "One saved system at 50 labels: LLM-as-retriever"),
           claim("C8"),
           h("p", { class: "action" }, open)))));
-}
-
-function paperSection(): HTMLElement {
-  return h("section", { class: "paper wrap", "aria-labelledby": "paper-head" },
-    h("h2", { id: "paper-head" }, "The paper"),
-    h("div", { class: "paper-grid" }, claim("C41"), claim("C42")));
 }
 
 function scope(label: string, text: string): HTMLElement {
@@ -245,7 +245,7 @@ function explorer(): HTMLDetailsElement {
         [claim(cmp.claim_id), valueTable(cmp.values, `${cmp.name} at 50 labels`, cmp.claim_id)]);
     } else {
       card(cmpCard, "cmp-name", data.application.mean.label, "All 18 systems, each weighted equally", meanV, scale,
-        [h("p", { class: "claim-meta" }, `Values from ${data.application.mean.claim_ids.join(", ")}; the sentences are on the first screen.`),
+        [h("p", { class: "claim-meta" }, `Values from ${data.application.mean.claim_ids.join(", ")}; open “Exact endpoint, uncertainty and control” above for the full statements.`),
           valueTable(meanV, `${data.application.mean.label} at 50 labels`, data.application.mean.claim_ids.join(", "), `Table in the explorer: ${data.application.mean.label} at 50 labels`)]);
     }
     marks.forEach((m) => {
@@ -321,7 +321,7 @@ function render(d: StudyData): void {
     subsection("Separate validation of the extension run", claim("C37"), claim("C38"), claim("C40")),
     subsection("Clean rerun on the same machine", claim("C39")));
   const sources = disclosure("sources", "Sources and licenses", sourcesList());
-  app.replaceChildren(firstScreen(d), paperSection(),
+  app.replaceChildren(firstScreen(d),
     h("div", { class: "disclosures wrap" }, reproduction, extension, explorer(), limits, evidence, sources));
 }
 
